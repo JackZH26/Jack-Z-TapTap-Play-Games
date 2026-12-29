@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="244" viewBox="0 0 440 244">
+  <title>Salt road observatory</title>
+  <g fill="#ffde9c">
+    <path d="m68 52 9 24 24 9-24 9-9 24-9-24-24-9 24-9zm293 99 7 20 20 7-20 7-7 20-7-20-20-7 20-7zm-46 44 5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
+    <circle cx="220" cy="122" r="111"/>
+  </g>
+  <circle fill="#163a46" cx="220" cy="122" r="99"/>
+  <circle fill="#ef8a56" cx="220" cy="121" r="73"/>
+  <path d="M152 86q42 22 123-22M146 104q76 18 137-21M155 156q65 36 136-32" fill="none" stroke="#fdd899" stroke-width="9"/>
+  <path d="M119 134 Q-50 230 236 143 Q525 40 317 74" fill="none" stroke="#163a46" stroke-width="30" stroke-linecap="round"/>
+  <path d="M119 134 Q-50 230 236 143 Q525 40 317 74" fill="none" stroke="#ffdf9b" stroke-width="14" stroke-linecap="round"/>
+</svg>

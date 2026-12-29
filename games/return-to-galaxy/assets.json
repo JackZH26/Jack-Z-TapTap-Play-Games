@@ -1,0 +1,1238 @@
+{
+  "bg_corridor_20260202025446.png": {
+    "url": "assets/8fa51430d883.webp",
+    "width": 512,
+    "height": 286
+  },
+  "assets/bg_corridor_20260202025446.png": {
+    "url": "assets/8fa51430d883.webp",
+    "width": 512,
+    "height": 286
+  },
+  "buff_attack_speed_20260203023746.png": {
+    "url": "assets/65a263328370.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_attack_speed_20260203023746.png": {
+    "url": "assets/65a263328370.webp",
+    "width": 128,
+    "height": 128
+  },
+  "buff_fire_20260203023049.png": {
+    "url": "assets/7704f0809714.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_fire_20260203023049.png": {
+    "url": "assets/7704f0809714.webp",
+    "width": 128,
+    "height": 128
+  },
+  "buff_ice_20260203023111.png": {
+    "url": "assets/4a6cafdb8939.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_ice_20260203023111.png": {
+    "url": "assets/4a6cafdb8939.webp",
+    "width": 128,
+    "height": 128
+  },
+  "buff_lightning_20260203023428.png": {
+    "url": "assets/a69121971410.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_lightning_20260203023428.png": {
+    "url": "assets/a69121971410.webp",
+    "width": 128,
+    "height": 128
+  },
+  "buff_lightning_20260203023716.png": {
+    "url": "assets/1af54f33a536.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_lightning_20260203023716.png": {
+    "url": "assets/1af54f33a536.webp",
+    "width": 128,
+    "height": 128
+  },
+  "buff_multishot_20260203022934.png": {
+    "url": "assets/c4965b745be1.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_multishot_20260203022934.png": {
+    "url": "assets/c4965b745be1.webp",
+    "width": 128,
+    "height": 128
+  },
+  "buff_piercing_20260203023822.png": {
+    "url": "assets/df4aa59ad755.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_piercing_20260203023822.png": {
+    "url": "assets/df4aa59ad755.webp",
+    "width": 128,
+    "height": 128
+  },
+  "buff_rage_20260203023638.png": {
+    "url": "assets/48aa18c59b47.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_rage_20260203023638.png": {
+    "url": "assets/48aa18c59b47.webp",
+    "width": 128,
+    "height": 128
+  },
+  "buff_ricochet_20260203023000.png": {
+    "url": "assets/e88aebb5b4d1.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_ricochet_20260203023000.png": {
+    "url": "assets/e88aebb5b4d1.webp",
+    "width": 128,
+    "height": 128
+  },
+  "buff_shield_20260203023913.png": {
+    "url": "assets/e9d0283834fc.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_shield_20260203023913.png": {
+    "url": "assets/e9d0283834fc.webp",
+    "width": 128,
+    "height": 128
+  },
+  "buff_vampire_20260203023849.png": {
+    "url": "assets/ce4b90d11dc4.webp",
+    "width": 128,
+    "height": 128
+  },
+  "assets/buff_vampire_20260203023849.png": {
+    "url": "assets/ce4b90d11dc4.webp",
+    "width": 128,
+    "height": 128
+  },
+  "edited_game_logo_20260202233928.png": {
+    "url": "assets/1f4db71d1c7d.webp",
+    "width": 768,
+    "height": 574
+  },
+  "assets/edited_game_logo_20260202233928.png": {
+    "url": "assets/1f4db71d1c7d.webp",
+    "width": 768,
+    "height": 574
+  },
+  "edited_game_logo_clean_20260202234535.png": {
+    "url": "assets/bd5b3a3f95f5.webp",
+    "width": 768,
+    "height": 516
+  },
+  "assets/edited_game_logo_clean_20260202234535.png": {
+    "url": "assets/bd5b3a3f95f5.webp",
+    "width": 768,
+    "height": 516
+  },
+  "edited_logo_final_20260202234910.png": {
+    "url": "assets/85a9dd18e426.webp",
+    "width": 768,
+    "height": 516
+  },
+  "assets/edited_logo_final_20260202234910.png": {
+    "url": "assets/85a9dd18e426.webp",
+    "width": 768,
+    "height": 516
+  },
+  "player_sprite_20260202025509.png": {
+    "url": "assets/bc29a92f43b3.webp",
+    "width": 256,
+    "height": 256
+  },
+  "assets/player_sprite_20260202025509.png": {
+    "url": "assets/bc29a92f43b3.webp",
+    "width": 256,
+    "height": 256
+  },
+  "space_bg_20260202233724.png": {
+    "url": "assets/24bba48fdf0c.webp",
+    "width": 768,
+    "height": 429
+  },
+  "assets/space_bg_20260202233724.png": {
+    "url": "assets/24bba48fdf0c.webp",
+    "width": 768,
+    "height": 429
+  },
+  "tileset_scifi_20260202025529.png": {
+    "url": "assets/e5b6c4cd18e0.webp",
+    "width": 256,
+    "height": 256
+  },
+  "assets/tileset_scifi_20260202025529.png": {
+    "url": "assets/e5b6c4cd18e0.webp",
+    "width": 256,
+    "height": 256
+  },
+  "audio/ending.ogg": {
+    "url": "assets/5b77436921f6.mp3"
+  },
+  "assets/audio/ending.ogg": {
+    "url": "assets/5b77436921f6.mp3"
+  },
+  "audio/music_1770011760018.ogg": {
+    "url": "assets/1919f929dedb.mp3"
+  },
+  "assets/audio/music_1770011760018.ogg": {
+    "url": "assets/1919f929dedb.mp3"
+  },
+  "audio/music_1770686680295.ogg": {
+    "url": "assets/e92285a8d5ef.mp3"
+  },
+  "assets/audio/music_1770686680295.ogg": {
+    "url": "assets/e92285a8d5ef.mp3"
+  },
+  "image/Animus_001.png": {
+    "url": "assets/1f3d640eb8b9.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_001.png": {
+    "url": "assets/1f3d640eb8b9.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_002.png": {
+    "url": "assets/bf5b4b62e2b6.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_002.png": {
+    "url": "assets/bf5b4b62e2b6.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_003.png": {
+    "url": "assets/fc5fef2b85f8.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_003.png": {
+    "url": "assets/fc5fef2b85f8.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_004.png": {
+    "url": "assets/34f569e421f4.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_004.png": {
+    "url": "assets/34f569e421f4.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_005.png": {
+    "url": "assets/c8ec2b2736f9.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_005.png": {
+    "url": "assets/c8ec2b2736f9.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_006.png": {
+    "url": "assets/f33ccc4feb31.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_006.png": {
+    "url": "assets/f33ccc4feb31.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_007.png": {
+    "url": "assets/d53f75bbb71f.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_007.png": {
+    "url": "assets/d53f75bbb71f.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_008.png": {
+    "url": "assets/5612cfc3d210.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_008.png": {
+    "url": "assets/5612cfc3d210.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_009.png": {
+    "url": "assets/d80e622957a0.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_009.png": {
+    "url": "assets/d80e622957a0.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_010.png": {
+    "url": "assets/4343d1f13302.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_010.png": {
+    "url": "assets/4343d1f13302.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_011.png": {
+    "url": "assets/1045d66b7bdd.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_011.png": {
+    "url": "assets/1045d66b7bdd.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_012.png": {
+    "url": "assets/80f84f682051.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_012.png": {
+    "url": "assets/80f84f682051.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_013.png": {
+    "url": "assets/db10c0c0a5c3.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_013.png": {
+    "url": "assets/db10c0c0a5c3.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_014.png": {
+    "url": "assets/b8f43f4f1354.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_014.png": {
+    "url": "assets/b8f43f4f1354.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_015.png": {
+    "url": "assets/a5766fbf85dc.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_015.png": {
+    "url": "assets/a5766fbf85dc.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_016.png": {
+    "url": "assets/2e22994a6042.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_016.png": {
+    "url": "assets/2e22994a6042.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_017.png": {
+    "url": "assets/81159a360f00.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_017.png": {
+    "url": "assets/81159a360f00.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_018.png": {
+    "url": "assets/e28671674b91.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_018.png": {
+    "url": "assets/e28671674b91.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_019.png": {
+    "url": "assets/25fe24e0830f.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_019.png": {
+    "url": "assets/25fe24e0830f.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_020.png": {
+    "url": "assets/ed7457f786e3.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_020.png": {
+    "url": "assets/ed7457f786e3.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_021.png": {
+    "url": "assets/60ae6d423385.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_021.png": {
+    "url": "assets/60ae6d423385.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_022.png": {
+    "url": "assets/332fc75c86b8.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_022.png": {
+    "url": "assets/332fc75c86b8.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_023.png": {
+    "url": "assets/b588812bb7ee.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_023.png": {
+    "url": "assets/b588812bb7ee.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_024.png": {
+    "url": "assets/cbd33884aa05.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_024.png": {
+    "url": "assets/cbd33884aa05.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_025.png": {
+    "url": "assets/d63e5883de41.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_025.png": {
+    "url": "assets/d63e5883de41.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_026.png": {
+    "url": "assets/09f87515ef28.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_026.png": {
+    "url": "assets/09f87515ef28.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_027.png": {
+    "url": "assets/568a415bad5d.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_027.png": {
+    "url": "assets/568a415bad5d.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_028.png": {
+    "url": "assets/111fa84d6b37.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_028.png": {
+    "url": "assets/111fa84d6b37.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_029.png": {
+    "url": "assets/9ce4e1123df6.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_029.png": {
+    "url": "assets/9ce4e1123df6.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_030.png": {
+    "url": "assets/f5251da5ec9a.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_030.png": {
+    "url": "assets/f5251da5ec9a.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_031.png": {
+    "url": "assets/dca503214b7a.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_031.png": {
+    "url": "assets/dca503214b7a.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_032.png": {
+    "url": "assets/1365fdda2921.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_032.png": {
+    "url": "assets/1365fdda2921.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_033.png": {
+    "url": "assets/67e8337a842e.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_033.png": {
+    "url": "assets/67e8337a842e.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_034.png": {
+    "url": "assets/9174aa90ac27.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_034.png": {
+    "url": "assets/9174aa90ac27.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_035.png": {
+    "url": "assets/7187ecd639d2.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_035.png": {
+    "url": "assets/7187ecd639d2.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_036.png": {
+    "url": "assets/9ca40a25b1ee.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_036.png": {
+    "url": "assets/9ca40a25b1ee.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_037.png": {
+    "url": "assets/51fd1ee1b0f0.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_037.png": {
+    "url": "assets/51fd1ee1b0f0.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_038.png": {
+    "url": "assets/cf08ac1b87ba.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_038.png": {
+    "url": "assets/cf08ac1b87ba.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_039.png": {
+    "url": "assets/56180663a304.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_039.png": {
+    "url": "assets/56180663a304.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_040.png": {
+    "url": "assets/f0e0a1e03538.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_040.png": {
+    "url": "assets/f0e0a1e03538.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_041.png": {
+    "url": "assets/b90435cfc363.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_041.png": {
+    "url": "assets/b90435cfc363.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_042.png": {
+    "url": "assets/b440817cb46c.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_042.png": {
+    "url": "assets/b440817cb46c.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_043.png": {
+    "url": "assets/9c6a43357822.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_043.png": {
+    "url": "assets/9c6a43357822.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_044.png": {
+    "url": "assets/204efb5ad013.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_044.png": {
+    "url": "assets/204efb5ad013.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_045.png": {
+    "url": "assets/fb2dd264496b.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_045.png": {
+    "url": "assets/fb2dd264496b.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_046.png": {
+    "url": "assets/635907b10452.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_046.png": {
+    "url": "assets/635907b10452.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_047.png": {
+    "url": "assets/4c40d002173d.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_047.png": {
+    "url": "assets/4c40d002173d.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_048.png": {
+    "url": "assets/e0a922b8e2d4.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_048.png": {
+    "url": "assets/e0a922b8e2d4.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_049.png": {
+    "url": "assets/89e5c5ea8e35.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_049.png": {
+    "url": "assets/89e5c5ea8e35.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_050.png": {
+    "url": "assets/dffc98f50729.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_050.png": {
+    "url": "assets/dffc98f50729.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_051.png": {
+    "url": "assets/326aac4e71ef.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_051.png": {
+    "url": "assets/326aac4e71ef.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_052.png": {
+    "url": "assets/bcbd419c828b.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_052.png": {
+    "url": "assets/bcbd419c828b.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_053.png": {
+    "url": "assets/4ea9e1e69387.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_053.png": {
+    "url": "assets/4ea9e1e69387.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_054.png": {
+    "url": "assets/f29f598d21b5.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_054.png": {
+    "url": "assets/f29f598d21b5.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_055.png": {
+    "url": "assets/064607149a61.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_055.png": {
+    "url": "assets/064607149a61.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_056.png": {
+    "url": "assets/244dd5109a8f.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_056.png": {
+    "url": "assets/244dd5109a8f.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_057.png": {
+    "url": "assets/be92023b369c.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_057.png": {
+    "url": "assets/be92023b369c.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_058.png": {
+    "url": "assets/d3037396b431.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_058.png": {
+    "url": "assets/d3037396b431.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_059.png": {
+    "url": "assets/48f6c51accf7.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_059.png": {
+    "url": "assets/48f6c51accf7.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_060.png": {
+    "url": "assets/2555883020c4.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_060.png": {
+    "url": "assets/2555883020c4.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_061.png": {
+    "url": "assets/d8d0b7c453b2.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_061.png": {
+    "url": "assets/d8d0b7c453b2.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_062.png": {
+    "url": "assets/ca22494c977b.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_062.png": {
+    "url": "assets/ca22494c977b.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_063.png": {
+    "url": "assets/88aae3f6e732.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_063.png": {
+    "url": "assets/88aae3f6e732.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_064.png": {
+    "url": "assets/095a12b9be15.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_064.png": {
+    "url": "assets/095a12b9be15.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_065.png": {
+    "url": "assets/5ff5ad71b395.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_065.png": {
+    "url": "assets/5ff5ad71b395.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_066.png": {
+    "url": "assets/871b5a8febfc.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_066.png": {
+    "url": "assets/871b5a8febfc.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_067.png": {
+    "url": "assets/175ea9495aef.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_067.png": {
+    "url": "assets/175ea9495aef.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_068.png": {
+    "url": "assets/f30b57efc191.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_068.png": {
+    "url": "assets/f30b57efc191.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_069.png": {
+    "url": "assets/04b52eacdfc1.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_069.png": {
+    "url": "assets/04b52eacdfc1.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_070.png": {
+    "url": "assets/717a89f0d65e.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_070.png": {
+    "url": "assets/717a89f0d65e.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_071.png": {
+    "url": "assets/32ced7ac3388.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_071.png": {
+    "url": "assets/32ced7ac3388.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_072.png": {
+    "url": "assets/2a989b5c1f1e.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_072.png": {
+    "url": "assets/2a989b5c1f1e.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_073.png": {
+    "url": "assets/25666cf320a8.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_073.png": {
+    "url": "assets/25666cf320a8.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_074.png": {
+    "url": "assets/338d714813a7.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_074.png": {
+    "url": "assets/338d714813a7.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_075.png": {
+    "url": "assets/231dbb12ed5c.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_075.png": {
+    "url": "assets/231dbb12ed5c.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_076.png": {
+    "url": "assets/9f466b551620.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_076.png": {
+    "url": "assets/9f466b551620.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/Animus_077.png": {
+    "url": "assets/98cc8b325ff8.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/Animus_077.png": {
+    "url": "assets/98cc8b325ff8.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/gallery_painting.jpg": {
+    "url": "assets/4bec4f3a014d.webp",
+    "width": 768,
+    "height": 432
+  },
+  "assets/image/gallery_painting.jpg": {
+    "url": "assets/4bec4f3a014d.webp",
+    "width": 768,
+    "height": 432
+  },
+  "image/image001.png": {
+    "url": "assets/74a76b0365fd.webp",
+    "width": 768,
+    "height": 424
+  },
+  "assets/image/image001.png": {
+    "url": "assets/74a76b0365fd.webp",
+    "width": 768,
+    "height": 424
+  },
+  "image/image002.png": {
+    "url": "assets/6a926db369dd.webp",
+    "width": 768,
+    "height": 423
+  },
+  "assets/image/image002.png": {
+    "url": "assets/6a926db369dd.webp",
+    "width": 768,
+    "height": 423
+  },
+  "image/image003.png": {
+    "url": "assets/1f057f57cac0.webp",
+    "width": 768,
+    "height": 427
+  },
+  "assets/image/image003.png": {
+    "url": "assets/1f057f57cac0.webp",
+    "width": 768,
+    "height": 427
+  },
+  "image/image004.png": {
+    "url": "assets/c52ebb618b22.webp",
+    "width": 768,
+    "height": 420
+  },
+  "assets/image/image004.png": {
+    "url": "assets/c52ebb618b22.webp",
+    "width": 768,
+    "height": 420
+  },
+  "image/image005.png": {
+    "url": "assets/e3e0d28d7e8b.webp",
+    "width": 768,
+    "height": 422
+  },
+  "assets/image/image005.png": {
+    "url": "assets/e3e0d28d7e8b.webp",
+    "width": 768,
+    "height": 422
+  },
+  "image/image006.png": {
+    "url": "assets/7e341fb4e388.webp",
+    "width": 768,
+    "height": 424
+  },
+  "assets/image/image006.png": {
+    "url": "assets/7e341fb4e388.webp",
+    "width": 768,
+    "height": 424
+  },
+  "audio/sfx/beam_fire.ogg": {
+    "url": "assets/54acd2505f99.mp3"
+  },
+  "assets/audio/sfx/beam_fire.ogg": {
+    "url": "assets/54acd2505f99.mp3"
+  },
+  "audio/sfx/block_break.ogg": {
+    "url": "assets/2d32352bded2.mp3"
+  },
+  "assets/audio/sfx/block_break.ogg": {
+    "url": "assets/2d32352bded2.mp3"
+  },
+  "audio/sfx/door_open.ogg": {
+    "url": "assets/d9a697110c0f.mp3"
+  },
+  "assets/audio/sfx/door_open.ogg": {
+    "url": "assets/d9a697110c0f.mp3"
+  },
+  "audio/sfx/enemy_death.ogg": {
+    "url": "assets/785a778de8c6.mp3"
+  },
+  "assets/audio/sfx/enemy_death.ogg": {
+    "url": "assets/785a778de8c6.mp3"
+  },
+  "audio/sfx/enemy_hit.ogg": {
+    "url": "assets/eb1be2390472.mp3"
+  },
+  "assets/audio/sfx/enemy_hit.ogg": {
+    "url": "assets/eb1be2390472.mp3"
+  },
+  "audio/sfx/energy_pickup.ogg": {
+    "url": "assets/60eb2794e42b.mp3"
+  },
+  "assets/audio/sfx/energy_pickup.ogg": {
+    "url": "assets/60eb2794e42b.mp3"
+  },
+  "audio/sfx/footstep.ogg": {
+    "url": "assets/6b06a8d34bec.mp3"
+  },
+  "assets/audio/sfx/footstep.ogg": {
+    "url": "assets/6b06a8d34bec.mp3"
+  },
+  "audio/sfx/gorilla_jump.ogg": {
+    "url": "assets/0d3fe54ef89a.mp3"
+  },
+  "assets/audio/sfx/gorilla_jump.ogg": {
+    "url": "assets/0d3fe54ef89a.mp3"
+  },
+  "audio/sfx/gorilla_stomp_land.ogg": {
+    "url": "assets/a377a7579742.mp3"
+  },
+  "assets/audio/sfx/gorilla_stomp_land.ogg": {
+    "url": "assets/a377a7579742.mp3"
+  },
+  "audio/sfx/gorilla_throw.ogg": {
+    "url": "assets/2e5fe192dd44.mp3"
+  },
+  "assets/audio/sfx/gorilla_throw.ogg": {
+    "url": "assets/2e5fe192dd44.mp3"
+  },
+  "audio/sfx/gorilla_tile_restore.ogg": {
+    "url": "assets/d4fcae4d25cd.mp3"
+  },
+  "assets/audio/sfx/gorilla_tile_restore.ogg": {
+    "url": "assets/d4fcae4d25cd.mp3"
+  },
+  "audio/sfx/jump.ogg": {
+    "url": "assets/4a3d79621b9e.mp3"
+  },
+  "assets/audio/sfx/jump.ogg": {
+    "url": "assets/4a3d79621b9e.mp3"
+  },
+  "audio/sfx/land.ogg": {
+    "url": "assets/e61e5fe27ed7.mp3"
+  },
+  "assets/audio/sfx/land.ogg": {
+    "url": "assets/e61e5fe27ed7.mp3"
+  },
+  "audio/sfx/ledge_grab.ogg": {
+    "url": "assets/8287b208ca71.mp3"
+  },
+  "assets/audio/sfx/ledge_grab.ogg": {
+    "url": "assets/8287b208ca71.mp3"
+  },
+  "audio/sfx/low_health_beep.ogg": {
+    "url": "assets/ebc9a228173c.mp3"
+  },
+  "assets/audio/sfx/low_health_beep.ogg": {
+    "url": "assets/ebc9a228173c.mp3"
+  },
+  "audio/sfx/menu_click.ogg": {
+    "url": "assets/53d52b6936b7.mp3"
+  },
+  "assets/audio/sfx/menu_click.ogg": {
+    "url": "assets/53d52b6936b7.mp3"
+  },
+  "audio/sfx/menu_hover.ogg": {
+    "url": "assets/b1cef1875e3f.mp3"
+  },
+  "assets/audio/sfx/menu_hover.ogg": {
+    "url": "assets/b1cef1875e3f.mp3"
+  },
+  "audio/sfx/menu_select.ogg": {
+    "url": "assets/5fb854d5068b.mp3"
+  },
+  "assets/audio/sfx/menu_select.ogg": {
+    "url": "assets/5fb854d5068b.mp3"
+  },
+  "audio/sfx/missile_fire.ogg": {
+    "url": "assets/2fea2e22194c.mp3"
+  },
+  "assets/audio/sfx/missile_fire.ogg": {
+    "url": "assets/2fea2e22194c.mp3"
+  },
+  "audio/sfx/missile_pickup.ogg": {
+    "url": "assets/d52ebe67fb4c.mp3"
+  },
+  "assets/audio/sfx/missile_pickup.ogg": {
+    "url": "assets/d52ebe67fb4c.mp3"
+  },
+  "audio/sfx/player_death.ogg": {
+    "url": "assets/2550917908bd.mp3"
+  },
+  "assets/audio/sfx/player_death.ogg": {
+    "url": "assets/2550917908bd.mp3"
+  },
+  "audio/sfx/player_hit.ogg": {
+    "url": "assets/9e85ba152363.mp3"
+  },
+  "assets/audio/sfx/player_hit.ogg": {
+    "url": "assets/9e85ba152363.mp3"
+  },
+  "audio/sfx/powerup_energy.ogg": {
+    "url": "assets/1fb8697bdb58.mp3"
+  },
+  "assets/audio/sfx/powerup_energy.ogg": {
+    "url": "assets/1fb8697bdb58.mp3"
+  },
+  "audio/sfx/powerup_missile.ogg": {
+    "url": "assets/a0c32f4f50f7.mp3"
+  },
+  "assets/audio/sfx/powerup_missile.ogg": {
+    "url": "assets/a0c32f4f50f7.mp3"
+  },
+  "audio/sfx/siren_freeze.ogg": {
+    "url": "assets/9aac3ea40925.mp3"
+  },
+  "assets/audio/sfx/siren_freeze.ogg": {
+    "url": "assets/9aac3ea40925.mp3"
+  },
+  "audio/sfx/siren_jump.ogg": {
+    "url": "assets/d3ffa699a2ae.mp3"
+  },
+  "assets/audio/sfx/siren_jump.ogg": {
+    "url": "assets/d3ffa699a2ae.mp3"
+  },
+  "audio/sfx/siren_laser.ogg": {
+    "url": "assets/f046eb98bf03.mp3"
+  },
+  "assets/audio/sfx/siren_laser.ogg": {
+    "url": "assets/f046eb98bf03.mp3"
+  },
+  "audio/sfx/spike_damage.ogg": {
+    "url": "assets/560b87988616.mp3"
+  },
+  "assets/audio/sfx/spike_damage.ogg": {
+    "url": "assets/560b87988616.mp3"
+  },
+  "audio/sfx/spin_jump.ogg": {
+    "url": "assets/a1abe60c6c74.mp3"
+  },
+  "assets/audio/sfx/spin_jump.ogg": {
+    "url": "assets/a1abe60c6c74.mp3"
+  },
+  "audio/sfx/wall_jump.ogg": {
+    "url": "assets/2faddc53b6f2.mp3"
+  },
+  "assets/audio/sfx/wall_jump.ogg": {
+    "url": "assets/2faddc53b6f2.mp3"
+  },
+  "audio/sfx/wall_slide.ogg": {
+    "url": "assets/c7d9ec9fdea1.mp3"
+  },
+  "assets/audio/sfx/wall_slide.ogg": {
+    "url": "assets/c7d9ec9fdea1.mp3"
+  },
+  "audio/sfx/weapon_switch.ogg": {
+    "url": "assets/937a8ccfd3d1.mp3"
+  },
+  "assets/audio/sfx/weapon_switch.ogg": {
+    "url": "assets/937a8ccfd3d1.mp3"
+  },
+  "audio/sfx/x_parasite_spawn.ogg": {
+    "url": "assets/b25669eb5575.mp3"
+  },
+  "assets/audio/sfx/x_parasite_spawn.ogg": {
+    "url": "assets/b25669eb5575.mp3"
+  }
+}

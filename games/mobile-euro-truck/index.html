@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preload" as="image" fetchpriority="high" href="early.webp">
+<title>我在手机玩欧卡</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+body{margin:0;background:#0c0c0b;color:ivory;overflow:hidden;font:14px system-ui;display:grid;place-items:center;height:100dvh}
+main{position:relative;overflow:hidden;background:#16130f;isolation:isolate;container-type:inline-size}
+canvas{position:absolute;width:100%;left:0;display:block;pointer-events:none}
+#view{top:0}#hud{inset:0;height:100%}
+[hidden]{display:none!important}
+button{font:inherit;background:none;color:inherit;border:0;cursor:pointer;padding:0}button:active{opacity:.65}
+#retry,#tip,#notice,#panel,#bar{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:13px 23px;text-align:center;white-space:nowrap;color:#fff8ea;background:linear-gradient(140deg,#1e2125eb,#090a0bed);border:1px solid #ffffff32;box-shadow:0 4px 18px #0005;font-size:clamp(12px,3.3cqw,17px);line-height:1.55;letter-spacing:.03em;border-radius:18px}
+#tip b{font-size:1.22em}#tip small{display:block;color:#e2d9cc;font-size:.94em}
+#pause{position:absolute;right:3%;top:max(.55%,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:#10121866;color:#fff9;font-weight:bold;letter-spacing:1px}
+#bar{padding:0;width:92%;height:clamp(54px,15cqw,70px);display:grid;grid-template-columns:1fr 30% max(44px,21%);align-items:center;line-height:1.3;bottom:max(2.7%,env(safe-area-inset-bottom))}
+#radio{display:flex;align-items:center;justify-content:center;gap:2.3cqw;text-align:left;width:100%;height:100%}
+#radio i{display:flex;gap:2px;align-items:center;color:#ffbf77;height:22px}
+#radio i em{display:block;width:3px;height:12px;border-radius:1px;background:currentColor;animation:meter .95s ease-in-out infinite alternate}
+#radio i em:nth-child(2){height:21px;animation-delay:-.71s}#radio i em:nth-child(3){height:16px;animation-delay:-.25s}#radio i em:nth-child(4){height:10px;animation-delay:-.43s}
+#radio.off i em{animation:none;height:2px}
+@keyframes meter{to{transform:scaleY(.28)}}
+#bar button *{pointer-events:none}#radio b,#trip{font:600 1.04em system-ui;font-variant-numeric:tabular-nums}
+#bar small{font-size:.86em;display:block;color:#c3c5c7}
+#radio small{color:#ffcb95}
+#meter{border-inline:1px solid #ffffff24}
+#weather{height:100%}#weather svg{display:block;margin:0 auto 2px;width:25px;height:20px;fill:none;stroke:#ffe2b6;stroke-width:1.7;stroke-linecap:round}
+#weather[data-wet=true] svg{stroke:#93dafa}
+#notice{bottom:14%;pointer-events:none;border-radius:50px;padding:6px 14px;font-weight:500}
+#notice.danger{color:#fff3dd;background:#a8351be6}
+#panel{width:88%;padding:23px 15px 17px;bottom:max(4%,env(safe-area-inset-bottom));line-height:1.95}
+#panel strong{font-size:1.38em;display:block}#panel small{color:#c9c8c5;font-size:.92em}
+#panel label{display:flex;align-items:center;gap:16px;justify-content:center;height:52px}input{accent-color:#ffc181;width:54%;height:44px}
+#resume{display:block;margin-inline:auto;background:#ffcf98;color:#25190e;border-radius:12px;height:45px;width:90%;margin-top:12px;font-weight:bold}
+body{background:#191815}
+
+main{max-width:100vw}
+#brand{position:absolute;left:4%;top:7px;font-size:clamp(11px,3.3cqw,16px);font-weight:600;letter-spacing:.06em;color:white;text-shadow:0 1px 4px #000;background:#15171b80;padding:5px 10px;border-radius:12px}
+@media (min-aspect-ratio: 2/3){#area #bar{width:min(94%,490px);height:54px}#area #notice{bottom:max(13%,72px)}}
+#area{position:absolute;inset:var(--top,0px) var(--right,0px) var(--bottom,0px) 0;pointer-events:none}
+#area button,#panel,#bar{pointer-events:auto}
+#finger{width:22px;height:22px;border-radius:50%;background:white;box-shadow:0 0 0 6px #fff5;position:absolute;top:57%;left:47%;opacity:0}
+#notice{bottom:max(18%,78px)}
+#bar{width:96%;bottom:max(1%,env(safe-area-inset-bottom));font-size:clamp(10px,3cqw,16px)}
+#panel{white-space:normal;width:96%;max-height:95%;overflow:auto;touch-action:pan-y}
+@media(max-height:560px){#panel{font-size:11px;line-height:1.35;padding:8px}#bar{height:44px}}
+#area.recovering>:not(#retry){display:none}
+#retry{top:50%;bottom:auto;transform:translate(-50%,-50%);white-space:normal;width:max-content;max-width:96%;min-height:48px}
+#retry b{display:block;color:#ffcf98}
+#retry:hover b,#retry:focus-visible b{text-decoration:underline}
+
+/* Insets may change after the host's last safe message. Keep the 52/76 px
+   shell controls clear, without counting device insets twice or reserving
+   shell space on the standalone page. */
+#area{
+ --header:min(52px,var(--top,0px));
+ --footer:min(76px,var(--bottom,0px));
+ top:max(var(--top,0px),calc(var(--header) + env(safe-area-inset-top,0px)));
+ right:max(var(--right,0px),env(safe-area-inset-right,0px));
+ bottom:max(var(--bottom,0px),calc(var(--footer) + env(safe-area-inset-bottom,0px)));
+ left:max(var(--left,0px),env(safe-area-inset-left,0px));
+ container-type:size
+}
+#brand{max-width:70%;overflow-wrap:anywhere;letter-spacing:normal}
+#panel,#retry,#notice,#tip{max-width:96%;white-space:normal;overflow-wrap:anywhere}
+#tip,#retry,#notice{width:max-content;letter-spacing:normal}
+#tip{padding:10px 14px}
+#panel{top:50%;bottom:auto;transform:translate(-50%,-50%);max-width:490px;max-height:98%;overscroll-behavior:contain}
+#panel :not(input):not(button){touch-action:pan-y}
+#panel label{line-height:1.15}
+#bar{min-height:46px;letter-spacing:normal;font-size:clamp(11px,3.1cqw,15px)}
+#bar button,#meter{min-width:0;overflow-wrap:anywhere;white-space:normal}
+#radio{gap:1.3cqw}
+#pause{color:#fff;background:#141820a8;top:6px;right:10px}
+@container (max-width:330px){#radio i{display:none}#bar{grid-template-columns:44% 32% 24%}#bar small{font-size:10px}}
+@media (orientation:landscape){
+ #area #bar{left:auto;right:1.4%;transform:none;bottom:2%;height:clamp(44px,14vh,60px);width:min(100%,clamp(212px,52%,470px));font-size:clamp(11px,1.65vw,15px)}
+ #area #notice{left:2%;bottom:3%;transform:none;max-width:42%;font-size:clamp(11px,1.6vw,16px);padding:6px 10px;line-height:1.25}
+ #area #tip{bottom:3%;font-size:clamp(12px,1.85vw,17px);max-width:80%}
+ #area #panel{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:center;width:min(96%,720px);max-width:none;line-height:1.3;padding:12px 16px;font-size:clamp(12px,2.8vh,17px)}
+ #panel strong,#panel #stats,#panel #longest,#panel label{grid-column:1}
+ #panel label{height:44px;gap:7px}
+ #panel .guide{grid-column:2;grid-row:1/4}
+ #resume{grid-column:2;margin-top:0;height:44px}
+}
+@media (orientation:landscape) and (max-width:700px){#radio i{display:none}#bar small{font-size:10px}}
+@media (orientation:landscape) and (max-width:500px){#area #bar{width:96%;right:2%}#area #notice{bottom:52px;max-width:75%}}
+#book{margin:.5em 0;color:#ffdd9e;line-height:1.35;font-weight:600;font-size:clamp(10px,2.9cqw,13px)}
+#album{margin-top:.5em;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35em}
+#album span{display:grid;place-items:center;min-height:1.98em;font-size:.93em;padding:2px;color:#c4bfba;border:1px dashed #ffffff38;border-radius:.4em;background:#141c25a6}
+#album .earned{color:#281803;background:#ffc574;border:1px solid #ffe3b8}
+#album .sky.earned{color:#0a2921;background:#8cefd0;border:1px solid #cbffe3}
+@media(orientation:landscape){#book{grid-column:2;grid-row:1/5;font-size:clamp(10px,2.75vh,13px)}#area #panel label{grid-row:4}#panel .guide{grid-column:1;grid-row:5}#area #resume{grid-row:5}#album{gap:3px}}
+@media(max-height:340px){#panel .guide{display:none}#album span{min-height:1.65em}#book{margin:0}}
+#bar #velocity{display:none}
+@media(orientation:landscape){
+ #meter{line-height:1.1;font-variant-numeric:tabular-nums}
+ #meter #trip{font:inherit;font-size:.87em}
+ #bar #velocity{display:block;font-size:1em;font-weight:700;color:#fff1d6;white-space:nowrap}
+}
+#notice.lend::before,#notice.merge::before{content:"";display:inline-block;width:24px;height:8px;border-radius:8px;margin-right:7px;vertical-align:middle;background:radial-gradient(circle at 4px 4px,#ffcc8f 3.5px,transparent 4px) no-repeat #ffffff36;background-size:8px 8px;animation:swipeCue .92s ease-in-out infinite}
+#notice.lend::before{animation-direction:reverse}
+@keyframes swipeCue{0%,12%{background-position:left}88%,100%{background-position:right}}
+@media(prefers-reduced-motion:reduce){#notice.lend::before,#notice.merge::before{display:none}}
+</style>
+<main><canvas id="view"></canvas><canvas id="hud"></canvas>
+<div id="area"><div id="brand" data-text="title">我在手机玩欧卡</div><div id="finger" hidden></div><button id="pause" data-aria="pause" hidden aria-label="暂停">Ⅱ</button><div id="tip"><b data-text="title"></b><small data-text="start"></small><small data-text="how"></small></div>
+<div id="notice" hidden></div>
+<div id="bar" hidden>
+<button id="radio" data-aria="radio" aria-label="切换电台"><i><em></em><em></em><em></em><em></em></i><span><b id="freq"></b><small id="genre"></small></span></button>
+<div id="meter"><small id="velocity"></small><b id="trip"></b><small id="passed"></small></div>
+<button id="weather" data-aria="weather" aria-label="切换天气"><svg viewBox="0 0 30 24"><path d="M9 18a5 5 0 1 1 0-10 7 7 0 0 1 13 2 4 4 0 1 1 0 8Z"/><path d="M9 21l-1 2m7-2-1 2m7-2-1 2"/></svg><small id="climate"></small></button>
+</div>
+<section id="panel" hidden><strong data-text="paused">旅途暂停</strong><div id="stats"></div><small id="longest"></small><div id="book"><div id="journal"></div><div id="album"></div></div>
+<label><span data-text="volume">电台音量</span><input id="volume" type="range" min="0" max="1" step=".01"></label>
+<small class="guide"><span data-text="directions"></span><br><span data-text="instruments"></span></small>
+<button id="resume" data-text="resume">继续驾驶</button></section>
+<button id="retry" hidden><span>画面中断，已暂停</span><b data-text="retry">点击重试</b></button></div></main>
+<script src="./language-data.js"></script><script src="road.js"></script><script src="language.js"></script><script src="cabin.js"></script><script src="weather.js"></script><script src="session.js"></script><script src="sound.js"></script><script src="detour.js"></script><script src="drive.js"></script></html>

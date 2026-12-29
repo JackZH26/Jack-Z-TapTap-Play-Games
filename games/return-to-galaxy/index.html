@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>重返银河</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body><main id="console">
+<aside id="shop-panel" role="dialog" aria-label="装备补给" hidden><div class="shop-header"><strong id="shop-title">装备补给</strong><button id="shop-close" aria-label="关闭商店">关闭</button></div><p id="shop-gold"></p><div id="shop-items"></div></aside>
+  <header><h1>重返银河 <span>POCKET</span></h1><div class="power-group"><span id="mode">正在启动</span><i class="power"></i></div></header>
+  <section class="display">
+    <div class="viewport"><canvas id="screen" width="1280" height="720" aria-label="重返银河游戏画面"></canvas><div id="loading">正在进入第一关…</div><div id="pause-overlay" hidden><b>航行暂停</b><button id="resume">继续探索</button></div><button id="retry" hidden>再来一局</button></div>
+    <div class="readout"><span id="stage">01 / 12 · 空间站</span><span id="hp">能量 99</span><span id="points">0 分</span></div>
+  </section>
+  <section class="controls"><div id="joystick" aria-label="八方向虚拟摇杆" role="button" tabindex="0"><div class="cross"></div><div id="stick"><i></i></div><span id="ghost" hidden></span></div>
+    <div class="buttons"><button id="morph" class="aux">变球</button><button class="missile aux" data-keys="75,74"><span>导弹</span><small id="missile-count">30</small></button><button class="fire action" data-keys="74"><strong>B</strong><small>射击</small></button><button class="jump action" data-keys="32"><strong>A</strong><small>跳跃</small></button></div></section>
+  <nav aria-label="游戏菜单"><button id="shop">商店</button><button id="pause">暂停</button><button id="auto">让 AI 玩</button><button id="sound">声音</button></nav>
+</main><script type="module" src="game.js"></script></body></html>

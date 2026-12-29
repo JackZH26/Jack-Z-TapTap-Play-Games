@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title data-i18n="ui.title"></title><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./src/style.css"></head>
+<body>
+<canvas id="game"></canvas>
+<section id="welcome"><img id="cover" alt=""><aside><div class="small" data-i18n="ui.kicker"></div><h1 data-i18n="ui.heading"></h1><div id="intro" data-i18n="ui.intro"></div><button id="start" disabled data-i18n="ui.loading"></button><div class="guide"><span data-i18n="ui.controls"></span><span class="keyhint" data-i18n="ui.keyboard"></span></div></aside></section>
+<div id="hud" hidden>
+<div id="dial"><b id="speed">0</b><small> KM/H</small><div id="km"></div></div>
+<nav><button id="sound" data-i18n-aria="ui.sound"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z" fill="currentColor"/><path id="wave" d="M16 8Q20 12 16 16M19 5Q26 12 19 19" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+<button id="pause" data-i18n-aria="ui.pause"><svg viewBox="0 0 24 24"><path d="M6 5H10V19H6ZM14 5H18V19H14Z" fill="currentColor"/></svg></button></nav>
+<div id="finger" hidden></div><div id="zone"></div><div id="hint"></div>
+</div>
+<section id="panel" hidden><article>
+<div class="small" id="label"></div><h2 id="title"></h2>
+<p id="summary"></p><div id="community" hidden><span id="rival"></span><button id="recover" hidden data-i18n="ui.recover"></button></div><div id="album"></div><span id="more" hidden data-i18n="ui.more"></span>
+<div id="filmroll" hidden><div id="photos"></div><div id="strip"></div></div><div class="choose"><label for="sky" data-i18n="ui.sky"></label><select id="sky"></select></div><div class="buttons"><button id="resume" data-i18n="ui.resume"></button><button id="restart" data-i18n="ui.restart"></button></div>
+</article></section>
+<section id="lightbox" hidden><img id="print" alt=""><div id="caption"></div><div class="actions"><a id="download" data-i18n="ui.download"></a><button id="share" data-i18n="ui.share"></button><button id="close" data-i18n="ui.close"></button></div></section><script type="module" src="./src/main.js"></script>
+</body></html>

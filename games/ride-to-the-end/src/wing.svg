@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="248" viewBox="0 0 420 248">
+  <title>Swallow, dusk over the salt flats</title>
+  <circle fill="#df5b43" cx="210" cy="124" r="114"/>
+  <path fill="#ffd4a4" d="M89 149h242v10H89zm0 27h242v7H89zm0 24h242v5H89z"/>
+  <path d="M8 32q113 7 183 66c18-27 48-15 55-3l35 7-36 9Q313 53 412 46q-93 43-122 89-19 26-67 25l42 75-61-52-80 48 53-79Q115 89 8 32Z" fill="#183947" stroke="#ffe6b8" stroke-width="10" stroke-linejoin="round"/>
+  <path fill="#15998e" d="M81 54q56 15 109 58l-20 4zm173 72q46-38 90-52l-69 53z"/>
+  <path fill="#fff2cf" d="M184 131q32 12 50-9-8 28-30 29z"/>
+  <circle cx="227" cy="97" r="4.5" fill="#fff2cf"/>
+</svg>

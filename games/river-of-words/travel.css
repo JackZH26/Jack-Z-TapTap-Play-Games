@@ -1,0 +1,59 @@
+/* Story leaves. One open spread in landscape and a single column in portrait. */
+.windTabs.volumes{grid-template-columns:repeat(4,minmax(0,1fr))}
+#sheet[data-page="diary"] .entries{gap:8px}
+.entries .panel img{min-height:75px}
+#sheet[data-page="talePage"] .block,#sheet[data-page="diary"] .block{gap:11px}
+.journalArt{position:relative;display:block;width:100%;border-radius:11px;overflow:hidden}
+.journalArt img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.journalArt i{position:absolute;top:8px;right:8px;border-radius:24px;border:1px solid #f3daae9c;background:#0f2d3cd9;font:600 13px/1.1 var(--body);color:#fff5d9;padding:6px 11px}
+.routes{display:grid;gap:8px}
+.routes button{font-size:16px}
+.routes button:first-child{background:#d7e2d9;border-color:#9cb7a0}
+.paperNote{border-left:3px solid #b85b35;padding-left:12px}
+.paperNote b{font:600 18px/1.6 var(--serif);color:#863416}
+.soundWord{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;border-radius:11px;background:#f4e3bc;padding:9px;font:530 15px/1.43 var(--body);color:#70341b;min-height:54px}
+.soundWord b{font:600 23px/1.42 var(--serif);letter-spacing:1px}
+.soundWord small{display:block;font:500 14px/1.44 var(--body);color:#784327;margin-top:6px}
+#sheet .readLine{border:1px solid #dcb879;padding:11px}
+#sheet .readLine b{font:600 clamp(19px,5.9vw,26px)/1.5 var(--serif);letter-spacing:0}
+.reflection{align-items:center}
+.reflection button{font:600 33px/1.1 var(--serif);color:#983721;min-height:56px;min-width:48px}
+.reflection small,.actors small{display:block;font:500 13px/1.32 var(--body);margin-top:3px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.tagrow button{flex:1;padding:7px 9px;min-width:46px;font:600 24px/1.32 var(--serif)}
+.tagrow.actors button,.tagrow.strips button{white-space:nowrap;font-size:19px}
+.tagrow.strips button{flex-basis:auto}
+.tagrow.strips button:disabled{opacity:.49;background:#e2cfad}
+#storySlots,#recite{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+#storySlots b,#recite b{font:600 20px/1.68 var(--serif);min-width:1.8em;text-align:center;border-bottom:1px solid #927146;background:#dcc8a144}
+#recite .inked{background:#eadbb766;color:#a23f22;border-color:#8a9d7f}
+.seating{margin:auto;width:min(295px,100%);display:grid;grid-template-columns:32% 36% 32%;grid-template-rows:44px 44px 44px;row-gap:5px;align-items:center;justify-items:center;background:radial-gradient(ellipse at center,#c59c713f,transparent 71%)}
+.seating button{width:92%;padding:6px;min-height:44px;background:#faedd5;border:1px solid #bd9661;font-size:16px;font-family:var(--serif)}
+.seating b{grid-row:2;grid-column:2;display:grid;place-content:center;min-width:84%;background:#184447;height:44px;border-radius:6px;border:3px double #e4bd84;color:#ffe7b4;font:600 17px var(--serif)}
+.seating button:nth-child(1){grid-column:2;grid-row:1}
+.seating button:nth-child(2){grid-column:1;grid-row:2}
+.seating button:nth-child(3){grid-column:3;grid-row:2}
+.seating button:nth-child(4){grid-column:2;grid-row:3}
+.seating button:disabled{background:#9a3b26;color:#fff1cf;opacity:1}
+#sheet #branchMessage{text-align:center;color:#71432c}
+#sheet .walkLink{padding:10px}
+#sheet[data-page="talePage"] .sideinfo{gap:11px}
+@media(min-aspect-ratio:6/5){
+ #sheet[data-page="talePage"]{width:min(1036px,100%)}
+ #sheet[data-page="talePage"] .block{display:grid;grid-template-columns:49% 1fr;grid-template-rows:auto 1fr;align-items:start}
+ #sheet[data-page="talePage"] .bar{grid-column:2;grid-row:1}
+ #sheet[data-page="talePage"] .journalArt{grid-column:1;grid-row:1 / 3;position:sticky;top:12px;align-self:start}
+ #sheet[data-page="talePage"] .sideinfo{grid-column:2;grid-row:2}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #sheet[data-page="talePage"] .block{padding:12px;gap:8px 13px}
+ #sheet[data-page="talePage"] .sideinfo{gap:8px}
+ #sheet[data-page="talePage"] :is(.routes button,.tagrow button,.actionrow button){padding:6px 7px;min-height:44px}
+ #sheet[data-page="talePage"] .journalArt{max-height:calc(var(--inside) - 50px)}
+ #sheet[data-page="talePage"] .journalArt img{max-height:calc(var(--inside) - 50px)}
+ #sheet[data-page="talePage"] :is(.note,.readLine){padding:8px}
+ #sheet[data-page="talePage"] .note img{width:36px}
+ #sheet[data-page="talePage"] :is(p,.situation,.routes button){font-size:14px;line-height:1.4}
+ #sheet[data-page="talePage"] :is(.readLine b,.bar h2){font-size:19px}
+}
+

@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><script src="./language-data.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>321！点火！ · 42 号发射场</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./hud.css"></head>
+<body><main>
+<header><span data-port42></span><div id="brand"><b>321！点火！</b><small>LIFTOFF  /  42</small></div><button id="history">任务档案　001 / 100</button><button id="audio" aria-label="切换音效">声开</button></header>
+<section id="stage"><canvas id="display"></canvas><div id="loading">装配车间　/　正在载入材质</div>
+<div id="label"><small id="date"></small><h1 id="title"></h1><span id="desc"></span></div>
+<div id="camera"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button id="home" aria-label="还原镜头">◎</button></div>
+<div id="deck"><button data-view="bay">车间</button><button data-view="rocket">整箭</button><button data-view="part">特写</button><button data-view="payload">载荷</button></div>
+<div id="benchHUD" hidden><div id="partTitle"></div><div id="seat"></div><div hidden id="fitHint"></div><div id="trace"></div><button id="grip">拖动</button><button id="socket">接口</button></div>
+<button hidden id="transit" aria-label="查看天宫空间站">追踪天宫</button><button id="cut" hidden>剖视</button><div id="timeline" hidden></div><div id="tag"></div><div id="inspect"></div><div id="friend" hidden></div></section>
+<aside id="panel"></aside></main>
+<i id="pointer" hidden></i><dialog id="dialog"></dialog>
+<script type="module" src="./main.js"></script></body></html>

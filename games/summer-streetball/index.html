@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><title>夏日街篮</title><meta charset="UTF-8"><script src="./language-data.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <link rel="icon" href="./cover.webp" />
+    
+    <link rel="preload" href="./assets/summer/lineup.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="./assets/summer/dawn.webp" as="image" fetchpriority="high" />
+    <link rel="modulepreload" href="./src/main.js" />
+    <link rel="modulepreload" href="./src/match.js" />
+    <link rel="modulepreload" href="./src/flat.js" />
+    <link rel="modulepreload" href="./src/ground.js" />
+    <link rel="modulepreload" href="./src/sideline.js" />
+    <link rel="modulepreload" href="./src/language.js" />
+    <link rel="modulepreload" href="./src/words.js" />
+    <link rel="modulepreload" href="./src/session.js" />
+    <link rel="modulepreload" href="./src/controls.js" />
+    <link rel="modulepreload" href="./src/sound.js" />
+    
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <canvas id="court"></canvas>
+    <div id="surface" data-aria="arena" aria-label="拖动摇杆移动，点场上方向突破或无球要球"></div>
+    <header>
+      <div id="brand"><span data-word="brand">夏日街篮</span> <small>SUMMER 3×3</small></div>
+      <button id="gear" data-aria="gear" aria-label="暂停与设置"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg></button>
+      <div id="score">
+        <strong><span data-word="wave">浪尖</span>　<b id="a">0</b></strong
+        ><em id="time">3:00</em><strong><b id="b">0</b>　<span data-word="sun">落日</span></strong>
+      </div>
+      <div id="pos"><b id="runner"></b><span id="state"></span>　<i id="clock">12</i></div>
+      <div id="friend"></div>
+    </header>
+    <div id="marks"></div>
+    <div id="direction" aria-hidden="true" hidden><svg width="40" height="26" viewBox="0 0 40 26"><path d="M4 6h17V2l14 11-14 11v-5H4Z" fill="#ffe76e" stroke="#132443" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div id="meter" hidden>
+      <div></div>
+      <i></i>
+    </div>
+    <div id="energy" hidden></div>
+    <div id="line"></div>
+    <div id="message"></div>
+    <div id="callout" hidden>
+      <small id="style"></small>
+      <div id="hero"></div>
+      <label id="assist"></label><span data-word="skip">轻点继续</span>
+    </div>
+    <footer id="pad">
+      <div id="stick"><b aria-hidden="true"></b><i></i></div>
+      <div id="actions">
+        <button data-k="pick"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 18V6h10l-3-3m3 3-3 3M20 6v12H10l3 3m-3-3 3-3"/></svg><span>挡拆</span><small>W</small></button>
+        <button data-k="pass"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h7M2 12h4m-4 6h7 M9 12a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 7q6 5 0 10"/></svg><span>传球</span><small>S</small></button>
+        <button data-k="dash"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h14l-4-4m4 4-4 4M7 17h14l-4-4m4 4-4 4"/></svg><span>突破</span><small>A</small></button>
+        <button data-k="shot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M5 5l14 14M5 19 19 5M2 11q10 0 11-9m-2 20q1-9 11-9"/></svg><span>投篮</span><small>D</small></button>
+      </div>
+      <div id="hint"></div>
+    </footer>
+    <div class="veil" id="menu" hidden>
+      <section>
+        <div class="sheet-body">
+          <div>
+            <h2 data-word="break">场边休息</h2>
+            <p id="guide"></p>
+            <p id="practice"></p>
+          </div>
+          <div>
+            <div id="options"></div>
+            <button id="mode"></button>
+          </div>
+        </div>
+        <div class="sheet-actions">
+          <button id="change" data-word="change">换人并重开</button>
+          <button class="prime" id="resume" data-word="resume">继续比赛</button>
+        </div>
+      </section>
+    </div>
+    <div class="veil" id="select" hidden>
+      <section>
+        <div class="sheet-body">
+          <h2 data-word="roster">选择出场球员</h2>
+          <div id="roster"></div>
+        </div>
+        <div class="sheet-actions"><button id="back" data-word="back">返回</button></div>
+      </section>
+    </div>
+    <div class="veil" id="over" hidden>
+      <section>
+        <div class="sheet-body">
+          <div>
+            <h2 id="result"></h2>
+            <p id="personal"></p>
+            <p id="titles"></p>
+            <p id="nextPlay"></p>
+          </div>
+          <div>
+            <table id="stats"></table>
+            <p id="credit"></p>
+          </div>
+        </div>
+        <div class="sheet-actions">
+          <button id="rank" hidden data-word="rank">查看本周排行</button>
+          <button id="swap" data-word="swap">换人</button>
+          <button id="again" class="prime" data-word="again">再打一场</button>
+        </div>
+      </section>
+    </div>
+    <div id="curtain"><div data-word="curtain">潮线球场　·　热身中</div></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><script src="./language-data.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#193044"><title>欢乐躲避球</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./src/styles.css"><link rel="modulepreload" href="./vendor/three.module.min.js"><link rel="preload" as="image" href="./assets/summer/roster.webp" crossorigin="anonymous"><link rel="modulepreload" href="./src/main.js"><link rel="modulepreload" href="./src/court.js"><link rel="modulepreload" href="./src/athletes.js"><link rel="modulepreload" href="./src/match.js"><link rel="modulepreload" href="./src/locale.js"><link rel="modulepreload" href="./src/session.js"><link rel="modulepreload" href="./src/controls.js"><link rel="modulepreload" href="./src/sound.js"><link rel="modulepreload" href="./src/shore.js"><link rel="modulepreload" href="./src/court-camera.js"><link rel="modulepreload" href="./src/ball-effects.js"><link rel="modulepreload" href="./src/cel-material.js"><link rel="modulepreload" href="./src/action-poses.js"><link rel="modulepreload" href="./src/footwork.js"><link rel="modulepreload" href="./src/flat.js"><link rel="modulepreload" href="./src/fallback-en.js"><link rel="modulepreload" href="./src/fallback-zh.js"></head>
+<body>
+<main id="arena" aria-label="欢乐躲避球，潮线球场" data-i18n-aria="ui.arena">
+  <canvas id="court" aria-label="三对三躲避球场" data-i18n-aria="ui.court"></canvas>
+  <div id="surface" aria-label="拖动横移，快速横划闪身，按住松开投球，轻点接球" data-i18n-aria="ui.surface"><i id="demo-touch" aria-hidden="true" hidden></i></div>
+  <div id="markers" aria-hidden="true"></div>
+  <div id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="charge-ring" aria-hidden="true"></div>
+  <header id="scoreboard">
+    <div class="topline">
+      <h1 data-i18n="_meta.title">欢乐躲避球</h1>
+      <span id="set-name">第 1 局</span>
+      <button id="settings" aria-label="比赛设置" data-i18n-aria="ui.settings"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="9" cy="8" r="3.1"/><circle cx="16" cy="16" r="3.1"/></svg></button>
+    </div>
+    <div class="scoreline">
+      <div class="team sea">
+        <svg viewBox="0 0 40 40"><path fill="#112648" d="M0 34Q1 5 23 5Q34 5 37 16Q26 11 26 22Q27 29 40 23Q33 37 0 34"/>
+          <path fill="#fff9dc" d="M4 30Q11 4 31 11Q18 12 22 23Q25 31 35 27Q24 36 4 30"/>
+          <path fill="#069697" d="M8 30Q10 20 20 15Q15 25 28 30"/><circle fill="#fff9dc" cx="5" cy="10" r="3"/></svg>
+        <div><span data-i18n="ui.sea">浪尖</span><div id="lives0" class="lives"></div></div>
+      </div>
+      <strong id="score0">0</strong><time id="time">0:50</time><strong id="score1">0</strong>
+      <div class="team sun">
+        <div><span data-i18n="ui.sun">落日</span><div id="lives1" class="lives"></div></div>
+        <svg viewBox="0 0 40 40"><path fill="#112648" d="M2 24L6 17L2 12L12 11L12 4L19 7L25 0L28 9L37 7L34 15L40 20L35 25Z"/>
+          <circle fill="#ffdb46" cx="21" cy="22" r="11"/><path fill="#112648" d="M1 22H40L35 27H3Z M7 29H35L29 33H13Z M16 35H27L21 38Z"/>
+          <path stroke="#fff4c5" stroke-width="2" d="M6 25H30M20 31H32"/></svg>
+      </div>
+    </div>
+    <div class="subline"><span id="notice" aria-live="polite"></span><span id="shot-time"></span></div>
+  </header>
+  <div id="threat" hidden><span data-i18n="ui.incoming">来球</span></div>
+  <div id="coach" hidden></div>
+  <button id="pass" aria-label="传球给队友" data-i18n-aria="ui.passLabel" hidden><svg viewBox="0 0 48 28" aria-hidden="true"><path d="M1 12H21L16 16H3ZM7 5H26L23 8H8ZM7 20H21L23 23H9Z"/><circle cx="29" cy="14" r="12"/><path fill="none" stroke="#ffe555" stroke-width="2.5" d="M23 5Q30 14 24 24M20 19Q27 13 38 16M31 14L33 4"/></svg><span data-i18n="ui.pass">传球</span></button>
+  <div id="result" class="veil" hidden><section class="card result"><span id="result-round"></span><h2 id="result-title"></h2><strong id="result-score"></strong><p id="contribution"></p><button id="again"><span data-i18n="ui.again">再打一场</span></button></section></div>
+  <div id="sheet" class="veil" hidden><section class="card" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="cardhead"><h2 id="sheet-title"><span data-i18n="ui.settings">比赛设置</span></h2><button id="close-sheet" aria-label="返回比赛" data-i18n-aria="ui.back">×</button></div>
+    <div id="options"><label><span><span data-i18n="ui.sound">比赛声音</span></span><input type="checkbox" id="audio-opt"></label><label><span><span data-i18n="ui.left">左手传球键</span></span><input type="checkbox" id="left-opt"></label><label><span><span data-i18n="ui.motion">减少动态效果</span></span><input type="checkbox" id="motion-opt"></label><details><summary><span data-i18n="ui.how">操作说明</span></summary><p data-i18n="ui.guide0">你操控 Cindy，与两名 AI 队友迎战三名 AI 对手。每局 50 秒，先赢两局获胜。接杀能救回一名队友。</p><p data-i18n="ui.guide1">横拖移动，快速横甩闪身。持球按稳后左右瞄准，松手投球，下拉收球。空手轻点接杀。点「传球」找空位队友，向左或右拖可指定队友。</p><p data-i18n="ui.guide2">键盘 A/D 移动，Shift 配合方向侧闪，空格蓄力或接球，蓄力时左右键瞄准，E 传球，S 收球。</p></details></div>
+  </section></div>
+</main>
+<script type="module" src="./src/main.js"></script></body></html>

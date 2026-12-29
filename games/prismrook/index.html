@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>星匣对影</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;color:#fff4d1;background:#060d22;font:600 16px system-ui,"Microsoft Yahei",sans-serif}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 12% 10%,#17557685,transparent 53%),radial-gradient(ellipse at 95% 95%,#702d5544,transparent 50%),radial-gradient(ellipse,#152f54,#050b1b)}
+canvas,main,section,aside,#finger{position:absolute}
+main{inset:0;display:grid;place-items:center}
+section{text-align:center;container-type:inline-size}
+header,footer,#readout{position:absolute;width:100%;display:flex;align-items:center;justify-content:space-between}
+header,footer,#readout{padding-inline:3%}
+header{top:0;font-size:4.1cqw;color:#f6d48d}
+strong{color:#fff3cb;font:700 6.8cqw Georgia,serif;letter-spacing:.04em}
+#dial{position:absolute;width:100%;aspect-ratio:1;top:50%;transform:translateY(-50%)}
+#dial canvas{inset:0;width:100%;height:100%}
+#readout{top:9%;color:#95efff;font-size:3.7cqw}
+footer{bottom:0;height:12%;font-size:3.65cqw;color:#fff2cb}
+button{color:#fbe3a9;background:linear-gradient(#263d5c,#0a1c38);border:1px solid #bb965f;border-radius:100px;min-height:44px;font:inherit;padding:0 4cqw;cursor:pointer}
+button:active{filter:brightness(1.5)}
+#finger{pointer-events:none;width:6%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 14px white;transform:translate(-50%,-50%)}
+aside{inset:30% 6%;background:linear-gradient(160deg,#173956fa,#080e25fa);border:1px solid #d2ad72;border-radius:24px;box-shadow:0 12px 50px #0009;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3cqw;font-size:4.4cqw}
+aside b{font:700 8cqw serif;color:#ffe3a1}
+[hidden]{display:none!important}
+#crest{position:absolute;top:-9%;width:100%;letter-spacing:.25em;color:#f9d797;font:700 5cqw serif;text-shadow:0 2px 10px #05091b}
+aside[data-win="false"]{background:linear-gradient(160deg,#55243afa,#100f24fa);border-color:#ef9079}
+aside[data-win="false"] b{color:#ffb19e}
+aside[data-win="true"]{box-shadow:0 0 38px #ffc56055,inset 0 0 44px #ffc66022}
+#dust{width:100%;height:100%}
+
+#status{max-width:72%;line-height:1.2}
+:lang(en) #readout,:lang(en) #status{letter-spacing:0}
+section.wide{--side:calc(100% + 3cqw);text-align:center}
+.wide header,.wide footer,.wide #readout{left:var(--side);width:102%;font-size:clamp(11px,5.1cqw,20px);gap:4px;padding:0}
+.wide header{top:10%}
+.wide #readout{top:33%;justify-content:space-around;font-size:clamp(10px,4.3cqw,18px)}
+.wide footer{bottom:7%;height:38%;flex-direction:column;justify-content:space-evenly}
+.wide #status{max-width:100%}
+.wide aside{inset:13% 0;gap:5px}
+.wide aside b{font-size:7cqw}
+:lang(en) #crest{letter-spacing:.08em}
+</style>
+<canvas id="dust"></canvas>
+<main><section>
+<div id="crest" data-i18n="ui.crest">✧ 星匣对影 ✧</div><header><span id="stage"></span><strong id="score"></strong><span id="record"></span></header>
+<div id="readout"><span id="holes"></span><span id="moves"></span></div>
+<div id="dial"><canvas id="plate"></canvas><canvas id="jewels"></canvas><canvas id="glow"></canvas><div id="finger" hidden></div></div>
+<footer><span id="status"></span><button id="help" data-i18n="ui.hint">提示</button></footer>
+<aside hidden><b></b><span></span><button data-i18n="ui.replay">再开一匣</button></aside>
+</section></main>
+
+<script src="./language-data.js"></script><script type="module" src="game.js"></script>
+</html>

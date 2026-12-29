@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><script src="./language-data.js"></script><meta charset="utf-8"><title>我独自打怪</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="world"></canvas><canvas id="fx"></canvas>
+<main id="safe">
+ <header><section class="meter"><div class="region"><b><i id="act"></i><b id="land">西部荒野</b></b> <small id="room"></small></div>
+ <div id="track"><div id="health"></div></div><span id="life"></span></section>
+ <div class="stash"><b id="score">0</b><span class="dust"><i id="coal"></i><span id="ash"></span></span></div>
+ <button id="pause" aria-label="暂停与背包"><i></i><i></i></button></header>
+ <div id="slots"></div><div id="boss" hidden></div><div id="target"></div>
+ <div id="tip"></div>
+ <div id="modal" hidden><article id="panel"></article></div>
+</main>
+
+<script type="module" src="game.js"></script></body></html>

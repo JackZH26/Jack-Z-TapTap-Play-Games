@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><script src="./language-data.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#080f13"><link rel="icon" href="data:,"><title>空车</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--amber:#ffd895;--sea:#98d9ca;--up:max(env(safe-area-inset-top),12px);--bot:max(env(safe-area-inset-bottom),14px);--in:max(env(safe-area-inset-left),18px);--rt:max(env(safe-area-inset-right),18px)}
+body{margin:0;overscroll-behavior:none;background:#050a0d;color:#fff9ec;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;user-select:none}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden;touch-action:manipulation;isolation:isolate;background:radial-gradient(ellipse at center,#1e363d,transparent)}
+canvas,video,#cover,#shade,#preview,#panel{position:absolute;inset:0;width:100%;height:100%}
+canvas{touch-action:none}
+#routeView{pointer-events:none}
+video{object-fit:cover;pointer-events:none;background-color:transparent}
+#shade{pointer-events:none;background:linear-gradient(180deg,#040a10af,transparent 22%,transparent 45%,#060e15c0 84%,#03070bdd)}
+#app.home #shade{background:linear-gradient(90deg,#041117d9,transparent 76%),linear-gradient(0deg,#041018a6,transparent 66%)}
+#cover{display:flex;align-items:center;padding-left:max(9%,var(--in));padding-top:var(--up);text-shadow:0 2px 22px #000b}
+#title{width:min(75%,740px);max-width:80%}#byline{text-wrap:balance}
+#tagline,#byline,.kicker,#scene,#speaker,#where,#service{text-transform:uppercase}
+#tagline,.kicker,#service{font-size:clamp(11px,1.7vmin,16px);font-weight:500;letter-spacing:.22em;color:var(--amber)}
+#tagline:before,.kicker:before{display:inline-block;content:"";vertical-align:middle;margin-right:14px;width:34px;height:1px;background:currentColor}
+h1{margin:2vh 0 1.9vh -.04em;font:800 clamp(70px,17vmin,155px)/1.1 STSong,"Songti SC",SimSun,serif;letter-spacing:.16em;color:#fff3d5}
+html[lang=en] h1{font-size:clamp(44px,11vmin,110px);letter-spacing:-.045em}
+#byline{max-width:100%;font-size:clamp(14px,2.35vmin,22px);letter-spacing:.1em;line-height:1.6}
+html[lang=en] #byline{text-transform:none;letter-spacing:0}
+#launch{display:flex;gap:12px;flex-wrap:wrap;margin-top:6vh}
+#launch button{min-width:138px;padding:0 30px;height:clamp(46px,7.5vmin,62px);font-size:clamp(16px,2.3vmin,22px)}
+#service{position:absolute;right:calc(var(--rt) + 3vw);bottom:calc(var(--bot) + 3vh);display:flex;align-items:center;gap:11px;color:#feebc5}
+#service span{font:bold 18px/1 monospace}#service i{background:repeating-linear-gradient(90deg,#feebc5 0 6px,transparent 6px 12px);width:42px;height:6px;box-shadow:6px 5px 0 -2px #feebc5}
+button{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;color:inherit;min-width:44px;min-height:42px;touch-action:manipulation;font-weight:550;font-family:inherit;font-size:15px;line-height:1.3;border:1px solid #dde8e146;background:#07131bcb;padding:7px 14px;border-radius:8px;letter-spacing:.025em;transition:background .18s,transform .16s;outline-offset:2px}
+button:active,button.on{transform:scale(.96);background:#265364}
+button:focus-visible{outline:2px solid var(--amber)}
+button.gold,#event{background:linear-gradient(104deg,#ffe3ae,#deb16a);color:#1a170f;border:1px solid #f4d5a1;font-weight:700}
+button:disabled{opacity:.48;pointer-events:none}
+@media(hover:hover){button:hover{border-color:#ffe2aa;color:#fff7dc;background:#384f50ed}}
+header{position:absolute;top:var(--up);left:var(--in);right:var(--rt);display:flex;justify-content:space-between;gap:10px;pointer-events:none;align-items:flex-start}
+nav{display:flex;gap:6px;margin-left:auto;pointer-events:auto}
+nav button{font:600 13px system-ui;padding:5px 9px;border-radius:999px;background:#07131a99;color:#ffefd4;min-height:40px}
+#scene{min-width:0;display:grid;gap:5px;text-shadow:0 1px 8px #000;padding-top:4px;max-width:52vw}
+#act{color:var(--amber);font-size:12px;letter-spacing:.115em}
+#where{font-size:clamp(13px,2.1vmin,18px);letter-spacing:.045em;line-height:1.2}
+#dialog{position:absolute;bottom:calc(var(--bot) + 3vh);left:50%;transform:translateX(-50%);max-width:830px;width:min(75vw,calc(100% - var(--in) - var(--rt)));text-shadow:0 2px 5px #020508,0 0 13px #000;pointer-events:none}
+#speaker{font-weight:650;letter-spacing:.14em;font-size:clamp(13px,2.2vmin,19px);color:var(--amber);margin-bottom:5px}
+#speaker:empty{display:none}
+#line{font-weight:550;font-size:clamp(18px,3.16vmin,30px);line-height:1.5;letter-spacing:.035em;text-wrap:pretty}
+html[lang=en] #line{letter-spacing:0;font-size:clamp(16px,3vmin,27px)}
+#dialog.silent #line{font-weight:450;font-size:clamp(16px,2.8vmin,24px);color:#f2ecda}
+#advance{position:absolute;bottom:var(--bot);right:var(--rt);border:0;color:#f4e7cd;background:#06111688;font-size:13px}
+#dialog.decide{bottom:calc(var(--bot) + 1vh);width:min(710px,80vw);max-height:calc(100% - var(--bot) - var(--up) - 58px);pointer-events:auto;overflow-y:auto}
+#actions,#options{display:grid;gap:8px;margin-top:14px}
+#actions button,#options button{padding:10px 17px;justify-content:flex-start;min-height:46px;text-align:left;border-radius:6px;background:#08191ef2;font-size:clamp(15px,2.3vmin,21px)}
+#actions button:before,#options .item:before{content:attr(data-key);font:500 13px monospace;color:var(--amber);letter-spacing:.1em;padding-right:15px;margin-right:15px;border-right:1px solid #eacf9550}
+#actions button:focus-visible,#actions button:hover{border-color:var(--amber);background:#253934}
+#app.road #shade{background:linear-gradient(180deg,#03081472,transparent 23%,transparent 78%,#02081280)}
+#app.road #line,#app.road #speaker{text-shadow:0 1px 4px #000,0 2px 9px #000,0 0 16px #000}
+#app.road #dialog{bottom:calc(var(--bot) + .7vh);width:min(60vw,850px)}
+#meter,#glass,#passenger,#steer,#pedals,#tip,#flash,#event{position:absolute}
+#steer,#pedals{bottom:var(--bot);display:flex;gap:8px;align-items:flex-end}
+#steer{left:var(--in)}
+#pedals{right:var(--rt)}
+#steer button,#pedals button{width:clamp(50px,6.8vw,85px);padding:4px;height:clamp(56px,10vmin,86px);border-radius:14px;touch-action:none;font-size:clamp(14px,2.25vmin,21px);background:#07141ccc}
+#steer button.on,#pedals button.on{background:#446761d6;border-color:#8ceade}
+#gas{color:var(--sea);border-color:#a1d0bd8c}#brake{color:var(--amber);border-color:#d7be8b7a}
+#meter{top:calc(var(--up) + 62px);left:var(--in);background:#061014ab;padding:7px 12px;line-height:1.1;border-radius:8px;text-shadow:0 2px 3px #000}
+#speed{font:500 25px/1.12 monospace;color:var(--amber)}
+#meter small,output{font:12px/1.32 system-ui;font-variant-numeric:tabular-nums;color:#f7f2de}
+.track{height:2px;width:102px;background:#fff3;margin:7px 0 3px}
+.track i{height:100%;display:block;background:var(--amber);transform-origin:0 0}
+#tip,#flash{top:calc(var(--up) + 62px);left:50%;transform:translateX(-50%);background:#08161cd9;padding:7px 14px;border-radius:7px;border:1px solid #fac88566;font-size:14px;text-align:center;pointer-events:none;color:#ffe0a7;max-width:55vw;width:max-content}
+#glass{min-width:0;background:transparent;min-height:0;transform-origin:center;border:0;outline:none;touch-action:none}
+#glass span{position:absolute;top:91%;font-size:12px;background:#0c1a22db;padding:4px 10px;border-radius:20px;color:#ffeac2;white-space:nowrap;border:1px solid #f4dda154}
+#glass:focus-visible,#glass.on{box-shadow:0 0 10px #ffd060;outline:1px solid var(--amber)}
+#passenger{right:var(--rt);top:calc(var(--up) + 63px);font-size:13px;color:var(--amber)}
+#event{right:var(--rt);bottom:calc(var(--bot) + clamp(71px,13vmin,110px));max-width:29%;padding:8px 15px}
+#flash{z-index:5;top:31%;max-width:76vw}
+#panel{background:#020a0fca;z-index:6;display:grid;place-items:center;backdrop-filter:blur(12px)}
+#sheet{width:min(505px,100% - var(--in) - var(--rt));max-height:calc(100% - var(--up) - var(--bot));overflow:auto;padding:clamp(14px,3.8vmin,30px);border-radius:14px;background:#0b191fef;border:1px solid #8fa2aa3d}
+h2{font:600 clamp(23px,4.5vmin,36px)/1.22 STSong,"Songti SC",serif;margin:10px 0}
+#sheet p{color:#d9ded6;font-size:15px;margin:7px 0;line-height:1.65}
+#sheet .notes{font:12px/1.4 monospace;color:#cbbfa8;letter-spacing:.05em;border-top:1px dashed #facc744d;padding-top:12px}
+#options button.gold{background:var(--amber);color:#141911}
+#preview{pointer-events:auto;z-index:10;background:linear-gradient(0deg,#000a,transparent)}
+#demo{position:absolute;bottom:14%;width:100%;text-align:center;color:var(--amber);font-size:clamp(18px,3vw,34px);text-shadow:0 0 22px black}
+@media(max-height:450px) and (orientation:landscape){
+ :root{--up:max(7px,env(safe-area-inset-top));--bot:max(9px,env(safe-area-inset-bottom));--in:max(12px,env(safe-area-inset-left));--rt:max(12px,env(safe-area-inset-right))}
+ #app.road #dialog{width:calc(100vw - var(--in) - var(--rt) - 32vw - 24px)}
+ #line,#app #dialog.silent #line{line-height:1.3;font-size:16px}
+ #speaker{font-size:12px;margin-bottom:3px}
+ #actions{margin-top:7px;gap:5px}
+ #actions button{min-height:41px;padding-block:8px}
+ #app #dialog.decide{max-height:calc(100% - var(--up) - var(--bot) - 66px)}
+ #tip{font-size:12px;top:calc(var(--up) + 94px);max-width:43vw}
+ #steer button,#pedals button{width:clamp(41px,7vw,60px);height:52px;font-size:13px}
+ #meter{padding:5px 8px}#speed{font-size:19px}.track{width:83px}
+}
+@media(max-width:650px) and (orientation:landscape){#steer,#pedals,nav{gap:3px}#app.road #dialog{width:calc(100% - var(--in) - var(--rt) - 195px)}#scene{max-width:38vw}#where{font-size:12px}#logo{font-size:52px}#tip{font-size:11px}#event{font-size:12px}#passenger{top:calc(var(--up) + 94px);font-size:12px}}
+@media(orientation:portrait){
+ :root{--in:max(env(safe-area-inset-left),15px);--rt:max(env(safe-area-inset-right),15px)}
+ #cover{align-items:flex-end;padding:0 var(--rt) calc(11vh + var(--bot)) calc(4vw + var(--in))}
+ #app.home #shade{background:linear-gradient(0deg,#041118fc 1%,#041118a6 32%,transparent 80%)}
+ #logo{font-size:clamp(68px,19.8vw,126px)}
+ html[lang=en] #logo{font-size:clamp(42px,13vw,80px)}
+ #tagline{letter-spacing:.1em}#title{width:100%;max-width:99%}
+ #launch{margin-top:3vh;gap:9px}#launch button{min-width:112px;padding-inline:17px}
+ #dialog,#app.road #dialog,#dialog.decide{width:calc(100% - var(--in) - var(--rt) - 8px);bottom:calc(var(--bot) + 7vh)}
+ #dialog.decide{bottom:calc(var(--bot) + 1vh)}
+ #shade{background:linear-gradient(0deg,#050e13 3%,#050e13ac 30%,transparent 56%,transparent 78%,#03080daf)}
+ video{object-fit:contain;object-position:center 36%}
+ #app.film canvas{filter:blur(12px) brightness(.36)}
+ #app #dialog #line{font-size:clamp(16px,4.75vw,24px);line-height:1.42}
+ #app.road #dialog{bottom:calc(var(--bot) + clamp(72px,13vw,110px))}
+ #event{bottom:calc(var(--bot) + clamp(178px,42vw,304px));max-width:80vw}
+ #passenger{top:calc(var(--up) + 100px)}
+ #meter{top:calc(var(--up) + 111px);padding:5px 9px}#speed{font-size:22px}.track{width:79px}
+ #steer button,#pedals button{width:clamp(51px,14vw,88px);height:clamp(56px,12vw,82px)}
+ #tip{max-width:90%;top:36%;font-size:13px}#where{font-size:13px}#act{font-size:11px}
+ #app.road #scene{max-width:47%}nav button{font-size:12px;padding:5px 7px;min-width:39px}
+ #app #glass span{top:90%;font-size:11px}#flash{top:39%;font-size:13px}
+ #actions button{min-height:49px}
+}
+@media(max-height:640px) and (orientation:portrait){
+ #app #dialog #line{font-size:15px}
+ #scene{gap:2px}#where{font-size:12px}
+ #meter,#passenger{top:calc(var(--up) + 97px)}
+ #tip{top:41%;font-size:12px}#speaker{margin-bottom:2px;font-size:12px}
+ #event{bottom:calc(var(--bot) + 164px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#transfer{position:absolute;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:#041017b3}
+#transfer>div{padding:18px;max-width:82vw;border-radius:12px;background:#0d1c24df}
+#transferText{color:var(--amber);line-height:1.6}
+#transfer button{margin:10px 5px 0}
+#app:has(#preview:not([hidden])) :is(#cover,#dialog,header,#ride,#panel,#film,#advance,#shade){visibility:hidden}
+#demo{left:var(--in);right:var(--rt);width:auto;bottom:max(12%,var(--bot))}
+#app #album{background:transparent;padding:0 9px;min-width:0;border-color:transparent;color:#dccfb6;font-size:14px}
+#sheet .slips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:12px}
+#sheet .slips span{padding:6px;font-size:12px;color:#abb4b2;background:#04131b}
+#sheet .slips .current{color:var(--amber);box-shadow:inset 2px 0 var(--amber)}
+#sheet .record{width:100%;height:min(27vh,220px);border-radius:6px;object-fit:cover;margin-top:7px}
+#app #panel{padding:var(--up) var(--rt) var(--bot) var(--in)}
+#app #sheet{max-height:100%;width:min(505px,100%);overscroll-behavior:contain}
+#panel{grid-template-rows:minmax(0,1fr)}
+@media(max-height:425px){#app #album{height:42px}#app #launch{gap:5px}}
+@media(max-width:480px){#app #launch{flex-direction:column;align-items:start;gap:5px}#app #launch button{height:45px}}
+
+#app #preview{inset:var(--up) var(--rt) var(--bot) var(--in);width:auto;height:auto;background:none}
+#app #demo{left:0;right:0;bottom:15%;font-size:clamp(16px,4vmin,29px);font-weight:650;text-shadow:0 2px 6px #000}
+#app #ride{position:static}
+
+/* Keep calls opposite the mounted map, and leave room for two or three lines. */
+@media (orientation:portrait) {
+ #app #event{right:auto;left:var(--in);max-width:54vw}
+ #app.road #dialog{background:linear-gradient(90deg,#030a0f94,transparent);border-radius:5px}
+}
+@media (orientation:landscape){
+ #app #event{max-width:calc(23vw - var(--rt));padding-inline:8px}
+}
+@media (max-height:450px) and (orientation:landscape) {
+ #app #sheet{padding:10px 14px}
+ #app #sheet h2{font-size:20px;margin:4px 0}
+ #app #sheet p{margin:5px 0;font-size:14px;line-height:1.35}
+ #app #sheet:is([data-mode="pause"],[data-mode="end"]) #options{grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+ #app #sheet:is([data-mode="pause"],[data-mode="end"]) #options button{padding:6px 10px;min-height:42px;font-size:14px}
+ #app #sheet .notes{padding-top:5px}
+ #app #sheet .slips{margin-top:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app #sheet .slips span{padding:3px}
+}
+
+#event.ringing{overflow:hidden}
+#event.ringing::after{position:absolute;content:"";bottom:0;left:0;right:0;height:4px;background:#236960;transform:scaleX(var(--timeLeft,1));transform-origin:left center}
+@media (orientation:portrait){#app.film #dialog:not(.decide){bottom:calc(var(--bot) + 11vh)}}
+@media (orientation:landscape) and (max-height:450px){#app #event.ringing{font-size:13px;padding-inline:5px}}
+
+/* Before pulling out, the same meter and mirror work without road textures. */
+#app.curb :is(#steer,#pedals,#meter>*:not(output)){display:none}
+#app.curb #glass{inset:calc(var(--up) + max(60px,15vh)) var(--rt) auto var(--in)!important;margin:auto;width:min(76vw,95vh,520px)!important;height:min(28.5vw,35.625vh,195px)!important}
+#app.curb #meter,#app.curb #event{inset:auto var(--rt) calc(var(--bot) + 4vh) auto!important;min-width:100px;max-width:40vw;text-align:center}
+#app.curb #meter{padding:0;background:none}
+#app.curb #remain:not(:empty){display:block;font:600 24px/1.3 monospace;color:#ffdb91;border-radius:8px;background:#0b1a1de8;border:1px solid #e2c59190;padding:7px 15px}
+#app.curb #dialog{left:var(--in);transform:none;width:calc(100% - var(--in) - var(--rt) - 130px)}
+@media (orientation:portrait){
+ #app.curb #glass{top:calc(var(--up) + max(110px,19vh))!important}
+ #app.curb #dialog{width:calc(100% - var(--in) - var(--rt));bottom:calc(var(--bot) + 110px)}
+ #app.curb #meter,#app.curb #event{left:var(--in)!important;margin:auto;width:min(45vw,190px);max-width:none}
+}
+
+/* The advisory floats outside the controls. Its entire surface is transparent to input. */
+#turn17,#turn17 *{pointer-events:none;user-select:none}
+#turn17{
+ position:absolute;z-index:12;top:calc(var(--up) + 10px);left:var(--in);right:var(--rt);margin:auto;
+ display:flex;align-items:center;gap:9px;width:max-content;max-width:calc(100% - var(--in) - var(--rt));
+ padding:5px 14px 5px 10px;border-radius:24px;border:1px solid #e2c59175;
+ color:#fff1d0;background:#0b1514ef;box-shadow:0 3px 14px #0005;
+ font:500 14px/1.32 system-ui,sans-serif;letter-spacing:.04em;
+ animation:turnNotice17 2.85s ease both
+}
+#turn17[hidden]{display:none}
+#turn17 svg{flex:none;display:block;width:30px;height:30px;color:#f3c788}
+#turn17 .phone17{transform-origin:16px 16px;animation:turnPhone17 2.55s cubic-bezier(.43,.07,.22,.99) both}
+#turn17 .upright17{opacity:.22}
+html[lang=en] #turn17{font-size:13px;letter-spacing:0}
+#app:has(#film[hidden]):has(#entry[hidden]):has(#overlay[hidden]) #turn17{top:calc(var(--up) + 67px)}
+#app:has(#film:not([hidden])):has(#turn17:not([hidden])) #videoNote{top:auto;bottom:calc(var(--bot) + 70px)}
+@media(min-height:635px) and (max-aspect-ratio:3/4){
+ #app:has(#film[hidden]):has(#entry[hidden]):has(#overlay[hidden]) #turn17{top:calc(var(--up) + 56.25vw + 76px)}
+}
+@media(orientation:landscape){#turn17{display:none}}
+@keyframes turnNotice17{
+ 0%{opacity:0;transform:translateY(-5px)}
+ 10%,86%{opacity:1;transform:translateY(0)}
+ 100%{opacity:0;transform:translateY(-3px)}
+}
+@keyframes turnPhone17{
+ 0%,19%{transform:rotate(0)}
+ 55%{transform:rotate(-94deg)}
+ 65%,100%{transform:rotate(-90deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ #turn17,#turn17 .phone17{animation:none}
+ #turn17 .phone17{transform:rotate(-90deg)}
+ #turn17 .upright17{opacity:.45}
+}
+
+
+#app #turn17{top:calc(var(--up) + 53px)} #app.road #turn17{top:46%}</style></head>
+<body><main id="app">
+<canvas id="routeView" hidden aria-hidden="true"></canvas>
+<canvas id="world" aria-hidden="true"></canvas>
+<video id="film" playsinline webkit-playsinline disablepictureinpicture muted preload="none" hidden></video>
+<div id="shade"></div>
+<section id="cover">
+ <div id="title"><div class="kicker" id="tagline"></div><h1 id="logo">空车</h1>
+ <div id="byline"></div>
+ <section id="launch"><button id="play" class="gold"></button><button id="restart" hidden></button><button id="album"></button></section></div>
+ <div id="service"><span>07</span><i></i> TAXI</div>
+</section>
+<header><div id="scene" hidden><b id="act"></b><span id="where"></span></div>
+<nav><button id="language" aria-label="English">EN</button><button id="mute"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z"/><path id="soundIcon" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button><button id="pause" hidden><svg viewBox="0 0 32 32" width="21" height="21"><path d="M11 8v16M21 8v16" stroke="currentColor" stroke-width="4"/></svg></button></nav></header>
+<section id="ride" hidden>
+ <button id="glass"><span></span></button>
+ <button id="passenger" hidden></button>
+ <div id="meter"><b id="speed"></b><small> km/h</small><div class="track"><i></i></div><output id="remain"></output></div>
+ <div id="tip" hidden></div>
+ <div id="steer"><button id="left"><svg viewBox="0 0 32 32" width="23" height="23"><path d="M21 6 11 16 21 26" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button id="right"><svg viewBox="0 0 32 32" width="23" height="23"><path d="M11 6 21 16 11 26" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></div>
+ <div id="pedals"><button id="brake"></button><button id="gas"></button></div>
+ <button id="event" hidden></button>
+</section>
+<section id="dialog" hidden>
+ <div id="speaker"></div><div id="line"></div><div id="actions" hidden></div>
+</section>
+<button id="advance" hidden></button>
+<div id="flash" hidden></div>
+<div id="panel" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div>
+<div id="transfer" hidden><div><div id="transferText" role="status"></div><button id="retry" hidden></button><button id="leaveLoad" hidden></button></div></div>
+<div id="preview" hidden><div id="demo"></div></div>
+<div id="turn17" role="status" aria-live="polite" hidden>
+ <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+  <rect class="upright17" x="9.5" y="4" width="13" height="24" rx="3" stroke-dasharray="3 2"/>
+  <g class="phone17" stroke-linecap="round"><rect x="9.5" y="4" width="13" height="24" rx="3" fill="#162324"/><path d="M14 6.9h4M14 25.3h4"/></g>
+ </svg>
+ <span>建议横屏游玩</span>
+</div>
+</main><script src="./game.js"></script></body></html>

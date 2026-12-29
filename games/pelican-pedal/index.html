@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#b9dfd7">
+<title>飞骑鹈鹕 · Pelican Pedal</title>
+<link rel="preload" as="image" href="img/harbor.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="鹈鹕骑着自行车飞越海港，点一下飞起，不点就落下"></canvas>
+<div id="flightSurface" aria-hidden="true"></div>
+<main id="stage">
+  <header id="hud">
+    <div class="best"><small>个人最佳</small><b id="best">0</b></div>
+    <div id="scoreBox"><b id="score">0</b><span id="runLabel">穿过海港</span></div>
+    <button id="pause" class="icon" aria-label="暂停游戏"><span class="pause-icon"></span></button>
+  </header>
+  <section id="welcome" class="overlay welcome" aria-label="开始游戏">
+    <div class="brand"><span class="eyebrow">PELICAN PEDAL</span><h1>飞骑鹈鹕</h1><p>脚别停，翅膀看你。</p></div>
+    <div class="welcome-bottom"><div class="instruction"><span class="hold-symbol">↑</span><span>点一下飞起 <i>·</i> 不点就落下</span></div>
+    <button id="start" class="primary" data-fly>点一下，出发 <span>↗</span></button>
+    <button id="help" class="text-button">第一次骑？看这里</button></div>
+  </section>
+  <section id="result" class="overlay sheet" hidden aria-label="本局成绩">
+    <span class="eyebrow">ONE MORE FLIGHT</span><h2 id="resultTitle">再骑一次就好</h2>
+    <p id="reason">这次碰到障碍了</p><div class="result-score"><b id="resultScore">0</b><span>道海港障碍</span></div>
+    <div class="record"><span>个人最佳</span><strong id="resultBest">0</strong></div>
+    <p id="medal" class="medal">第一段航线，就在前方。</p>
+    <button id="restart" class="primary" data-fly>再骑一次 <span>↗</span></button>
+    <small class="result-hint">点一下飞起 · 不点就落下</small>
+  </section>
+  <section id="menu" class="overlay sheet" hidden aria-label="暂停菜单">
+    <span class="eyebrow">TAKE A BREATHER</span><h2 id="menuTitle">歇一会儿</h2>
+    <p id="menuText">风景会等你，车轮也会。</p>
+    <div class="help-rules"><p><b>↑ 点一下</b> 快踩、扇翅，向上飞一段</p><p><b>↓ 不点</b> 慢踩、收翼，自然回落；长按只飞一次</p><p><b>↗ 连点</b> 控制高度，穿过一组海空障碍得 1 分</p></div>
+    <button id="resume" class="primary" data-fly>点一下，继续飞 <span>↗</span></button>
+    <div class="menu-actions"><button id="sound" class="text-button">声音：开</button><button id="newRun" class="text-button">重新开始</button></div>
+  </section>
+  <div id="hint" class="hint" aria-live="polite">点一下飞起 · 不点就落下</div>
+  <div id="ghost" class="ghost" aria-hidden="true"><span></span></div>
+  <div id="toast" class="toast" aria-live="polite"></div>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>

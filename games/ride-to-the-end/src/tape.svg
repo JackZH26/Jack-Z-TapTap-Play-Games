@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="215" viewBox="0 0 520 215">
+  <title>Roadside radio, side A</title>
+  <g fill="#c85d45" stroke="#172d38" stroke-width="8" stroke-linejoin="round">
+    <path d="M168 78H7l98 29H48l45 27h73M355 78h158l-97 29h54l-43 27h-72"/>
+    <rect x="101" y="10" width="318" height="194" rx="18"/>
+    <rect x="119" y="26" width="282" height="121" rx="10" fill="#ffeac1"/>
+  </g>
+  <path fill="#2f9187" d="M123 61h274v47H123z"/>
+  <rect x="155" y="56" width="210" height="61" rx="31" fill="#172d38"/>
+  <path fill="#ef9052" d="M221 75h78v23h-78z"/>
+  <g fill="#ffe8b5" stroke="#c65942" stroke-width="6"><circle cx="188" cy="87" r="19"/><circle cx="332" cy="87" r="19"/></g>
+  <path fill="#172d38" d="M187 78h7v17h-12V78zm140 0h11v17h-11zM153 207l18-44h178l18 44z"/>
+  <path fill="#fed19c" d="M194 179h17v12h-17zm115 0h17v12h-17zm-61 0h24v12h-24z"/>
+</svg>

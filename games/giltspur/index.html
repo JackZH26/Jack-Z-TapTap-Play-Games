@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>金脉小火车</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="icon" href="./cover.webp">
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:#164b53;color:#fff8da;font:bold 16px system-ui,"Microsoft YaHei",sans-serif}
+canvas,#hud,#play{position:absolute;inset:0}
+#play{pointer-events:none}body:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 49%,#021a303d 81%,#03162f8c)}
+#hud,#dot{z-index:2}
+#hud{display:flex;flex-direction:column;align-items:center;justify-content:space-between;pointer-events:none;text-shadow:0 2px 3px #102934;width:min(100%,550px);margin:auto}
+header,footer,section{display:flex;align-items:center;gap:6px;justify-content:center}
+header,footer{border:1px solid #ffecaf63;background:#10343aec;box-shadow:0 5px 16px #09283660,inset 0 2px #fff1;border-radius:22px;padding:5px 10px}
+button{font:inherit;color:inherit;border:0;min-width:40px;height:42px;border-radius:16px;background:#346060;pointer-events:auto;box-shadow:inset 0 -3px #001e3166,inset 0 2px #fff2;cursor:pointer}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.36;cursor:default}
+strong{font-size:1.1em;letter-spacing:1px}
+b,#stars{color:#ffdb64}
+aside{display:grid;justify-items:center;gap:5px}
+#msg,#friend{background:#13353cea;border-radius:22px;text-align:center;padding:6px 14px;white-space:nowrap}
+#msg.bad{background:#9f3433}
+#msg.bad:before{content:"×  "}
+#msg.good,#action{background:linear-gradient(#ffe88a,#ffb741);color:#532b15;text-shadow:none}
+#action{min-width:72px}
+#rank{background:#9b562b}
+header button{min-width:34px}#friend:empty,[hidden]{display:none}
+#dot{position:absolute;border:3px solid white;border-radius:50%;width:26px;height:26px;background:#fff9;box-shadow:0 2px 9px #0007;transform:translate(-50%,-50%);pointer-events:none}
+@media(max-height:500px){header,footer{padding:2px}button{height:35px}aside{gap:2px}#msg{padding:3px 10px}}
+</style>
+<body><canvas></canvas><div id="play"></div>
+<div id="hud">
+<aside><header><button id="prev">‹</button><strong id="num"></strong><button id="next">›</button><b id="ore"></b></header><div id="friend"></div></aside>
+<aside><div id="msg"></div><footer><button id="back">撤销</button><button id="tip">提示</button><button id="rank" hidden>榜单</button><button id="action">重铺</button></footer></aside>
+</div><div id="dot" hidden></div>
+<script type="module" src="./main.js"></script></body></html>

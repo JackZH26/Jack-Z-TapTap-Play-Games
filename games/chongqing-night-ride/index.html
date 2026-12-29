@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><script src="./language-data.js"></script>
+<meta name="staged" content="hd">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Chongqing Night Ride</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="ride" data-label="rider"></canvas>
+<div id="hud">
+ <header><div class="brand"><strong>渝</strong><div><b data-ui="title"></b><span id="zone"></span></div></div>
+ <div id="timing"><b id="timer">00:00.00</b><div class="track"><i></i></div><small id="distance">0 / 1728 M</small></div>
+ <div class="tools">
+ <button id="sound" data-label="mute"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+ <button id="pause" data-label="pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M16 6v12" stroke-width="3.5"/></svg></button>
+ </div></header>
+ <div id="info"></div><div id="target" hidden></div><div id="damage" hidden><i></i><i></i><i></i></div>
+ <svg id="lap" viewBox="-165 -626 533 822" aria-hidden="true">
+  <path id="outline" stroke="#061624" stroke-width="66"/>
+  <path id="course" stroke="#f4fcff" stroke-width="26"/>
+  <path id="ridden" stroke="#ffad43" stroke-width="32" pathLength="1728"/>
+  <circle r="34" fill="#ffbb44" stroke="#13232f" stroke-width="14"/>
+  <circle id="rider" r="44" fill="#82f7ff" stroke="#13232f" stroke-width="15"/>
+ </svg>
+ <div id="split"></div><div id="speed"><span data-ui="brake"></span><b>0</b> km/h</div>
+ <div id="hint" data-ui="start"></div>
+ <div id="stick"><i></i></div>
+ <div id="swipe" hidden>
+  <svg viewBox="0 0 44 66" aria-hidden="true">
+   <path d="M22 54V10M7 25L22 10L37 25" stroke-width="6"/>
+   <path d="M8 39L22 25L36 39" stroke-width="4" opacity=".5"/>
+  </svg>
+  <b></b>
+ </div>
+</div>
+<div id="welcome"><button id="visit" data-ui="visit"></button><button class="language" data-label="lang"></button></div>
+<div id="tour" hidden><div><b data-ui="station"></b><small data-ui="line"></small></div><button id="replay" data-ui="replay"></button><button id="back" data-ui="back"></button></div>
+<div id="modal" hidden><article>
+ <small>CHONGQING &nbsp; / &nbsp; NIGHT RIDE</small><h1></h1>
+ <p id="report"></p>
+ <div class="pair"><button id="go"></button><button id="restart"></button></div>
+ <div id="modes"></div><div id="choices"></div>
+ <div class="pair"><button id="boards" data-ui="boards"></button><button id="awards" data-ui="goals"></button></div>
+ <div id="times" hidden></div>
+ <div class="pair"><button id="visitPaused" data-ui="visit"></button><button class="language" data-label="lang"></button></div>
+</article></div>
+<div id="loading" data-ui="loading">CHONGQING</div>
+<script type="module" src="game.js"></script>
+</body></html>

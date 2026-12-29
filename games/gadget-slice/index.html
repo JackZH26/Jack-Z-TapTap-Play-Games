@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="UTF-8"><script src="./language-data.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <title>毁灭吧！电子君！</title>
+    <link rel="icon" href="cover.webp" />
+    <link rel="stylesheet" href="game.css" />
+    <link rel="modulepreload" href="game.js" />
+    <link rel="modulepreload" href="catalog.js" />
+    <link rel="modulepreload" href="sound.js" />
+    <link rel="modulepreload" href="music.js" />
+    <link rel="modulepreload" href="sparks.js" />
+    <link rel="preload" as="image" href="room0.webp" />
+    <link rel="preload" as="image" href="preview.webp" fetchpriority="high" />
+  </head>
+  <body>
+    <div id="room"></div>
+    <main>
+      <canvas id="model"></canvas><canvas id="fx" aria-label="滑动切开电器"></canvas>
+      <header>
+        <button id="sound" aria-label="声音">
+          <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round">
+            <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z" />
+            <path id="speakerWaves" />
+          </svg>
+        </button>
+        <div id="meter"><span id="total">0</span><b id="time">♥♥♥</b></div>
+        <span id="goal" hidden></span>
+        <button id="pause" aria-label="暂停">Ⅱ</button>
+      </header>
+      <div id="brand">
+        <small>GADGET　SLICE</small>
+        <h1><span id="topLine"></span><br /><i id="bottomLine"></i></h1>
+      </div>
+      <footer>
+        <div id="caption"></div>
+        <nav id="nav"></nav>
+      </footer>
+      <section id="modal" hidden></section>
+    </main>
+    
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

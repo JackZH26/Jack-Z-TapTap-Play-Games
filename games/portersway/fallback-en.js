@@ -1,0 +1,26 @@
+export default {
+  _meta: {
+    title: 'Luggage Balance',
+  },
+  ui: {
+    bags: 'Load ',
+    win: 'On time!',
+    lost: 'Bags fell!',
+    lift: '↑ Lift',
+    back: 'Center!',
+    combo: 'Spot on ×',
+    caught: 'Caught',
+    balance: 'Steady first',
+    drag: 'Slide wheel',
+    steady: 'Hold center!',
+    incoming: 'Catch at ★',
+    unload: 'Lift at ★',
+    friend: 'Friend ',
+    best: 'Best ',
+    bagsUnit: ' / 18   ',
+    points: ' pts',
+    center: 'Follow the pointer',
+    retry: 'Try again ›',
+    controls: 'Drag the wheel or press Left and Right',
+  },
+}

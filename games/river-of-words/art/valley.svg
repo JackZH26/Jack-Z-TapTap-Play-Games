@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 744" width="420" height="744">
+<defs>
+<linearGradient id="far" x2=".1" y2="1"><stop stop-color="#86bbab"/><stop offset="1" stop-color="#cce2cf" stop-opacity="0"/></linearGradient>
+<linearGradient id="near" x2=".3" y2="1"><stop stop-color="#336c64"/><stop offset=".57" stop-color="#76aa91"/><stop offset="1" stop-color="#9bbaa0" stop-opacity="0"/></linearGradient>
+<linearGradient id="rock" x2="1" y2=".5"><stop stop-color="#206060"/><stop offset="1" stop-color="#5a9284"/></linearGradient>
+<g id="peak">
+<path fill="url(#near)" d="M-10 196V42Q2 5 12 20L18 5 28 2 38 19 44 17 52 27 62 72 68 76 75 109 89 121 100 155 151 198Z"/>
+<path fill="#23645e" opacity=".42" d="M-10 168V42L12 20 20 5 30 2 26 28 32 27 30 52 44 79 36 77 47 118 12 92 21 124Z"/>
+<path stroke="#eeedcb" fill="none" stroke-width="1.4" opacity=".65" d="m31 6 2 20 8 11m5-10 6 31-7-6 9 24m2-6 11 34M35 35 55 90M19 9 8 67 9 37 3 56"/>
+</g>
+<g id="pine" fill="#17564e">
+<path d="M0 5Q-5-10 0-21L-9-31-1-26 4-44 5-29 14-36 4-25 1-13 12-22 2-9 3 4Z"/>
+<path d="M-22-29Q-16-40-9-35-2-43 6-31L-9-28ZM-5-41Q4-52 13-42L7-40ZM4-30Q14-41 23-33L11-30ZM-18-16Q-9-27 2-20ZM2-15Q10-27 21-19Z"/>
+</g>
+<g id="pagoda" fill="#224e49">
+<path fill="#c27a4d" d="M-10 0V-49H10V0Z"/>
+<path d="M-23-16Q-7-14 0-26 9-14 23-16L16-11H-15ZM-20-31Q-8-28 0-42 8-28 20-31L15-27H-15ZM-17-45Q-7-43 0-58 9-43 17-45L12-41H-12ZM-2-58 0-68 2-58ZM-3 0V-8H3V0ZM-3-18V-24H3V-18ZM-3-33V-39H3V-33Z"/>
+</g>
+<g id="birds" fill="#284c49">
+<path d="M0 5Q7 5 10 11 14 3 24 0 16 5 11 14 7 8 0 5M21 18Q26 16 29 20 33 15 39 14 33 17 30 23 27 19 21 18M40 8Q46 9 47 13 51 8 57 9 51 11 47 16Z"/>
+</g>
+<path id="mist" fill="#fffbe9" opacity=".88" d="M-30 0H126Q153-3 115-4H76Q58-7 94-8H172Q198-12 157-12H80L92-16H-30Z"/>
+</defs>
+<circle cx="348" cy="71" r="32" fill="#ea8a58" opacity=".72"/>
+<path fill="url(#far)" d="M0 146 49 47 73 67 119 20 133 33 156 80 195 63 235 105 275 86 293 91 322 49 353 110 408 53 425 96V261H0Z"/>
+<use href="#peak" transform="translate(420 60) scale(-1.08 1.52)" opacity=".83"/><use href="#peak" transform="translate(7 81) scale(.94 1.55)" opacity=".63"/>
+<use href="#mist" transform="translate(420 115) scale(-.9 1)"/><use href="#birds" transform="translate(19 43) scale(1.13)"/>
+<use href="#peak" transform="translate(0 235) scale(1.17 1.45)"/><use href="#mist" transform="translate(0 320)"/><use href="#pine" transform="translate(17 281) scale(.88)"/><use href="#pine" transform="translate(52 311) scale(.58)"/>
+<path fill="url(#near)" d="M420 311 401 340 389 331 371 348 365 384 354 401 337 395 300 480 420 480Z"/><use href="#pagoda" transform="translate(382 350) scale(.82)"/><use href="#mist" transform="translate(420 423) scale(-1.1 .8)"/>
+<path fill="url(#far)" d="M0 492 69 433 112 485 164 456 203 537 272 494 329 535 391 450 420 504V694H0Z"/>
+<use href="#birds" transform="translate(328 508) scale(.79)"/>
+<use href="#peak" transform="translate(-2 507) scale(1.23 1.12)" opacity=".88"/>
+<use href="#peak" transform="translate(428 540) scale(-1.09 .99)"/>
+<use href="#pine" transform="translate(406 587) scale(.91)"/><use href="#pine" transform="translate(381 603) scale(.65)"/>
+<use href="#mist" transform="translate(420 636) scale(-.71 1)"/><use href="#mist" transform="translate(0 602) scale(.87 .7)"/>
+</svg>

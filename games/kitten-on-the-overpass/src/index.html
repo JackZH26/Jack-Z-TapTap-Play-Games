@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN" data-service="local" data-build="%BUILD%">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#081127">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>小奶猫下高架</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="symbols" aria-hidden="true">
+  <defs>
+    <symbol id="paw" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M6 22Q8 18 12 15C14 13 18 13 20 15Q25 19 26 22C29 30 22 30 18 28Q16 27 14 28C9 30 3 29 6 22Z"/>
+      <g fill="currentColor"><ellipse cx="5" cy="13" rx="3.2" ry="4.8" transform="rotate(-26 5 13)"/><ellipse cx="12" cy="7" rx="3.3" ry="4.8"/><ellipse cx="20" cy="7" rx="3.3" ry="4.8"/><ellipse cx="27" cy="13" rx="3.2" ry="4.8" transform="rotate(26 27 13)"/></g>
+    </symbol>
+    <symbol id="sound" viewBox="0 0 28 28"><path d="M3 11h5l6-5v16l-6-5H3Z" fill="currentColor"/><path d="M18 9q5 5 0 10M21.5 5Q30 14 21.5 23"/></symbol>
+    <symbol id="silent" viewBox="0 0 28 28"><path d="M3 11h5l6-5v16l-6-5H3Z" fill="currentColor"/><path d="m18 11 6 6m0-6-6 6"/></symbol>
+    <symbol id="pause" viewBox="0 0 28 28"><path stroke-width="5" d="M9 6v16M19 6v16"/></symbol>
+    <symbol id="close" viewBox="0 0 28 28"><path d="m6 6 16 16M6 22 22 6"/></symbol>
+    <symbol id="trophy" viewBox="0 0 28 28"><path d="M7 4h14v5c0 7-4 9-7 9S7 16 7 9zM7 6H3v2q0 6 5 6m13-8h4v2q0 6-5 6m-6 4v5m-5 1h10"/></symbol>
+    <symbol id="book" viewBox="0 0 28 28"><path d="M3 22V5q6-2 11 1 5-3 11-1v17q-6-2-11 1-5-3-11-1Zm11 1V6"/><path d="M7 10h3m-3 4h3m8-4h3m-3 4h3" stroke-width="1.6"/></symbol>
+    <symbol id="again" viewBox="0 0 28 28"><path d="M5 10a10 10 0 1 1 0 8M5 4v7h7"/></symbol>
+    <symbol id="homeIcon" viewBox="0 0 28 28"><path d="M3 13 14 3l11 10m-3-2v13h-6v-7h-4v7H6V11"/></symbol>
+    <symbol id="sweep" viewBox="0 0 36 24"><path d="M6 3l9 9-9 9" opacity=".43"/><path d="m18 3 9 9-9 9"/></symbol>
+  </defs>
+</svg>
+<main id="game" tabindex="-1" data-screen="boot">
+  <canvas id="world" aria-label="上海南北高架雨夜车流，左右滑动躲避车辆"></canvas>
+  <canvas id="droplets" aria-hidden="true"></canvas>
+  <div id="shade"></div>
+  <div id="boot">
+    <img id="keyArt" alt="小奶猫下高架" width="600" height="800" src="%COVER%">
+    <div class="loading"><svg class="icon"><use href="#paw"/></svg><div id="bootHint">小奶猫正在醒来</div></div>
+    <button id="reload" class="button" hidden>重新加载</button>
+  </div>
+  <div id="playfield" aria-label="向左或向右滑动"></div>
+  <div id="home" class="layer" hidden>
+    <div class="logo">
+      <div class="lettering" role="heading" aria-level="1" aria-label="小奶猫下高架"><span>小奶猫</span><span>下高架</span></div>
+      <div class="location"><b></b>上海 · 南北高架路<b></b></div>
+    </div>
+    <div class="startBox">
+      <div class="catIntro"><svg class="icon"><use href="#paw"/></svg><span id="catName"></span><em></em>最远 <strong id="homeBest">0</strong> 米</div>
+      <button id="start" class="start" aria-label="左右滑动开跑，或点此开始">
+        <svg class="icon left"><use href="#sweep"/></svg>
+        <span>左右滑动开跑</span>
+        <svg class="icon"><use href="#sweep"/></svg>
+      </button>
+      <div id="desktopHint">方向键或 A / D 也能闪躲</div>
+    </div>
+    <button id="album" class="toolButton sideBook" aria-label="猫咪图鉴"><svg class="icon"><use href="#book"/></svg><span>图鉴</span></button>
+    <button id="ranks" class="toolButton sideRank" aria-label="里程排行榜"><svg class="icon"><use href="#trophy"/></svg><span>米数榜</span></button>
+  </div>
+  <div id="running" class="layer" hidden>
+    <div class="meters"><strong id="dist">0</strong><i>米</i><span>最远 <b id="record">0</b> 米</span></div>
+    <div id="firstFlick" hidden>
+      <svg class="icon left"><use href="#sweep"/></svg><svg class="icon"><use href="#sweep"/></svg>
+    </div>
+    <div id="combo" hidden></div>
+    <div id="near" hidden>擦身</div>
+    <div id="beat" hidden></div>
+    <div id="laneGuide" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i>
+      <span><svg class="icon"><use href="#paw"/></svg></span>
+    </div>
+    <button id="hold" class="round topRight" aria-label="暂停"><svg class="icon"><use href="#pause"/></svg></button>
+  </div>
+  <button id="volume" class="round topLeft" aria-label="静音" hidden><svg class="icon"><use href="#sound"/></svg></button>
+  <div id="sheet" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelHeading">
+      <button class="round" id="dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+      <div id="sheetBody"></div>
+    </section>
+  </div>
+  <div id="toast" role="status" hidden></div>
+</main>
+<script>/* SCRIPT */</script>
+</body>
+</html>

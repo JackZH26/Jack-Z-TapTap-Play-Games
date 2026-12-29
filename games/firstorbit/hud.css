@@ -1,0 +1,565 @@
+/* Flight deck. The stage stays an uninterrupted surface for 3D gestures. */
+:root{--bg:#090e14;--panel:#101a22;--mint:#e6eff6;--dim:#9eb2c1;--line:#c5e7ff24;--rule:#aacbde29;--hot:#ff9959;--lime:#95eddc;--ion:#63e4d7;--sun:#ffc47a;--danger:#ff8763;--ink:#09141d;--mono:Bahnschrift,"Arial Narrow",Arial,sans-serif;--cut:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);font-family:Bahnschrift,"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
+main{background:#091017}
+button{background:#25354266;border-radius:6px;border-color:#abcce126;transition:background .18s,border-color .18s,color .18s}
+button:hover:not(:disabled){border-color:var(--ion);background-color:#25424a}
+button:focus-visible{outline:2px solid var(--ion);outline-offset:-3px}
+button.on{background:var(--ion);color:var(--ink)}
+header{background:linear-gradient(115deg,#14232e,#0d171f 66%);border-bottom-color:#87b6c72e;padding:12px 19px}
+header button{border-color:transparent;background:none}
+#brand small{color:var(--ion);font:500 9px var(--mono);letter-spacing:.22em}
+#history{color:var(--mint);background:transparent;border:1px solid var(--line)}
+#history:not(:disabled):hover{background:#182f39}
+#stage{background:radial-gradient(ellipse,#243442,#090f14)}
+#display{filter:contrast(1.065) saturate(.88)}
+#stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#060d16ad,transparent 20%,transparent 72%,#030b14bf),radial-gradient(ellipse,#0000 48%,#02081359 103%)}
+#stage[data-camera=bay]:after{content:"";pointer-events:none;position:absolute;left:2.4%;top:26%;height:42%;width:9px;background:repeating-linear-gradient(#d7f5ff70 0 1px,transparent 1px 9px) left center/4px 100% no-repeat,repeating-linear-gradient(#e2fbffc2 0 1px,transparent 1px 45px)}
+#loading{background:radial-gradient(circle at center,#193440,#060c11 75%);color:var(--mint);letter-spacing:.15em}
+#partTitle,#seat,#label,#tag,#inspect,#timeline,#fitHint,#transit,#cut,#timeline.launchCue{background:linear-gradient(115deg,#08131cee,#0c1a23cf);backdrop-filter:blur(10px);border:1px solid #bed9ea35;border-radius:7px;box-shadow:0 3px 23px #03050836}
+#partTitle,#seat{top:3.5%;padding:10px 16px;line-height:1.5;font-family:inherit;font-size:15px;letter-spacing:.045em}
+#partTitle,#label,#inspect{border-left:3px solid var(--hot);left:3%}
+#seat{text-align:right;right:3%;color:var(--ion)}
+#seat small,#partTitle small,#timeline small,#date{color:#c5d6e2;font:500 11px/1.4 var(--mono);letter-spacing:.16em}
+#seat:after{content:"";display:block;height:2px;background:repeating-linear-gradient(90deg,var(--ion) 0 12%,transparent 12% 16%);margin-top:4px}
+#trace{background:repeating-linear-gradient(90deg,#ffe6c9c9 0 5px,#0004 5px 10px);box-shadow:0 1px 3px #091016}
+#trace:after{position:absolute;content:"";width:9px;height:9px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-45deg);border:solid var(--sun);border-width:0 2px 2px 0;filter:drop-shadow(0 1px 3px #000)}
+#benchHUD button{display:flex;align-items:center;gap:6px;border-radius:40px;letter-spacing:1px;padding:0 17px;box-shadow:0 0 0 4px #05101d85,0 3px 18px #0007;font-size:14px}
+#benchHUD #grip{background:linear-gradient(110deg,#ffbd7e,#ff9253)!important;color:#1a0e07}
+#benchHUD #socket{border:1px dashed var(--ion);background:#051923ed;color:#96f8ed}
+#benchHUD #socket.ready{background:var(--ion);color:#081b20;box-shadow:0 0 24px #45ffecad}
+.glyph{display:inline-block;vertical-align:middle;height:21px;width:21px;flex:none;pointer-events:none}
+#deck,#camera{background:#081018d9;padding:4px;border-radius:10px;border:1px solid #bdddef42;backdrop-filter:blur(12px);box-shadow:0 5px 14px #04101730}
+#deck button,#camera button{color:#d4e1e9;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none}
+#deck button.on,#camera button:hover,#deck button:hover{color:var(--ion);background:linear-gradient(#5ddada30,#539b9b26);box-shadow:inset 0 0 0 1px #acffff29}
+#timeline{bottom:5%;padding:10px 22px;box-shadow:0 6px 27px #01070c55;border-bottom:2px solid var(--hot)}
+#timeline.countdown{color:#ffce96;font-size:30px;background:#121d26d9;text-shadow:0 0 24px #ffbe763d}
+#panel{container:console / size;position:relative;isolation:isolate;overflow:hidden;min-width:0;background:radial-gradient(ellipse at 100% 0%,#2c515c50,transparent 60%),linear-gradient(160deg,#101b25 0%,#0b121b 76%);border-left:1px solid #7ac1db25;padding:16px 19px;gap:11px;box-shadow:-4px 0 22px #00121e20}
+#panel>.instruments{scrollbar-width:thin;scrollbar-color:#54707a #0000;overscroll-behavior:contain}
+.instruments{gap:11px}
+.goal{position:relative;padding:0 0 12px;border-color:var(--rule)}
+.goal small,.flight small:first-child,.ticket>small{color:var(--ion);letter-spacing:.13em;font:600 11px var(--mono)}
+.goal small{display:flex;align-items:center;gap:8px}
+.goal small:before,.scopeName:before,.flight>div:first-child small:before{content:"";display:inline-block;width:6px;height:6px;background:var(--ion);box-shadow:0 0 9px #49fae788;border-radius:50%}
+.goal em{color:#adc5d5;font:500 12px var(--mono)}
+.goal p{font-size:13px;margin:6px 0 0}
+.goal h2,.flight h2{font-size:clamp(20px,1.65vw,32px);font-weight:660;letter-spacing:.03em}
+.notMobile h3{font-size:14px;letter-spacing:.08em}
+.notMobile small{font:500 10px var(--mono);letter-spacing:.15em}
+.steps{position:relative;gap:3px}
+.steps:before{content:"";height:1px;background:var(--line);position:absolute;inset:auto 0 0}
+.steps button{border:0;background:none;border-radius:6px 6px 0 0;min-height:73px;gap:2px;padding:7px 1px}
+.steps button:hover:not(:disabled),.steps button.on,.steps button.loose.on,.steps button.on:not(.loose){background:linear-gradient(0deg,#51e7dc27,#62d1e006);color:var(--ion);box-shadow:inset 0 -2px var(--ion)}
+.steps .on span,.steps .loose.on span{color:var(--ion)}
+.steps b{font-size:13px}
+.steps button.loose:not(.on){color:var(--sun)}
+.steps button:not(.loose):before{background:var(--ion)}
+.steps button.loose:before,.steps button.loose.on:before{background:var(--hot);box-shadow:0 0 7px #ff935988}
+.steps .glyph{width:24px;height:24px;opacity:.91;margin-bottom:2px}
+.choices{gap:7px}
+.choices button{border:1px solid #a2cfe833;min-height:59px;background:linear-gradient(145deg,#263a4866,#17232c66);padding:7px 2px 10px;font-weight:580;line-height:1.3}
+.choices button.on,.choices button:hover:not(:disabled){background:linear-gradient(125deg,#2c555a99,#122e32);color:#b9fff5;border-color:#6ce6d9aa;box-shadow:inset 0 0 20px #65e8d513}
+.choices button.suggest{border-color:#7dd4c57d;background:#0e2728;color:#a0ffe7}
+.choices small,.choices .on small{color:#b5c6d0;font:400 12px/1.2 var(--mono);margin-top:4px}
+.capacity{height:3px;position:absolute;bottom:4px;left:14%;width:72%;background:linear-gradient(90deg,#8298ac var(--fill),#ffffff1c var(--fill));mask:repeating-linear-gradient(90deg,#000 0 10%,#0000 10% 12.5%)}
+.on .capacity{background:linear-gradient(90deg,var(--ion) var(--fill),#ffffff1c var(--fill))}
+#partInfo{display:none}
+.signal{border-radius:5px;background:#1c2e3a72;font-size:13px;padding:8px 11px;min-height:37px;line-height:1.4;color:#cedce5}
+.signal.bad{background:#ff904315;color:#ffb784}
+.signal.good{background:#55ead711;color:#9eeedc}
+.signal i{height:7px;flex-basis:7px;transform:rotate(45deg);border-radius:1px}
+.bad{color:var(--danger)}
+.stats{border:0;gap:3px;padding:3px 0}
+.instruments>.stats .stat{border:0;text-align:center;padding:0;position:relative;display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;min-width:0}
+.stat b{font:600 clamp(17px,1.5vw,24px)/1.2 var(--mono);letter-spacing:-.03em}
+.stat small,.flight .stat small:first-child{color:#a6bece;font:400 12px/1.15 var(--mono);letter-spacing:0}
+.instruments>.stats .stat small{order:3;width:100%;margin-top:2px}
+.stat span{font:500 11px var(--mono);color:#97b0c2;padding-left:2px}
+.instruments>.stats .stat{padding-top:39px}
+.instruments>.stats .glyph,.meter{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:96px;height:72px;pointer-events:none}
+.instruments>.stats .glyph{height:29px;top:6px;color:var(--sun)}
+.scope{position:relative;display:flex;flex-direction:column;gap:7px;background:linear-gradient(120deg,#10232f9c,#19263171);border:1px solid #98d6f123;box-shadow:inset 0 1px #c0f1ff08;border-radius:9px;padding:10px 12px;color:var(--mint);text-align:left;overflow:hidden}
+.scopeHead{display:flex;align-items:center;gap:14px;line-height:1.4}
+.scopeName{font-size:13px;letter-spacing:.035em;white-space:nowrap;font-weight:550;display:inline-flex;align-items:center;gap:8px;margin-right:auto}
+.scopeName:before{width:5px;height:5px;border-radius:0;transform:rotate(45deg)}
+.plotKey{font-size:11px;color:var(--dim);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.plotKey:before{content:"";width:11px;height:2px;background:var(--ion)}
+.speedKey:before{background:var(--sun)}
+.plot{display:block;width:100%;height:clamp(90px,16cqh,159px);font:500 12px var(--mono);overflow:visible}
+.plotDock{position:relative;margin-top:auto}
+.plotDock:has(.swapPlot) .scopeHead{padding-right:32px}
+.swapPlot{position:absolute;right:3px;top:2px;padding:0;width:34px;height:34px;min-height:0;border:0;background:none;color:var(--ion);font:20px Arial}
+@keyframes revealLine{from{stroke-dasharray:0 1}to{stroke-dasharray:1 1}}
+@keyframes grow{from{transform:scaleY(.08)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .strokeIn{animation:revealLine .6s cubic-bezier(.15,.74,.28,1)}
+ .grow,.bar div{transform-box:fill-box;transform-origin:bottom;animation:grow .42s ease-out}
+ .bar div{animation:none;transition:width .1s linear}
+}
+#panel .actions{gap:8px;position:relative}
+.actions button{border-radius:7px;background:#1e2d38;min-height:51px;display:inline-flex;align-items:center;justify-content:center;gap:12px}
+.actions button.go,.actions button.install,.actions button.go:hover:not(:disabled){border:0;clip-path:var(--cut);border-radius:5px;background:linear-gradient(110deg,#ffc17b,#ff9555 70%,#ff834b);color:#25180d;box-shadow:inset 0 1px #ffe6cd;font-size:16px;letter-spacing:.07em;font-weight:750;position:relative}
+.actions button.go:after{content:"";background:repeating-linear-gradient(115deg,#33140738 0 2px,transparent 2px 5px);width:23px;position:absolute;right:-3px;inset-block:0}
+.actions button.go:hover:not(:disabled){filter:brightness(1.12)}
+.actions button.go:disabled{background:#334654;color:#b4cdd9;box-shadow:none;opacity:.87}
+.actions button.go .glyph{height:23px;width:23px}
+.flight{gap:clamp(10px,2.5cqh,26px)}
+.flight>div:first-child small:before{margin-right:8px}
+.flight p{font-size:13px}
+.flight .plot{height:clamp(100px,26cqh,270px)}
+.flight .stat{min-width:0;padding:0 5px}
+.flight .stat:first-child{padding:0}
+.flight .stat small{margin-bottom:6px}
+.flight .stat b{font-size:clamp(16px,1.5vw,24px)}
+.flight .spread{font-size:14px;color:#c1d6e0}
+.flight .spread b{font:600 19px var(--mono);color:var(--mint)}
+.flightMilestones{display:flex;gap:3px}
+.flightMilestones span{flex:1;position:relative;color:var(--dim);font-size:12px;letter-spacing:.03em;padding:7px 0;border-top:3px solid #ffffff20;text-align:center}
+.flightMilestones .now{color:var(--sun);border-color:var(--sun);background:linear-gradient(#e3a24d1c,transparent)}
+.flightMilestones .past{color:var(--ion);border-color:var(--ion)}
+.bar{height:10px;background:#9ddacf1c;mask:repeating-linear-gradient(90deg,#000 0 1.68%,transparent 1.68% 2%);border-radius:2px}
+.bar div{background:linear-gradient(90deg,#229487,var(--ion))}
+.bar #progress{background:linear-gradient(90deg,#f18b50,var(--sun))}
+.ticket{background:radial-gradient(ellipse at 95% 0,#3d807c49,transparent 67%),linear-gradient(125deg,#162f3c,#111d28);border:1px solid #8fffee3b;border-radius:9px;clip-path:var(--cut);color:var(--mint)}
+.ticket small{color:var(--ion)}
+.ticket+.scope{margin-top:7px}
+.ticket hr{border-color:var(--rule)}
+.ticket h2{font-size:clamp(18px,2vw,32px);letter-spacing:.06em}
+dialog{background:radial-gradient(ellipse at 90% 0,#1e3645,#0c151e 70%);border-color:#84c9d052;box-shadow:0 20px 80px #000a;border-radius:14px;scrollbar-width:thin;width:min(735px,96vw)}
+dialog::backdrop{background:#000918b8;backdrop-filter:blur(12px)}
+dialog .spread,.track{background:#101d28}
+dialog .spread{padding:12px 18px;color:var(--mint)}
+dialog .spread h3{letter-spacing:.08em;font-size:18px}
+.century{display:block;width:100%;height:35px;padding-inline:14px;margin:5px 0}
+dialog .track{padding:7px 12px;top:63px;gap:4px}
+.track button{font:500 13px var(--mono);background:#22334170;border-color:transparent;color:#abc4d7}
+.track button.on,.row button.on{background:#264c50;color:#b4fff7;border:1px solid #48cfc382}
+.row{padding:12px 18px;gap:18px}
+.row:hover{background:#81ebeb0a}
+.row strong{font:400 20px var(--mono);color:#95dfdb;letter-spacing:.035em}
+.row div{font-size:16px;font-weight:550}
+.row div small{font:500 11px var(--mono);letter-spacing:.14em;color:var(--sun)}
+.row span{font-weight:400;margin-left:1px}
+.pad{line-height:1.7;padding:17px 20px}
+.pad small{color:var(--sun)}
+@media(max-width:990px),(max-height:620px){
+ #partTitle,#seat{font-size:12px;padding:5px 9px;top:8px}
+ #deck .glyph{display:none}
+ #deck button{font-size:12px;padding-inline:9px}
+ header{padding:5px 8px}
+ #panel{padding:8px 10px;gap:7px}
+ #timeline{font-size:13px;bottom:3%;padding:5px 10px}
+ #stage[data-camera=bay]:after{display:none}
+ #brand{font-size:12px}
+ #history,#audio{font-size:12px;padding:0 8px}
+}
+@media(orientation:portrait){
+ body main{grid-template:"header" 52px "stage" minmax(0,1fr) "panel" min(45dvh,485px) / minmax(0,1fr)}
+ body main:has(.flight){grid-template-rows:52px minmax(0,1fr) min(43dvh,460px)}
+ body #panel{max-height:none;border:0;border-top:1px solid var(--rule);padding:9px 12px;gap:7px}
+ 
+ #benchHUD button{padding:0 10px;font-size:12px}
+ #partTitle,#seat{top:12px}
+ header{padding:6px 12px}
+ .row{padding:9px 11px;gap:10px}
+ .row div{font-size:14px}
+}
+@media(orientation:portrait) and (max-height:730px){
+ body main, body main:has(.flight){grid-template-rows:40px minmax(0,1fr) min(46dvh,317px)}
+ header{padding:3px 7px}
+ #benchHUD button{padding:0 7px}
+ #brand{font-size:11px}
+}
+@media(max-width:760px),(max-height:530px){
+ #seat small,#partTitle small{font-size:10px;letter-spacing:.03em}
+ #deck button,#camera button{font-size:12px;min-height:32px;padding-inline:7px}
+ #camera button{font-size:17px}
+ #deck,#camera{padding:2px}
+ #benchHUD .glyph{width:16px;height:16px}
+ #benchHUD button{font-size:12px;gap:3px;min-height:33px}
+ #camera{right:7px;bottom:7px}
+ #deck{left:7px;bottom:7px}
+ .track button{font-size:10px}
+ .row button{font-size:12px}
+ .pad{padding:13px}
+ #label{padding:7px 11px}
+ .stat b,.flight .stat b{font-size:16px}
+ .stat span{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:480px){
+ #benchHUD button{min-height:30px;padding:0 8px}
+ #camera button,#deck button{min-height:30px;height:30px}
+ #timeline.countdown{font-size:19px}
+ #label,#partTitle,#seat{top:6px}
+}
+@media(max-width:370px),(max-height:360px){
+ #deck button{padding-inline:5px;font-size:11px}
+ #partTitle,#seat{padding:3px 6px;font-size:11px}
+ #timeline:not(.countdown) small{display:none}
+ #panel .actions{gap:4px}
+ header #history,header #audio{font-size:11px}
+ .actions .go .glyph{display:none}
+ .actions button.go:after{display:none}
+}
+@container console (min-height:730px){
+ #panel>.instruments{gap:17px}
+ .steps button{min-height:88px}
+ .choices button{min-height:71px}
+ .goal h2{font-size:29px}
+ .plot{height:19cqh}
+ .signal{min-height:48px}
+}
+@container console (max-height:630px){
+ #panel>.instruments{gap:8px}
+ .goal p,#panel .notMobile{display:none}
+ .goal{padding-bottom:5px}
+ .steps button{min-height:60px;gap:1px;padding:4px 0}
+ .steps .glyph{height:19px;width:19px}
+ .choices button{min-height:50px;padding:4px 1px 10px}
+ .signal{min-height:34px;padding:6px 10px}
+ .flight{gap:14px}
+ .flight .plot{height:23cqh}
+ .instruments .ticket{padding:12px;gap:7px}
+}
+@container console (max-height:490px){
+ #panel>.instruments{gap:6px}
+ .instruments .goal{padding:0;border:0}
+ .instruments .goal small,.instruments .goal p,.steps .glyph,.flight p,.flightMilestones{display:none}
+ .steps button{min-height:43px;gap:0;padding:3px 0;font-size:12px}
+ .choices button{min-height:44px;padding-block:3px 7px;font-size:13px}
+ .steps b,.steps span,.choices small{font-size:11px}
+ .choices small{margin-top:1px}
+ .instruments .goal h2,.flight h2{font-size:16px;margin:0}
+ .instruments .goal em{font-size:11px}
+ .instruments>.stats .stat{padding-top:28px}
+ .meter{height:51px}
+ .instruments>.stats .glyph{height:21px;top:3px}
+ .instruments>.stats .stat small{font-size:10px}
+ .instruments>.stats .stat b{font-size:16px}
+ .scope{padding:5px 8px;gap:3px}
+ .plot{height:84px}
+ .plotDock{margin-top:0}
+ .swapPlot{top:0;right:0;height:26px}
+ .scopeHead{gap:8px}
+ .scopeName{font-size:12px}
+ .plotKey{font-size:10px}
+ .stat span{font-size:10px}
+ #panel .actions button,#panel .actions button.go{padding:0 8px;font-size:14px;min-height:42px;gap:6px}
+ .flight{gap:8px}
+ .flight>div:first-child{display:flex;justify-content:space-between;align-items:center}
+ .flight .plot{height:23cqh}
+ .flight .stat b{font-size:17px}
+ .flight .stat small{font-size:11px!important;margin-bottom:3px}
+ .flight .spread{font-size:12px}
+ .flight .spread b{font-size:15px}
+ .signal{min-height:29px;font-size:12px;padding:5px 9px}
+ .bar{margin-top:4px;height:7px}
+}
+@container console (max-height:422px){
+ .instruments .goal{display:none}
+ .instruments:has(.plotDock)>.stats{padding:0}
+ .instruments .plotDock .plot{height:clamp(55px,calc(100cqh - 283px),88px)}
+ .instruments .ticket{gap:5px;padding:10px}
+ .flight{gap:6px}
+ .flight .plot{height:clamp(61px,calc(100cqh - 228px),100px)}
+}
+@container console (max-height:337px){
+ #panel>.instruments{gap:4px}
+ .instruments>.stats .stat{padding-top:22px}
+ .instruments>.stats .stat small{font-size:10px}
+ .instruments>.stats .stat b{font-size:14px}
+ .instruments>.stats .meter{height:41px}
+ .instruments>.stats .glyph{height:17px}
+ #panel .actions button,#panel .actions button.go{padding:0 6px;min-height:38px;font-size:13px}
+ .actions .glyph{display:none}
+ .instruments .steps button,.instruments .choices button{min-height:38px}
+ .instruments .choices small{font-size:10px}
+ .instruments .choices .capacity{height:2px;bottom:3px}
+ .instruments .signal{order:2;min-height:25px;font-size:11px;padding:4px 7px}
+ .plotDock{order:3}
+ .flight{gap:4px}
+ .flight .stat small{font-size:10px!important}
+ .flight .stat b{font-size:15px}
+ .flight .spread{font-size:11px}
+ .flight .plot{height:61px}
+ .flight .bar{height:6px;margin-top:2px}
+ .flight>div:first-child h2{font-size:14px}
+}
+@container console (max-width:340px){
+ .instruments .steps b,.instruments .steps span,.instruments .choices small{font-size:10px}
+ .scopeHead{gap:6px}
+ .scopeName{font-size:11px}
+ .plotKey{font-size:10px}
+ .instruments .choices button{font-size:12px}
+ #panel .actions button,#panel .actions button.go{padding-inline:6px;gap:3px;font-size:12px}
+ .actions button.go:after,.actions button.go .glyph{display:none}
+ .flight .stat{padding-inline:1px}
+ .instruments>.stats .stat b,.flight .stat b{font-size:14px}
+ .stat span{font-size:9px}
+}
+@container console (max-height:290px){
+ .instruments>.stats .meter,.instruments>.stats .glyph{display:none}
+ .instruments>.stats .stat{padding-top:2px}
+ .flight #readout{padding:1px 0}
+ .instruments .scope{padding:4px 6px}
+ .flight .plot{height:54px}
+ .instruments .signal{min-height:23px;padding:3px 5px}
+ .instruments .choices button,.instruments .steps button{min-height:34px;font-size:12px}
+ .flight>div:first-child small{display:none}
+}
+
+#seat:after{background:linear-gradient(90deg,var(--ion) var(--fitted),#ef905c var(--fitted));mask:repeating-linear-gradient(90deg,#000 0 17%,transparent 17% 20%)}
+.orbital{display:none;position:absolute;top:24%;left:3%;pointer-events:none;filter:drop-shadow(0 2px 5px #0008);width:clamp(142px,13vw,228px);font:600 12px var(--mono);background:radial-gradient(ellipse,#0a151eb5 4%,#0716246b 48%,transparent 74%)}
+.navball{width:100%;display:block}
+.navball text{paint-order:stroke;stroke:#08121b;stroke-width:2px}
+@media(min-width:920px) and (min-height:520px){main:has(.flight) .orbital{display:block}}
+@media(orientation:portrait) and (min-height:735px){main:has(.flight) .orbital{width:clamp(86px,24vw,144px);left:2%;top:36%;display:block}.navball text:last-child{display:none}}
+@media(orientation:portrait) and (max-height:730px){body main, body main:has(.flight){grid-template-rows:40px minmax(0,1fr) min(49dvh,329px)}body #panel{padding:4px 8px;gap:4px}}
+@media(orientation:landscape) and (max-height:370px){body #panel{padding-block:3px;gap:3px}}
+@container console (max-height:425px){
+ .instruments .flight .plot{height:clamp(52px,calc(100cqh - 261px),100px)}
+ .instruments .plotDock .plot{height:clamp(50px,calc(100cqh - 296px),88px)}
+ .instruments .flight .spread b{line-height:1}
+ .instruments .flight>div:first-child p{display:none}
+ .instruments .signal{padding-block:3px;min-height:24px}
+}
+@container console (max-height:345px){
+ .instruments>.stats .stat{padding-top:3px}
+ .instruments>.stats .glyph,.instruments>.stats .meter{display:none}
+ .instruments .scope .plot{height:clamp(49px,calc(100cqh - 236px),80px)}
+ .instruments .scope{gap:1px;padding:3px 8px}
+ .instruments .signal{order:2}
+ .plotDock{order:3}
+ #panel .actions button,#panel .actions button.go{min-height:37px}
+}
+@container console (max-height:280px){
+ .instruments .plotDock .plot{height:49px}
+ .instruments .flight .plot{height:49px}
+ .instruments .flight .spread{font-size:11px}
+ .instruments .flight .spread b{font-size:12px}
+ .instruments .steps button,.instruments .choices button{padding-block:2px}
+ .instruments .choices .capacity{display:none}
+ .instruments .stat small{margin-bottom:0}
+ .instruments .scopeName{font-size:10px}
+}
+@container console (min-height:570px) and (max-height:728px){
+ .instruments .plotDock .plot{height:21cqh}
+ .instruments .flight .plot{height:31cqh}
+}
+@container console (min-height:750px){
+ .instruments .plotDock .plot{height:20cqh}
+}
+@container console (min-height:425px) and (max-height:490px){
+ .instruments .goal{display:none}
+}
+@media (orientation:landscape) and (min-height:520px) and (max-width:880px){main{grid-template-columns:minmax(0,1fr) min(47%,390px)}#brand{display:none}}
+#panel .go[data-act=split]:not(:disabled):not(:hover){background:linear-gradient(100deg,#ff915e,#ffc581)}
+#panel .signal:not(.good)~.actions .go[data-act=split]:not(:disabled){color:#fdb895;background:#56372a}
+#panel:has(#guide:not(.good)) .go[data-act=split]:not(:disabled):not(:hover){background:#3d2e28;color:#ffb98e;box-shadow:inset 0 0 0 1px #ff986457}
+#panel:has(#guide.good) .go[data-act=split]:not(:disabled):not(:hover){background:linear-gradient(110deg,#bdfff4,#50eed8);color:#0a1c20}
+@media(max-height:405px) and (orientation:landscape){body main #panel{padding-block:4px;gap:4px}}
+
+/* Make space for the advisory at every combination of width and height. */
+#panel>.instruments>.signal{flex-shrink:0}
+@container console (min-height:480px){
+ .instruments>.plotDock,.flight>.scope{flex-shrink:1;min-height:120px}
+ .plotDock>.scope{height:100%}
+ .plotDock>.scope .plot{min-height:0;flex:1 1 auto}
+ .instruments .flight{gap:clamp(9px,1.8cqh,20px)}
+ .instruments .flight .plot{height:clamp(92px,24cqh,238px)}
+}
+@container console (min-height:570px) and (max-height:730px){
+ .instruments .plotDock .plot{height:17cqh}
+ .instruments .flight .plot{height:25cqh}
+ .instruments>.plotDock{flex:1 1 auto;min-height:126px}
+}
+@container console (min-height:731px){.instruments>.plotDock{flex:1 1 auto;min-height:167px}}
+@container console (min-height:491px) and (max-height:569px){
+ .instruments .steps .glyph,.instruments .goal>small,.instruments .flight p{display:none}
+ .instruments .steps button{min-height:45px}
+ .instruments .goal h2,.flight h2{font-size:18px}
+ .instruments>.plotDock{flex:1 1 auto;min-height:125px}
+ .instruments .flight .plot{height:105px}
+ .instruments .scope{padding:7px}
+}
+@container console (max-height:336px){
+ .instruments .plot text[x="363"]{display:none}
+ .instruments .plot circle{r:4px}
+}
+@container console (max-height:300px){
+ .instruments .flight{gap:4px}
+ .instruments .flight .stat small{font-size:10px!important}
+ .instruments .scope .plot{height:48px}
+ .instruments>.stats .stat{padding-top:0}
+}
+@media(min-width:1080px) and (min-height:660px){.plot path[stroke-linejoin=round]{filter:drop-shadow(0 0 2px #49e3ff44)}}
+@media(orientation:portrait) and (max-width:540px){
+
+}
+@media(max-height:460px) and (orientation:landscape){#panel .actions button{padding-inline:6px}}
+@media(max-width:330px){header #history,header #audio{padding:0 5px}.instruments .stat small{letter-spacing:-.02em}}
+
+/* Allow the whole chart to switch views. Keep scrolling native in a short panel. */
+#panel .swapPlot,#panel .swapPlot:hover:not(:disabled){
+ inset:0;width:100%;height:100%;display:flex;align-items:flex-start;justify-content:flex-end;
+ background:transparent;padding:5px 9px;line-height:1.1;border-radius:9px
+}
+#panel .swapPlot:hover:not(:disabled){box-shadow:inset 0 0 0 1px #7ceada66}
+#panel .plot text,#panel .plot circle{
+ transform-box:fill-box;transform-origin:center;transform:scale(var(--fit-x,1),var(--fit-y,1))
+}
+#panel .plot text{font-size:12px;paint-order:stroke;stroke:#101d28;stroke-width:1px;stroke-linejoin:round}
+#panel .plot text[text-anchor=start]{transform-origin:left center}
+#panel .plot text[text-anchor=end]{transform-origin:right center}
+#panel .plot text[x="391"]{transform-origin:right 70%}
+#panel .plot text[y="110"],#panel .plot text[y="109"]{transform-origin:50% 85%}
+#panel .plot text[x="363"]{transform-origin:right 85%}
+#panel .plot.shallow text[x="363"],#panel .plot.shallow text[x="28"],#panel .plot.narrow text[x="363"]{display:none}
+#panel .plot path[stroke-linejoin=round]{vector-effect:non-scaling-stroke}
+@container console (max-height:490px){
+ #panel .swapPlot{padding:2px 7px}
+ .instruments .ticket{padding:8px 10px;gap:4px;line-height:1.36}
+ .instruments .ticket+.scope{margin-top:0}
+ .instruments .ticket~p{margin:0;font-size:12px}
+ .instruments:has(.ticket) .scope{flex:1 1 auto;min-height:86px;max-height:216px}
+ .instruments .ticket+.scope .plot{min-height:0;flex:1}
+}
+@container console (max-height:347px){
+ .instruments .ticket{font-size:12px;padding:6px 8px;gap:3px}
+ .instruments .ticket h2{font-size:16px}
+ .instruments:has(.ticket) .scope{min-height:70px}
+ .instruments .ticket~p{font-size:11px}
+}
+@container console (min-height:353px) and (max-height:490px){
+ #panel .actions button,#panel .actions button.go{min-height:46px}
+ .instruments .steps button{min-height:44px}
+ .instruments .plotDock .plot{height:clamp(53px,calc(100cqh - 295px),122px)}
+}
+@media(pointer:coarse) and (min-height:780px) and (orientation:portrait){
+ body #deck button, body #camera button{min-height:40px}
+ body #deck button{min-width:44px}
+ body #camera button{width:40px}
+}
+@media(orientation:landscape) and (max-height:490px){
+ body main{grid-template-columns:minmax(0,1fr) min(49%,420px)}
+ #panel .swapPlot{padding:2px 7px}
+}
+@container console (min-width:616px) and (min-height:385px){
+ /* Wide tablet in portrait or a large split-screen window. */
+ #panel>.instruments:has(.plotDock){
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(80px,1fr) auto;
+  gap:12px 20px
+ }
+ .instruments:has(.plotDock) .goal{display:none}
+ .instruments:has(.plotDock) .steps,.instruments:has(.plotDock) .choices{grid-column:1}
+ .instruments:has(.plotDock) .steps button{min-height:64px}
+ .instruments:has(.plotDock) .steps .glyph{display:block}
+ .instruments:has(.plotDock) .choices button{min-height:56px}
+ .instruments:has(.plotDock) .stats{grid-column:1;align-self:center}
+ .instruments:has(.plotDock) .stats .stat{padding-top:36px}
+ .instruments:has(.plotDock) .stats .meter{height:63px}
+ .instruments:has(.plotDock) .signal{grid-column:1/-1;min-height:38px;font-size:14px}
+ .instruments .plotDock{grid-column:2;grid-row:1/4;margin:0}
+ .instruments .plotDock .scope,.instruments .flight .scope{height:100%;gap:14px;padding:12px}
+ .instruments .plotDock .scope .plot,.instruments .flight .scope .plot{flex:1;min-height:0;height:0}
+ .instruments .flight{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 20px;flex:1;align-items:center}
+ .instruments .flight .scope{grid-column:2;grid-row:1/6}
+ .instruments .flight .flightMilestones{display:flex}
+ .instruments .flight>div:first-child{display:flex;align-items:center;justify-content:space-between}
+ .instruments .flight .stat b{font-size:19px}
+ .instruments .flight .spread{font-size:14px}
+ .instruments .flight .spread b{font-size:16px}
+ .instruments .flight h2{font-size:19px}
+ .instruments .flight+.signal{margin-block:8px;min-height:38px;font-size:14px}
+ .instruments .scopeName{font-size:14px}
+ .instruments .plotKey{font-size:12px}
+ #panel>.instruments:has(.ticket+.scope){display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;align-content:center}
+ .instruments .ticket{padding:16px;gap:12px}
+ .instruments .ticket+.scope{max-height:none;margin:0}
+ .instruments .ticket+.scope .plot{flex:1;min-height:0}
+ .instruments .ticket~p{grid-column:1/-1;font-size:14px}
+ #panel .actions button,#panel .actions button.go{min-height:52px;font-size:16px;padding-inline:21px}
+}
+
+/* Brief cues only on state changes. Nothing loops while waiting for input. */
+@keyframes lockTrace{from{background-position:-20px 0}to{background-position:0 0}}
+@keyframes connectCue{0%{opacity:.55;translate:-6px 0}100%{opacity:1;translate:0}}
+@keyframes confirmStage{0%{box-shadow:inset 0 2px 0 #f8ffff,inset 0 22px 20px #61f6e322}100%{box-shadow:inset 0 2px 0 transparent,inset 0 0 0 transparent}}
+@keyframes resultLine{from{scale:0 1}to{scale:1}}
+@media(prefers-reduced-motion:no-preference){
+ #trace:not([hidden]){animation:lockTrace .72s linear 3}
+ .instruments>.signal:not(#guide),.flight .scope,.ticket+.scope,.row,.pad{animation:connectCue .24s ease-out}
+ .steps .on,.flightMilestones .now,#guide.good{animation:confirmStage .52s ease-out}
+ .capacity,.century,.ticket hr{animation:resultLine .32s ease-out;transform-origin:left}
+ #socket{transition:color .1s,background-color .1s,box-shadow .14s}
+ .go{transition:background-color .15s,color .12s,filter .14s}
+}
+@media(prefers-reduced-motion:reduce){
+ button,.bar div{transition:none}
+ button:active{transform:none}
+}
+@media(orientation:portrait) and (max-width:540px) and (max-height:779px){
+ body #panel{padding-block:5px;gap:5px}
+}
+@media (orientation:landscape) and (min-height:490px) and (max-width:760px){
+ body main{grid-template-columns:minmax(0,1fr) min(49%,360px)}
+ body #panel{padding-inline:8px}
+ body #brand{display:none}
+}
+@container console (min-width:616px) and (min-height:385px){
+ .instruments .stats .stat small{font-size:12px}
+ .instruments .steps b,.instruments .steps span,.instruments .choices small{font-size:12px}
+ .instruments .choices button{font-size:15px}
+ .instruments .flight p{display:none}
+ .instruments .steps .glyph{width:24px;height:24px}
+}
+
+body main #panel .actions button, body main #panel .actions button.go, #stage #benchHUD button, dialog .pad button, dialog .row button{
+ min-width:44px;min-height:44px
+}
+@container console (min-height:353px){
+ body main #panel .actions button,body main #panel .actions button.go{min-height:46px}
+}
+@container console (min-height:491px) or ((min-width:616px) and (min-height:385px)){
+ body main #panel .actions button,body main #panel .actions button.go{min-height:51px}
+}
+@container console (max-width:300px){
+ #panel .actions{gap:3px}
+ #panel .actions button,#panel .actions button.go{padding-inline:3px;font-size:12px;letter-spacing:0}
+}
+@container console (max-height:343px){
+ .instruments:has(.plotDock),.instruments:has(.flight){row-gap:3px!important}
+ .instruments .plotDock .scope .plot{height:clamp(44px,calc(100cqh - 244px),78px)}
+ .instruments .flight .scope .plot{height:clamp(44px,calc(100cqh - 238px),78px)}
+ .instruments:has(.ticket) .scope{min-height:64px}
+}
+@container console (min-height:296px) and (max-height:345px){
+ .instruments .steps button,.instruments .choices button{min-height:44px}
+ .instruments .plotDock .scope .plot{height:clamp(43px,calc(100cqh - 258px),78px)}
+}
+@container console (max-height:295px){
+ .instruments .steps button,.instruments .choices button{min-height:44px}
+ .instruments .steps button{padding-block:0}
+ .instruments .choices button{padding-block:0}
+ .instruments>.stats .stat{display:block;padding:0}
+ .instruments>.stats .stat b{font-size:13px}
+ .instruments>.stats .stat small{margin-top:0}
+ .instruments>.stats .stat .meter,.instruments>.stats .stat .glyph{display:none}
+ .instruments .scope .plot{height:43px}
+ .instruments .scope{padding-block:2px}
+ .instruments .plotDock .scope .plot{height:44px}
+ .instruments .flight .scope .plot{height:45px}
+ .instruments .flight .stats{padding:0}
+ .instruments .flight .stat small{margin:0}
+}
+@container console (max-height:260px){
+ .instruments .plotDock .scopeHead{display:none}
+ .instruments .plotDock .scope{padding-right:22px}
+}
+@media(orientation:portrait) and (max-height:620px){
+ body main,body main:has(.flight){grid-template-rows:40px minmax(0,1fr) min(51dvh,300px)}
+ 
+}
+@media (max-height:460px) and (orientation:landscape){
+ body main #deck button{min-height:30px;height:30px}
+}
+#stage #benchHUD :is(#grip,#socket,#trace){top:min(76%,calc(100% - 78px))!important}

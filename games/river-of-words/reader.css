@@ -1,0 +1,140 @@
+@font-face{font-family:Reading;src:url(packs/reading.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+.leafPair,.leafRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#sheet .leafPair button{min-width:0;min-height:44px;padding:8px 6px;font-size:15px;line-height:1.33}
+#sheet .mapRead button{font-size:14px;white-space:normal;gap:4px}
+#sheet .mapRead svg{width:17px;flex-shrink:0}
+#sheet[data-page^="read"] .block{padding:clamp(13px,4vw,23px);gap:12px}
+#sheet[data-page^="read"] h2{font:600 clamp(23px,5.8vw,31px)/1.3 Reading,var(--serif)}
+#sheet[data-page^="read"] .sub{font-size:13px}
+#sheet[data-page^="read"] .primary,#sheet[data-page^="read"] .secondary{min-height:44px}
+.leafCover,.leafScene{position:relative;isolation:isolate;background:var(--art) center 48%/cover;border-radius:12px;overflow:hidden;min-height:clamp(94px,calc(var(--inside)*.175),148px);color:white;display:flex;justify-content:flex-end;align-items:flex-start;flex-direction:column;text-shadow:0 1px 4px #09151c;padding:15px}
+.leafCover:before,.leafScene:before{position:absolute;content:"";inset:0;z-index:-1;background:linear-gradient(0deg,#08232bf2,#06253285 39%,transparent 98%)}
+.leafCover strong,.leafScene strong{font:600 clamp(19px,5vw,26px)/1.34 Reading,var(--serif);overflow-wrap:anywhere;display:block}
+.leafCover span,.leafScene small{font:500 13px/1.48 var(--body);margin-top:4px;color:#fff0cd}
+.leafCover.leafCompact{min-height:91px}
+.leafTabs{display:flex;gap:4px}
+.leafTabs button{flex:1;min-width:0;min-height:42px;border:1px solid #d9be92;border-radius:9px;background:#f8edd3;font-weight:550;font-size:13px}
+.leafTabs.two button{font-size:14px}.leafTabs.two:has(>button:only-child){display:none}
+.leafTabs button.isOn,.leafGrid button.isOn{color:#fff6d8;background:#204b4f;border-color:#244747}
+.leafRows{gap:7px}.leafRow{min-width:0;min-height:57px;padding:7px 9px;display:flex;align-items:center;gap:8px;text-align:left;border-radius:10px;background:#ede4ca85;border:1px solid #ddceaf}
+.leafRow b{font:600 25px/1.2 Reading,var(--serif);color:#a44428}.leafRow span{min-width:0;flex:1}.leafRow strong,.leafRow small{display:block;overflow-wrap:anywhere;color:#213e40;font:600 15px/1.33 Reading,var(--body)}
+.leafRow small{font:400 11px/1.3 var(--body);color:#67523b;margin-top:2px}
+.leafRow:lang(en) strong{font:600 13px/1.22 var(--body)}
+.leafGroup{display:flex;justify-content:space-between;font-size:13px}
+.leafCells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.leafCells button{display:flex;align-items:center;justify-content:space-around;gap:4px;background:#fff5df;border:1px solid #dfcdac;border-radius:8px;padding:8px 4px;min-height:46px}
+.leafCells b{font:600 clamp(15px,4.6vw,21px)/1.3 Reading,var(--serif);letter-spacing:.035em}
+.leafCells small{font:italic 14px/1 Georgia,serif;color:#a44428}
+#sheet .leafGood{background:#e3eee0;border-color:#98b5a2;box-shadow:inset 3px 0 #367164}
+.leafGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.leafGrid button{background:#fff7e4;border:1px solid #d8c5a6;border-radius:7px;font:600 23px/1 Reading,var(--serif);min-height:44px}
+#leafInfo{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:1;min-height:66px;color:var(--ink);font-size:14px;line-height:1.5;background:#f7e8c9;padding:7px 10px;box-shadow:0 4px 12px #71381816;border:1px solid #deca9e;border-radius:9px;margin-bottom:9px}
+#leafInfo>span{min-width:0;overflow-wrap:anywhere}#leafInfo b{display:inline-block;font:600 27px/1.18 Reading,var(--serif);margin-right:8px;color:#9f371b}#leafInfo small{display:block;font-size:12px}
+#leafInfo button{padding:7px 11px;flex-shrink:0;font-size:14px}
+.leafScene{flex-direction:row;min-height:clamp(113px,calc(var(--inside)*.216),213px);align-items:flex-end;justify-content:space-between;gap:8px;padding:13px}
+.leafScene small{white-space:nowrap}
+.leafSpeak{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;color:#183e3d;background:#fffbf1e8;border-radius:28px;border:1px solid #e9c499;padding:4px 9px 4px 4px;text-shadow:none;min-height:46px;flex-shrink:0;font-size:14px}
+.leafSpeak img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#f1dabc}
+.leafSpeak svg{width:17px}.voicing .leafSpeak{box-shadow:0 0 0 3px #ffdb7e90}
+.leafDo{display:flex;flex-direction:column;gap:11px;min-width:0}.leafSpeech{text-align:center;display:flex;flex-direction:column;gap:6px;padding:5px 0 0}
+.leafPhrase{font:600 clamp(24px,6.6vw,31px)/1.75 Reading,var(--serif);color:#173e41;letter-spacing:.035em;text-wrap:balance;line-break:strict;overflow-wrap:break-word}
+#sheet p.leafMeaning{font:450 15px/1.43 var(--body);color:#294e50;text-wrap:balance}
+#sheet p.leafPhonetic{font:480 15px/1.43 var(--body);color:#91432b;overflow-wrap:anywhere;text-wrap:balance}
+.leafPlaced,.leafHole{display:inline-flex;justify-content:center;align-items:center;vertical-align:middle;min-width:1.25em;height:1.28em;margin:0 .05em;border-radius:6px;font-style:normal;text-align:center}
+.leafHole{background:#e7e4d4;color:#6b7868;outline:1px dashed #918577}
+.leafHole.waiting{background:#ffdf94;color:#823610;outline:1px solid #af6424;box-shadow:0 1px 8px #dfae5880}
+.leafPlaced{color:#9d3717;background:#f1dfbd;animation:leafSettle .26s ease-out}
+@keyframes leafSettle{from{transform:translateY(7px);opacity:.4}}
+.leafOptions{display:flex;justify-content:center;gap:clamp(11px,4vw,23px);padding-block:5px}
+.readLight{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:79px;max-width:92px;padding:6px 2px;background:repeating-linear-gradient(to bottom,#fffbec29 0 8px,#da9f4212 8px 9px),radial-gradient(ellipse,#fffdf3 19%,#fff2cf 70%,#f3cd7d 97%);border-radius:30px 30px 22px 22px;border:1px solid #bd8239;box-shadow:inset 0 0 0 3px #fff0b6,0 4px 8px #70501b24;color:#242f2e}
+.readLight b{font:600 clamp(30px,8vw,37px)/1.18 Reading,var(--serif)}.readLight small{font-size:14px;line-height:1.2}
+.readLight:disabled{opacity:.39}.readLight.leafTry{border-color:#bb503b;box-shadow:inset 0 0 0 3px #c27454}.readLight:active{transform:scale(.96)}
+#sheet #leafTip{font-size:14px;text-align:center;color:#7e4627;font-weight:550}
+.leafEcho{display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center;color:#742d13;background:#f5e5c1;border-radius:12px;border:1px solid #ceaa75;padding:11px}
+.leafEcho small{font-size:12px;line-height:1.5}.leafEcho strong{font:600 20px/1.53 Reading,var(--serif)}.leafEcho svg{width:17px;vertical-align:middle}.leafEcho span{color:var(--ink);font-size:14px}
+#sheet p.leafAsk{padding:8px 12px;background:#dce8ddba;border-left:3px solid #558679;color:#234648;font-size:15px;line-height:1.5;border-radius:5px}
+@media(min-width:540px){
+.leafGrid{grid-template-columns:repeat(10,minmax(0,1fr))}.leafCells{grid-template-columns:repeat(4,minmax(0,1fr))}.leafTabs button{font-size:15px}.leafRow{padding:10px 14px;gap:15px}.leafRow:lang(en) strong{font-size:15px}.leafRow small{font-size:13px}}
+@media(min-width:680px) and (orientation:landscape){
+#sheet[data-page="readGame"] .block{display:grid;grid-template-columns:minmax(165px,37%) minmax(0,1fr);gap:10px 20px}
+#sheet[data-page="readGame"] .bar{grid-column:1/-1}
+.leafScene{align-self:stretch;align-items:flex-start;flex-direction:column-reverse;min-height:190px}.leafSpeak{align-self:flex-start}
+.leafScene strong{font-size:20px}.leafPhrase{font-size:25px}.leafDo{justify-content:center;gap:9px}
+#sheet[data-page="readHome"] .leafRows,#sheet[data-page="readStories"] .leafRows{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:465px) and (orientation:landscape){
+#sheet[data-page^="read"] .block{gap:7px;padding:10px 14px}
+#sheet[data-page^="read"] .bar h2{font-size:21px}
+#sheet .leafScene{min-height:83px}
+#sheet .leafPhrase{font-size:21px;line-height:1.58}
+#sheet p.leafMeaning,#sheet p.leafPhonetic,#sheet p.leafAsk{font-size:13px}
+#sheet .leafOptions{padding-block:2px}.readLight{min-height:60px}.readLight b{font-size:26px}.leafDo{gap:7px}
+#sheet[data-page="readGame"] .block{display:grid;grid-template-columns:minmax(125px,33%) minmax(0,1fr);column-gap:13px}
+#sheet[data-page="readGame"] .bar{grid-column:1/-1}
+.leafScene{align-self:stretch;align-items:flex-start;flex-direction:column-reverse;padding:10px}
+.leafScene strong{font-size:17px}.leafSpeak span{display:none}.leafSpeak{align-self:flex-start}
+}
+@media(max-width:370px){#sheet .leafPair button{font-size:13px;gap:3px}#sheet .mapRead svg{display:none}.leafRow{padding:7px 6px;gap:5px}.leafRow strong{font-size:13px}.leafRow b{font-size:21px}.leafTabs button{font-size:12px}.leafGrid{grid-template-columns:repeat(5,minmax(0,1fr))}.leafCells b{font-size:15px}.leafScene strong{font-size:17px}.leafSpeak span{font-size:12px}.leafPhrase{font-size:22px}.leafScene{min-height:97px}}
+@media(prefers-reduced-motion:reduce){.leafPlaced{animation:none}}
+.readLight span{display:block;font:500 12px/1.19 var(--body);margin-top:1px;color:#70431e;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.readLight{min-width:0;min-height:88px}
+#sheet .leafSpeak span{display:inline-block}
+#sheet[data-page="readGame"] .leafSpeech{min-width:0}
+@media(max-width:365px){.leafOptions{gap:9px}.readLight{padding-inline:3px}.readLight span{font-size:11px}#sheet .leafSpeak span{display:none}.leafScene small{white-space:normal}}
+@media(max-height:465px) and (orientation:landscape){#sheet .leafSpeak span{display:none}.readLight{min-height:63px}.readLight span{font-size:11px}.leafScene small{white-space:normal}}
+
+
+#sheet .gazePlate{position:relative;width:100%;align-self:center;border-radius:12px;overflow:hidden;line-height:0;isolation:isolate}
+.gazePlate img{display:block;width:100%;height:auto}
+.gazeDot{position:absolute;width:46px;height:46px;display:grid;place-items:center;transform:translate(-50%,-50%);touch-action:manipulation}
+.gazeDot span{width:34px;height:34px;border:2px solid #fff6cf;background:#0929215c;box-shadow:0 0 0 1px #483520a6,0 2px 5px #12252661;display:grid;place-items:center;line-height:1;border-radius:50%;font:600 18px/1 Georgia,serif;color:white;text-shadow:0 1px 4px #000}
+.gazeDot:active{transform:translate(-50%,-50%) scale(.92)}
+.gazeDot.tried span{opacity:.5;background:#35241a96;border-style:dashed}
+.gazeDot.guideDot span{color:#76451d;background:#fff2a6;box-shadow:0 0 12px 4px #ffdc63;border-color:#c78132;text-shadow:none}
+.gazeDot.hit:disabled{opacity:1}.gazeDot.hit span{border-color:#ffdd94;color:#ffedca;background:#9a381c;box-shadow:0 0 12px 3px #ffde91;animation:leafSettle .32s ease-out}
+.gazeInfo .bar span:first-child{min-width:0;flex:1}.gazeInfo .bar span:last-child{flex-shrink:0}
+.gazeWord{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:1px 12px;color:#a14221;line-height:1.34;text-align:center}
+.gazeWord b{font:600 27px/1.25 Reading,var(--serif)}
+.gazeWord small{font:500 15px/1.4 var(--body)}.gazeQuestion{text-align:center;line-height:1.45;font:600 17px/1.48 Reading,var(--body)}
+#sheet .gazeInfo p.sub{text-align:center}
+#sheet .leafPair .readImage{color:#7c391d}
+.leafScene.readSuccess:after{content:'读';position:absolute;right:16px;top:13px;min-width:33px;height:33px;text-shadow:none;font:600 20px/1.55 Reading,var(--serif);text-align:center;border-radius:6px;color:#fff2cc;background:#b43a23;border:1px solid #ffdd92;box-shadow:inset 0 0 0 2px #922b1e;transform:rotate(6deg);animation:printInk .35s cubic-bezier(.23,.85,.21,1)}
+@keyframes printInk{from{transform:scale(1.7) rotate(10deg);opacity:.1}to{transform:scale(1) rotate(6deg);opacity:1}}
+@media(orientation:landscape) and (min-width:510px){
+ #sheet[data-page="readArt"] .block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px 15px}
+ #sheet[data-page="readArt"] .bar:first-child{grid-column:1/-1}
+ #sheet[data-page="readArt"] .leafDo{gap:8px}
+ #sheet .gazeQuestion{font-size:15px}
+ #sheet[data-page="readArt"] .leafAsk{font-size:14px;line-height:1.35}
+ .gazeWord b{font-size:23px}
+ .leafScene.readSuccess:after{top:13px;right:12px}
+}
+@media(max-width:365px){.gazeWord b{font-size:23px}.gazeDot span{height:31px;width:31px}}
+@media(prefers-reduced-motion:reduce){.leafScene.readSuccess:after,.gazeDot.hit span{animation:none}}
+/* Five folded strips, showing the same painting as the observation page. */
+.panelMenu,.panelCards,.paperPanels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;gap:3px}
+.panelMenu{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.panelMenu button,.panelCards div{padding:8px 1px;border:1px solid #dfcdac;border-radius:8px;background:#fff5df}
+.panelMenu b,.paperPanels b,.panelCards b{display:block;font:600 clamp(18px,5.6vw,24px)/1.45 Reading,var(--serif)}
+.panelMenu small,.panelCards small{display:block;color:#873b1f;font-size:13px}
+.panelMenu .panelPart{box-shadow:inset 3px 0 #b64b23;background:#ffe2b8}
+.paperPanels{gap:0;min-height:clamp(112px,calc(var(--inside)*.31),275px);border-radius:12px;overflow:hidden;background:#254343 var(--art) center/cover}
+.paperPanels div{display:grid;place-items:center;position:relative;isolation:isolate;color:#fff3d2}
+.paperPanels div:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#15393bdb,#1d5053ea 62%,#173638eb);border-inline-end:1px solid #fbd69780;box-shadow:inset 0 0 9px #07172045}
+.paperPanels b{font-size:clamp(26px,8vw,44px);text-shadow:0 1px 4px #0d2828}
+.paperPanels .unfolded:before{transform:scaleX(0)}
+.paperPanels .unfolded b{visibility:hidden}
+.panelSide{text-align:center;justify-content:center;gap:12px}
+.panelSound,.panelResult{display:block;color:#9c321d;font:600 34px/1.35 var(--body)}
+.panelResult{font-size:18px}.panelCards b{font-size:29px}.panelCards small{font-size:clamp(11px,3.35vw,15px)}
+#sheet .panelSide .readLight{min-height:80px}
+#sheet .panelSide .readLight b{font-size:34px}
+@media(orientation:landscape) and (min-width:510px){
+ #sheet[data-page="readPanels"] .block:has(.paperPanels){display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:8px 14px;padding:10px 14px}
+ #sheet[data-page="readPanels"] .block>.bar{grid-column:1/-1}
+ .paperPanels{min-height:155px}.paperPanels b{font-size:clamp(20px,4.2vw,34px)}
+ .panelSide{gap:6px}.panelSide .panelSound{font-size:27px}
+ #sheet .panelSide .readLight{min-height:66px;padding:4px}
+ .panelSide .panelCards small{font-size:12px}
+}
+@media(max-width:365px){.panelMenu b{font-size:16px}.panelCards small{font-size:11px}}

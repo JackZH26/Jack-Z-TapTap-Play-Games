@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover" />
+    <meta name="theme-color" content="#185e61" />
+    <title>猫爪有鱼 · Cindy Goes Fishing</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="sea"></canvas>
+      <div id="safe">
+        <header id="head">
+          <button id="location" data-act="waters"><span id="spot"></span><span id="where"></span></button
+          ><button id="total" data-act="closet"></button
+          ><button id="settings" data-act="options" aria-label="设置"></button>
+        </header>
+        <div id="report"></div>
+        <div id="read">
+          <div id="tow">
+            <b id="catching"></b><span id="steady"></span>
+            <div id="meters"><i></i></div>
+            <b id="length"></b>
+          </div>
+          <div id="tension"><i class="danger"></i><i class="strain"></i><em></em></div>
+        </div>
+        <div id="prompt" aria-live="polite"></div>
+        <div id="pad" role="button" tabindex="0">
+          <div id="reel"><span></span><strong></strong></div>
+        </div>
+        <div id="dock"></div>
+      </div>
+      <div id="shade" hidden><div id="panel" role="dialog" aria-modal="true"></div></div>
+      <div id="status" role="status"></div>
+      <div id="loading"><b>猫爪有鱼</b><span>小船靠岸中…</span></div>
+    </main>
+    <script src="species.js"></script>
+    <script src="main.js"></script>
+    <script src="routes.js"></script>
+    <script src="acting.js"></script>
+    <script src="render.js"></script>
+    <script src="ui.js"></script>
+    <script src="input.js"></script>
+  </body>
+</html>

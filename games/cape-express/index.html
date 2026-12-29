@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <link rel="icon" href="./cover.webp" />
+    <link rel="modulepreload" href="./route.mjs" />
+    <link rel="modulepreload" href="./resolution.mjs" />
+    <link rel="modulepreload" href="./lite.js" />
+    <link rel="modulepreload" href="./dispatch.mjs" />
+    <link rel="modulepreload" href="./loop.js" />
+    <link rel="modulepreload" href="./seaside.js" />
+    <link rel="modulepreload" href="./three.module.min.js" />
+    <title>海上列车</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        background: #356c7b;
+        color: white;
+        font:
+          600 15px/1.35 system-ui,
+          'PingFang SC',
+          'Microsoft Yahei',
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      main {
+        --ink: #103d44;
+        --jade: #006951;
+        --ivory: #fff9e9;
+        --sun: #ffcd77;
+        --glass: linear-gradient(125deg, #0f3543f5, #0b3340ce);
+        position: absolute;
+        inset: calc(max(var(--t, 0px), env(safe-area-inset-top)) + 10px)
+          calc(max(var(--r, 0px), env(safe-area-inset-right)) + 12px)
+          calc(max(var(--b, 0px), env(safe-area-inset-bottom)) + 12px)
+          calc(max(var(--l, 0px), env(safe-area-inset-left)) + 12px);
+        container-type: size;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      button {
+        pointer-events: auto;
+        cursor: pointer;
+        font: inherit;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 0;
+        color: inherit;
+        white-space: nowrap;
+        transition:
+          transform 0.12s,
+          filter 0.12s;
+      }
+      button:active:not(:disabled) {
+        transform: scale(0.96);
+        filter: brightness(1.11);
+      }
+      button:focus-visible {
+        outline: 3px solid #ffa532;
+        outline-offset: -3px;
+      }
+      button > * {
+        pointer-events: none;
+      }
+      button:disabled {
+        color: #bfcccf;
+        cursor: default;
+      }
+      .icon {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      .crest {
+        width: 28px;
+        height: 28px;
+        color: var(--sun);
+        flex: none;
+      }
+      .icon.go {
+        fill: currentColor;
+        stroke-width: 1;
+      }
+      .icon.pause {
+        stroke-width: 4;
+      }
+      header,
+      footer,
+      .tools,
+      .station {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .tools {
+        gap: 6px;
+      }
+      .plate,
+      .tools button,
+      #rival,
+      #travel {
+        background: var(--glass);
+        border-radius: 14px;
+        box-shadow:
+          inset 0 1px #fff6,
+          inset 0 0 0 1px #f9fffa33,
+          0 3px 10px #03293638;
+      }
+      .station {
+        gap: 9px;
+        padding: 8px 14px 9px 10px;
+        line-height: 1.18;
+        border-radius: 8px 17px 17px 8px;
+        border-left: 3px solid var(--sun);
+      }
+      .station small {
+        display: block;
+        color: #bcf0df;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+      #km {
+        font-size: 20px;
+        letter-spacing: -0.025em;
+      }
+      .tools button {
+        font-size: 14px;
+        min-height: 48px;
+      }
+      .tools .bell {
+        color: #ffdb8d;
+      }
+      .tools .assist {
+        color: #8aefcd;
+      }
+      .tools button:disabled svg {
+        color: inherit;
+      }
+      #pause {
+        width: 46px;
+        padding: 0;
+      }
+      #rival {
+        position: absolute;
+        top: 62px;
+        left: 0;
+        max-width: 76%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+        font-size: 13px;
+        min-height: 36px;
+      }
+      @container (max-width:365px) {
+        .tools {
+          gap: 4px;
+        }
+        .tools button {
+          font-size: 13px;
+          padding: 0 8px;
+          gap: 4px;
+        }
+        .station {
+          padding: 7px 10px;
+        }
+        .station .crest {
+          display: none;
+        }
+        #km {
+          font-size: 18px;
+        }
+      }
+      @container (max-width:308px) {
+        .tools button {
+          padding: 0 6px;
+          font-size: 12px;
+        }
+        .tools .icon {
+          width: 16px;
+        }
+        #pause {
+          width: 39px;
+        }
+        .station {
+          padding: 7px;
+        }
+        .station small {
+          font-size: 11px;
+        }
+        #km {
+          font-size: 16px;
+        }
+      }
+      @container (max-width:280px) {
+        .tools button:not(#pause) .icon {
+          display: none;
+        }
+      }
+      footer {
+        position: relative;
+        justify-content: center;
+      }
+      #guide,
+      #notice {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        overflow: hidden;
+        position: relative;
+        padding: 8px 20px 10px 10px;
+        border-radius: 14px;
+        max-width: 100%;
+        font-size: 15px;
+        letter-spacing: 0.04em;
+      }
+      #guide {
+        --signal: #b6e7ff;
+        box-shadow:
+          inset 0 1px #ffffff7a,
+          0 5px 16px #03202e45;
+      }
+      #guide[data-state='approach'] {
+        --signal: #ffad79;
+      }
+      #guide[data-state='turned'] {
+        --signal: #83f5c9;
+      }
+      #lesson {
+        display: block;
+        color: #ffe4ac;
+        letter-spacing: 0.025em;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+      #guide[data-state='open'] {
+        --signal: #65ffb2;
+        background: #064637ee;
+        box-shadow: inset 0 0 0 1px #86ffc4, 0 0 18px #13f89659;
+      }
+      #guide[data-state='missed'] {
+        --signal: #ff6a56;
+        background: #631e1ff0;
+      }
+      #guide[data-state='approach']::before,
+      #guide[data-state='turned']::before,
+      #guide[data-state='missed']::before {
+        content: '…';
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        background: var(--signal);
+        color: var(--ink);
+        border-radius: 50%;
+        font-weight: 900;
+      }
+      #guide[data-state='turned']::before { content: '✓' }
+      #guide[data-state='missed']::before { content: '!' }
+      #direction {
+        border-radius: 10px;
+        background: var(--signal);
+        color: var(--ink);
+        width: 32px;
+        height: 32px;
+        flex: none;
+        padding: 6px;
+      }
+      #remaining {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 4px;
+        width: 100%;
+        transform-origin: left;
+        background: var(--signal);
+      }
+      #notice {
+        position: absolute;
+        bottom: calc(100% + 8px);
+        border-radius: 10px;
+        color: #e6fffa;
+        text-align: center;
+        font-size: 13px;
+        padding: 7px 12px;
+      }
+      #flick {
+        position: absolute;
+        top: 65%;
+        left: calc(50% - 19px);
+        opacity: 0;
+        filter: drop-shadow(0 1px 2px #183e52);
+      }
+      main.right #flick { scale: -1 1 }
+      #hand {
+        position: absolute;
+        bottom: 23%;
+        left: 45%;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: white;
+        opacity: 0;
+        box-shadow: 0 0 8px #678;
+      }
+      main.green:not(.menu) #flick {
+        top: 49%;
+        opacity: 1;
+        transform: translateX(-47px) scaleX(-1);
+        filter: drop-shadow(0 1px 3px #042e24) drop-shadow(0 0 6px #01d777);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        main.teaching:not(.menu, .demo) #flick {
+          animation: swipeLeft 1.18s ease-in-out infinite;
+        }
+        @keyframes swipeLeft {
+          0%,
+          100% {
+            opacity: 0.68;
+            transform: translateX(-28px) scaleX(-1);
+          }
+          18% {
+            opacity: 1;
+          }
+          76%,
+          99% {
+            opacity: 1;
+            transform: translateX(-76px) scaleX(-1);
+          }
+        }
+      }
+      main.demo footer,
+      main.demo .tools {
+        visibility: hidden;
+      }
+      main.menu header,
+      main.menu footer,
+      main.touring > :not(#travel) {
+        display: none;
+      }
+      #travel {
+        position: absolute;
+        align-self: center;
+        bottom: 0;
+        display: flex;
+        pointer-events: auto;
+        padding: 3px;
+        border-radius: 24px;
+      }
+      #travel button {
+        background: none;
+        font-size: 14px;
+        min-width: 76px;
+      }
+      #travel #hold {
+        border-radius: 22px;
+        background: #fff7de;
+        color: var(--ink);
+      }
+      #travel .icon {
+        width: 16px;
+      }
+      @container (max-height:280px) {
+        .tools button {
+          min-height: 40px;
+        }
+        #guide {
+          font-size: 13px;
+          padding: 5px 14px 7px 7px;
+        }
+        #direction {
+          width: 28px;
+          height: 28px;
+        }
+        #rival {
+          top: 54px;
+        }
+        #notice {
+          padding: 4px 10px;
+          bottom: calc(100% + 4px);
+        }
+      }
+      main.menu:not(.touring, .depart)::before {
+        content: '';
+        position: fixed;
+        inset: -100vmax;
+        background: #092b3d42;
+      }
+      .panel {
+        --pad: 21px;
+        position: relative;
+        pointer-events: auto;
+        max-height: 100%;
+        overflow: auto;
+        overscroll-behavior: contain;
+        width: min(100%, 374px);
+        margin: auto;
+        background: var(--ivory);
+        color: var(--ink);
+        border-radius: 22px;
+        box-shadow:
+          0 18px 54px #06273750,
+          0 2px 3px #07243727;
+        isolation: isolate;
+      }
+      .mast {
+        background: #fff9e9;
+        position: relative;
+        isolation: isolate;
+        padding: 17px var(--pad) 13px;
+        overflow: hidden;
+      }
+      .coast-print {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+      }
+      #viewMode {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--jade);
+        letter-spacing: 0.09em;
+        line-height: 1.2;
+      }
+      #viewMode .crest {
+        width: 18px;
+        height: 18px;
+        color: inherit;
+      }
+      h1 {
+        font-size: 19px;
+        letter-spacing: 0.04em;
+        margin: 6px 0 1px;
+        line-height: 1.25;
+        font-weight: 800;
+      }
+      #distance {
+        line-height: 1;
+        font-size: 20px;
+        color: var(--jade);
+        font-weight: 750;
+      }
+      #metres {
+        font-size: clamp(34px, 12cqw, 46px);
+        letter-spacing: -0.055em;
+        font-weight: 850;
+      }
+      #message {
+        padding: 0 var(--pad);
+        font-size: 14px;
+      }
+      #explain {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        margin: 0 calc(-1 * var(--pad));
+        padding: 12px var(--pad);
+        background: #f9e7d2;
+        line-height: 1.45;
+        color: #813c20;
+        font-weight: 650;
+      }
+      #explain .icon {
+        color: white;
+        background: #bd532f;
+        width: 25px;
+        height: 25px;
+        padding: 4px;
+        border-radius: 50%;
+      }
+      #results {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.22fr 0.79fr;
+        margin: 18px 0;
+        text-align: center;
+      }
+      #results div + div {
+        border-left: 1px solid #dcdacc;
+      }
+      #results small {
+        display: block;
+        font-size: 12px;
+        color: #536963;
+        font-weight: 600;
+      }
+      #results b {
+        display: block;
+        font-size: 18px;
+        line-height: 1.2;
+        margin-top: 4px;
+        letter-spacing: -0.02em;
+      }
+
+      #milestone {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 8px;
+        font-size: 13px;
+      }
+      .line {
+        position: relative;
+        height: 5px;
+        background: #d9e2d6;
+        border-radius: 8px;
+      }
+      #progress {
+        position: absolute;
+        height: 100%;
+        background: var(--jade);
+        border-radius: inherit;
+      }
+      #progress:after,
+      .line:after {
+        content: '';
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        top: -3px;
+        right: -1px;
+        background: var(--ivory);
+        border: 2px solid #87a393;
+        border-radius: 50%;
+      }
+      #progress:after {
+        right: -5px;
+        background: #ffd17d;
+        border-color: var(--jade);
+        z-index: 1;
+      }
+      #weekly {
+        font-size: 13px;
+        font-weight: 550;
+        color: #50655f;
+        margin: 5px 0 0;
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: center;
+        gap: 8px;
+        margin: 17px 0 0;
+        padding: 16px var(--pad) 18px;
+        border-top: 1.5px dashed #b8c7b9;
+        position: relative;
+      }
+      .actions button {
+        background: #e2ede2;
+        color: #135748;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 15px;
+        min-height: 48px;
+        padding: 0 6px;
+      }
+      .actions button .icon {
+        width: 18px;
+        height: 18px;
+      }
+      .actions #go {
+        background: linear-gradient(160deg, #087b60, #005748);
+        color: white;
+        box-shadow:
+          inset 0 -2px #00372d50,
+          0 3px 6px #12412e26;
+      }
+      .actions #resume {
+        grid-column: 1/-1;
+        background: #ffe5ac;
+        color: #70451a;
+      }
+      .actions #ranking,
+      .actions #friends {
+        background: none;
+        min-height: 37px;
+        color: #486058;
+        font-size: 14px;
+      }
+      #panel:not([data-state='over']) #go {
+        grid-column: 1/-1;
+      }
+      #panel[data-state='over'] .icon.go,
+      #panel:not([data-state='over'])
+        :is(.icon.replay, #results, #milestone, #explain .icon) {
+        display: none;
+      }
+      #panel:not([data-state='over']) #explain {
+        color: #2c5657;
+        background: none;
+        padding-bottom: 3px;
+        font-weight: 500;
+      }
+      #panel[data-state='pause'] #weekly {
+        margin-top: 10px;
+      }
+      #panel[data-state='pause'] .actions #resume {
+        order: 3;
+      }
+      #panel[data-state='pause'] #wire {
+        grid-column: 1/-1;
+        min-height: 35px;
+        background: none;
+        font-size: 13px;
+      }
+      #panel[data-state='title'] :is(#weekly, #distance) {
+        display: none;
+      }
+      #panel[data-state='title'] .mast {
+        padding-block: 23px;
+      }
+      #panel[data-state='title'] h1 {
+        font-size: clamp(25px, 8cqw, 32px);
+        font-weight: 900;
+      }
+      #panel[data-state='title'] #go {
+        min-height: 52px;
+        font-size: 18px;
+      }
+      @container (max-width:325px) {
+        .panel {
+          --pad: 15px;
+        }
+        #message {
+          font-size: 13px;
+        }
+        #results b {
+          font-size: 16px;
+        }
+        .actions button {
+          font-size: 14px;
+        }
+      }
+      @container (max-height:516px) {
+        .panel {
+          --pad: 15px;
+          border-radius: 16px;
+        }
+        .mast,
+        #panel[data-state='title'] .mast {
+          padding-block: 10px;
+        }
+        h1 {
+          margin: 3px 0;
+          font-size: 17px;
+        }
+        #metres {
+          font-size: 34px;
+        }
+        #explain {
+          padding-block: 7px;
+        }
+        #results {
+          margin: 10px 0 14px;
+        }
+        #results b {
+          margin-top: 2px;
+          font-size: 16px;
+        }
+        #message,
+        #target,
+        #weekly {
+          font-size: 13px;
+        }
+        .actions {
+          margin-top: 11px;
+          padding-block: 11px;
+          gap: 6px;
+        }
+        .actions button,
+        #panel[data-state='title'] #go {
+          min-height: 42px;
+          font-size: 14px;
+        }
+      }
+      @container (max-height:410px) and (min-width:435px) {
+        .panel {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(190px, 40%);
+          width: min(100%, 664px);
+          align-items: stretch;
+          --pad: 15px;
+        }
+        .story {
+          align-self: center;
+        }
+        .actions {
+          border-top: none;
+          border-left: 1.5px dashed #b8c7b9;
+          margin: 0;
+          padding: 10px;
+          gap: 7px;
+          background: #fcf4de;
+        }
+        .actions button {
+          min-height: 44px;
+          font-size: 14px;
+          gap: 4px;
+        }
+        #ranking .icon,
+        #friends .icon {
+          width: 16px;
+        }
+        #message {
+          padding-bottom: 10px;
+        }
+        #panel:not([data-state='over']) #explain {
+          padding-bottom: 1px;
+        }
+        #panel[data-state='title'] .mast {
+          padding-block: 17px;
+        }
+        #panel[data-state='title'] h1 {
+          font-size: 26px;
+        }
+        #panel[data-state='pause'] #weekly {
+          margin-top: 5px;
+        }
+        #panel[data-state='over'] #explain {
+          font-size: 13px;
+        }
+        #panel[data-state='title'] {
+          margin: auto;
+        }
+        #panel[data-state='over']
+          .actions:not(:has(#resume:not([hidden])))
+          :is(#go, #alternate) {
+          grid-column: 1/-1;
+        }
+      }
+      @container (max-height:410px) and (min-width:526px) {
+        .coast-print {
+          width: min(100%, 330px);
+          left: auto;
+        }
+      }
+      @container (max-height:270px) and (min-width:435px) {
+        .panel {
+          --pad: 12px;
+        }
+        .mast {
+          padding-block: 6px;
+        }
+        #viewMode {
+          display: none;
+        }
+        #explain {
+          padding-block: 5px;
+          gap: 6px;
+        }
+        #results {
+          margin: 6px 0 10px;
+        }
+        #results b {
+          font-size: 15px;
+        }
+        #milestone {
+          gap: 5px;
+        }
+        .actions {
+          padding: 7px;
+          gap: 5px;
+        }
+        .actions button,
+        #panel[data-state='title'] #go,
+        .actions #ranking,
+        .actions #friends,
+        #panel[data-state='pause'] #wire {
+          min-height: 36px;
+          font-size: 13px;
+        }
+        #message,
+        #target,
+        #weekly {
+          font-size: 12px;
+        }
+        #message {
+          padding-bottom: 6px;
+        }
+      }
+      @container (max-height:218px) and (min-width:435px) {
+        .panel {
+          --pad: 11px;
+        }
+        .mast {
+          display: flex;
+          gap: 7px;
+          align-items: center;
+          min-height: 38px;
+          padding-block: 4px;
+        }
+        .coast-print {
+          width: min(53%, 158px);
+          left: auto;
+        }
+        h1 {
+          font-size: 15px;
+          margin: 0;
+        }
+        #metres {
+          font-size: 23px;
+        }
+        #distance {
+          font-size: 14px;
+        }
+        #explain {
+          padding-block: 4px;
+        }
+        #explain .icon {
+          width: 20px;
+          height: 20px;
+          padding: 3px;
+        }
+        #results {
+          margin: 6px 0;
+        }
+        #results small {
+          font-size: 11px;
+        }
+        #results b {
+          margin-top: 0;
+        }
+        #weekly {
+          margin-top: 2px;
+        }
+        .line {
+          display: none;
+        }
+        .actions button .icon {
+          width: 15px;
+          height: 15px;
+        }
+        .actions {
+          gap: 4px;
+          padding: 5px;
+        }
+        #panel[data-state='pause'] #wire {
+          min-height: 29px;
+        }
+      }
+      @container (max-width:524px) and (min-width:435px) and (max-height:410px) {
+        .panel {
+          --pad: 10px;
+        }
+        .actions button {
+          font-size: 13px;
+          padding: 0 2px;
+        }
+        #message,
+        #target,
+        #weekly {
+          font-size: 12px;
+        }
+        #explain .icon {
+          display: none;
+        }
+      }
+      @container (max-width:434px) and (max-height:465px) {
+        #panel[data-state='over'] .mast {
+          padding-block: 8px;
+        }
+        .actions {
+          margin-top: 8px;
+          padding-block: 7px;
+        }
+        #results {
+          margin: 8px 0 10px;
+        }
+      }
+      @container (max-width:434px) and (max-height:390px) {
+        .mast {
+          padding-block: 6px;
+        }
+        #viewMode,
+        .line {
+          display: none;
+        }
+        #metres {
+          font-size: 25px;
+        }
+        #results {
+          margin: 6px 0;
+        }
+        #explain {
+          padding-block: 5px;
+        }
+        .actions {
+          margin-top: 6px;
+          padding-block: 7px;
+          gap: 4px;
+        }
+        .actions button {
+          min-height: 36px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .panel:not([hidden]) {
+          animation: arrive 0.22s ease-out;
+        }
+        @keyframes arrive {
+          from {
+            opacity: 0.45;
+            transform: translateY(8px);
+          }
+        }
+      }
+
+      /* The ticket normally sits below the line of sight. Use the actual safe
+   play rectangle for split screen. */
+      #panel[data-state='title'] {
+        margin: auto auto clamp(0px, 4cqh, 38px);
+      }
+      @container (min-width:730px) and (min-height:430px) {
+        #panel[data-state='title'] {
+          margin: auto auto 4cqh 4cqw;
+        }
+      }
+      @container (min-height:540px) {
+        .panel:not([data-state='title']) {
+          margin: auto auto clamp(6px, 12cqh, 152px);
+        }
+      }
+      @container (min-height:411px) {
+        .panel {
+          width: min(96%, 368px);
+          box-shadow:
+            0 16px 46px #0925345e,
+            0 2px 2px #0e353544;
+        }
+        .actions {
+          background: linear-gradient(#fff9e9, #f8f2df);
+        }
+        #panel[data-state='over'] .mast {
+          padding-bottom: 18px;
+        }
+        .actions #go {
+          font-size: 16px;
+        }
+        .line {
+          height: 6px;
+        }
+        .line:before {
+          position: absolute;
+          inset: 0;
+          content: '';
+          background: linear-gradient(
+            90deg,
+            transparent 32%,
+            #fff9e9 32% 33%,
+            transparent 33% 66%,
+            #fff9e9 66% 67%,
+            transparent 67%
+          );
+          z-index: 1;
+        }
+      }
+      @container (max-height:182px) and (min-width:435px) {
+        #message {
+          padding-bottom: 4px;
+        }
+        .actions {
+          gap: 3px;
+        }
+        #results {
+          margin: 4px 0;
+        }
+        #explain {
+          padding-block: 3px;
+        }
+        #panel[data-state='pause'] #wire {
+          min-height: 27px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <main>
+      <header>
+        <div class="plate station">
+          <svg class="crest" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" />
+            <path d="M6 17a10 10 0 1 1 20 0L16 15Z" fill="currentColor" />
+            <path
+              d="M5 20q5 1 10-1t12 1m-19 4q4 0 7-1t9 .5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+          <div><small id="area">海上列车</small><b id="km">0 m</b></div>
+        </div>
+        <div class="tools">
+          <button id="bell" aria-label="预告铃">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon bell">
+              <path
+                d="M3 17h18l-2.5-4V9a6.5 6.5 0 0 0-13 0v4zM10 20a2.5 2.5 0 0 0 4 0M12 2V1"
+              /></svg
+            ><span id="bellCount">预告 1</span>
+          </button>
+          <button id="assist" aria-label="慢行令">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon assist">
+              <path
+                d="M3 18a10 10 0 1 1 18 0M12 14l-5-5M4 12h1m14 0h1M12 5v1M16 8l1-1M10 15a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 20h12"
+              /></svg
+            ><span id="assistCount">慢行 1</span>
+          </button>
+          <button id="pause" aria-label="暂停">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon pause">
+              <path d="M8 5v14M16 5v14" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section class="panel" id="panel" aria-labelledby="title" hidden>
+        <div class="story">
+          <div class="mast">
+            <svg
+              class="coast-print"
+              aria-hidden="true"
+              viewBox="0 0 360 124"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <linearGradient id="dawn" x2="0" y2="1">
+                  <stop stop-color="#82d0de" />
+                  <stop offset=".49" stop-color="#ffdea4" />
+                  <stop offset=".74" stop-color="#ffd299" />
+                </linearGradient>
+                <linearGradient id="sea" x2="0" y2="1">
+                  <stop stop-color="#79c7c2" />
+                  <stop offset="1" stop-color="#198590" />
+                </linearGradient>
+                <linearGradient id="paper">
+                  <stop stop-color="#fff9e9" />
+                  <stop offset=".26" stop-color="#fff9e9" />
+                  <stop offset=".55" stop-color="#fff9e9" stop-opacity="0" />
+                </linearGradient>
+                <g id="car">
+                  <path fill="#123b45" d="M0 4Q0 0 5 0H46Q50 0 50 4V24H0Z" />
+                  <path fill="#fff1c7" d="M1 4H49V17H1Z" />
+                  <path fill="#077160" d="M1 16H49V22H1Z" />
+                  <path
+                    fill="#20606a"
+                    d="M3 6H9V14H3ZM11 6H17V14H11ZM19 6H25V14H19ZM27 6H33V14H27ZM35 6H41V14H35ZM43 6H47V14H43Z"
+                  />
+                  <path
+                    stroke="#eabd73"
+                    d="M1 18H49M11 14V21M19 14V21M35 14V21M43 14V21"
+                  />
+                  <path fill="#153847" d="M5 23h10v3H5zm30 0h10v3H35z" />
+                </g>
+              </defs>
+              <path fill="url(#dawn)" d="M0 0h360v124H0z" />
+              <circle cx="275" cy="46" r="30" fill="#fff7cb" opacity=".46" />
+              <circle cx="275" cy="46" r="24" fill="#fffad9" />
+              <path
+                fill="#fffae6"
+                opacity=".74"
+                d="M150 35l24-3 8-4 20 2 7 3 37 2zm124-11 33-3 13-3 25 4 15 2zm-65 24 14-3 38 3z"
+              />
+              <path
+                fill="#8eadab"
+                d="M60 81L150 56 179 68 201 59 211 65 222 64 245 75 257 81 303 79 335 59 360 52V91H60z"
+              />
+              <path
+                fill="#508785"
+                d="M124 80l56-11 16-5 29 9 12 9 59-2 32-13 32-3v22H124z"
+              />
+              <path fill="url(#sea)" d="M0 80h360v44H0z" />
+              <path
+                fill="#fff2c1"
+                d="M222 82h80l-16 2h-53zm18 5h42l-5 2h-34zm3 6h24l-3 1h-22zm-17 12h40l-32 2zm-12 9h37l-19 2z"
+              />
+              <path
+                fill="#32635d"
+                d="M300 80l16-6 5-6 8-2 3-4 10 2 6-7 12-4v30z"
+              />
+              <path fill="#fff2cd" d="M319 70l3-26h6l3 25z" />
+              <path fill="#d6603f" d="M320 44l5-6 5 6zm1 10h8v5h-8z" />
+              <path fill="#163d4c" d="M321 45h8v4h-8zm-1 5h10v1h-10z" />
+              <g
+                fill="none"
+                stroke="#24515b"
+                stroke-width="1.45"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M239 22q5-1 8 3 3-5 8-5M218 15q3 0 6 3 2-4 6-4M261 12q3-1 5 2 2-3 5-3"
+                />
+              </g>
+              <path
+                fill="#193e44"
+                d="M118 124l242-36v7l-29 4v25h-10v-23l-50 8v15h-8v-14l-44 7v7h-7v-6l-34 6z"
+              />
+              <path stroke="#f9cd80" stroke-width="2" d="M158 117l202-30" />
+              <g transform="translate(351 87) skewY(-8.6)">
+                <path
+                  d="M-119 -31h106M-109 -26l-7-5 8-5 7 5-5 5M-67 -28h28"
+                  stroke="#24414a"
+                  stroke-width="1.45"
+                  fill="none"
+                />
+                <use href="#car" x="-175" y="-26" />
+                <use href="#car" x="-124" y="-26" />
+                <use href="#car" x="-73" y="-26" />
+                <path fill="#083946" d="M-25-24q2-4 7-4h12q6 0 6 7v19h-25z" />
+                <path fill="#fae6b8" d="M-24-22h23v13h-23z" />
+                <path fill="#34606a" d="M-22-20h9v9h-9zm11 0h8v9h-8z" />
+                <path fill="#007163" d="M-24-9h23v6h-23z" />
+                <path
+                  stroke="#fff6c4"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  d="M-21-6h1m15 0h1"
+                />
+              </g>
+              <path
+                fill="#1f6057"
+                d="M130 124v-14l18-8 9 3 12-9 12 4 6-3 20 16 14 11zm175 0 21-9 12-1 5-8 17-4v22z"
+              />
+              <path fill="url(#paper)" d="M0 0h360v124H0z" />
+            </svg>
+            <small id="viewMode"
+              ><svg class="crest" viewBox="0 0 32 32" aria-hidden="true">
+                <circle
+                  cx="16"
+                  cy="16"
+                  r="15"
+                  fill="none"
+                  stroke="currentColor"
+                />
+                <path d="M6 17a10 10 0 1 1 20 0L16 15Z" fill="currentColor" />
+                <path
+                  d="M5 20q5 1 10-1t12 1m-19 4q4 0 7-1t9 .5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                /></svg
+              >海 岸 环 线</small
+            >
+            <h1 id="title"></h1>
+            <div id="distance"><strong id="metres"></strong> m</div>
+          </div>
+          <div id="message">
+            <div id="explain">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon arrow">
+                <path d="M3 12h18m-7-7 7 7-7 7" /></svg
+              ><span id="reason"></span>
+            </div>
+            <div id="results">
+              <div><small id="credit">全程</small><b id="score"></b></div>
+              <div><small>个人</small><b id="mine"></b></div>
+              <div><small>个人最佳</small><b id="best"></b></div>
+              <div><small>车票</small><b id="tickets"></b></div>
+            </div>
+            <div id="milestone">
+              <span id="target"></span>
+              <div class="line"><i id="progress"></i></div>
+            </div>
+            <div id="weekly"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="go">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon replay">
+              <path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 1 7" /></svg
+            ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon go">
+              <path d="M7 4v16l13-8z" /></svg
+            ><span id="goText"></span>
+          </button>
+          <button id="alternate" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon alternate">
+              <path
+                d="M3 6h3c5 0 6 12 11 12h4l-3-3m3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3l-3-3m3 3-3 3"
+              /></svg
+            >重练本线
+          </button>
+          <button id="trip" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon trip">
+              <path
+                d="M3 14L12 3l9 11zM2 19q2-2 5 0t5 0 5 0 5 0M12 3v11"
+              /></svg
+            ><span id="tripText">海岸环游</span>
+          </button>
+          <button id="resume" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon ticket">
+              <path
+                d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"
+              /></svg
+            >从里程站续行
+          </button>
+          <button id="style" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon style">
+              <path
+                d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"
+              /></svg
+            ><span id="styleText">水彩线路</span>
+          </button>
+          <button id="wire" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon wire">
+              <path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10" /></svg
+            ><span id="wireText">查看线框</span>
+          </button>
+        </div>
+      </section>
+      <nav id="travel" aria-label="海岸环游" hidden>
+        <button id="leave">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon leave">
+            <path d="M10 5l-7 7 7 7M3 12h18" /></svg
+          >返回
+        </button>
+        <button id="hold"><span id="holdText">暂停</span></button>
+        <button id="cut">
+          下一景<svg viewBox="0 0 24 24" aria-hidden="true" class="icon cut">
+            <path d="M14 5l7 7-7 7M21 12H3" />
+          </svg>
+        </button>
+      </nav>
+      <footer>
+        <div id="notice" class="plate" hidden></div>
+        <div id="guide" class="plate" hidden>
+          <svg
+            id="direction"
+            width="26"
+            height="26"
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+          >
+            <path
+              d="M10 17V3M3.5 9.5 10 3l6.5 6.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span
+            ><span id="order"></span
+            ><small id="lesson" hidden>车头进绿区再滑 · 抢滑会脱轨</small></span
+          ><i id="remaining"></i>
+        </div>
+      </footer>
+      <svg
+        id="flick"
+        width="38"
+        height="32"
+        viewBox="0 0 38 32"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 6l10 10L4 26" stroke="#92ffda" stroke-width="5" />
+        <path d="M19 4l12 12-12 12" stroke="#fffce5" stroke-width="6" />
+      </svg>
+      <i id="hand"></i>
+    </main>
+    <script src="./launch.js"></script>
+    <script type="module" id="entry" src="./game.js"></script>
+  </body>
+</html>

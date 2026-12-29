@@ -1,0 +1,97 @@
+export const themes = [
+  {
+    name: '草莓奶油湾',
+    sugar: '#ffe2af',
+    lane: [1, 1, 1],
+    lake: [1, 1, 1],
+    leaf: [1, 1, 1],
+    cloud: [1, 1, 1],
+    wafer: 0xdf9665,
+    icing: 0xfff0ce,
+    roof: 0xf68694,
+    accent: 0xc24251,
+  },
+  {
+    name: '薄荷雪晶港',
+    sugar: '#baf5ff',
+    lane: [0.61, 0.97, 1.42],
+    lake: [0.76, 0.99, 1.37],
+    leaf: [0.61, 0.87, 1.17],
+    cloud: [0.91, 0.94, 1.25],
+    wafer: 0x719dba,
+    icing: 0xf0fdff,
+    roof: 0x68b7d5,
+    accent: 0x4a85af,
+  },
+  {
+    name: '蜜桃樱花町',
+    sugar: '#ffcbdd',
+    lane: [1.09, 0.85, 1.12],
+    lake: [1.33, 0.78, 1.09],
+    leaf: [1.21, 0.96, 0.91],
+    cloud: [1.05, 0.75, 1.02],
+    wafer: 0xc47489,
+    icing: 0xffece4,
+    roof: 0xff94b7,
+    accent: 0xa64670,
+  },
+  {
+    name: '蜂蜜柠檬园',
+    sugar: '#f9ee9a',
+    lane: [0.85, 1.06, 0.74],
+    lake: [1, 0.98, 0.75],
+    leaf: [1.36, 1, 0.63],
+    cloud: [1, 0.95, 0.78],
+    wafer: 0xc88831,
+    icing: 0xfff6c1,
+    roof: 0xeeb943,
+    accent: 0x719b58,
+  },
+  {
+    name: '春樱溪谷',
+    trail: 'spring',
+    score: 2,
+    sugar: '#ffccde',
+    wafer: 0x99725c,
+    icing: 0xbadf91,
+  },
+  {
+    name: '夏雨双湾',
+    trail: 'summer',
+    score: 0,
+    sugar: '#abffed',
+    wafer: 0x597559,
+    icing: 0x85c79b,
+  },
+  {
+    name: '枫火营地',
+    trail: 'autumn',
+    score: 3,
+    sugar: '#ffe99b',
+    wafer: 0x966043,
+    icing: 0xf6ce84,
+  },
+  {
+    name: '初雪松湖',
+    trail: 'winter',
+    score: 1,
+    sugar: '#d1f6ff',
+    wafer: 0x6785a1,
+    icing: 0xe4f6fb,
+  },
+  {
+    name: '落日绿洲',
+    trail: 'desert',
+    score: 3,
+    sugar: '#ffdd8a',
+    wafer: 0xb5674d,
+    icing: 0xf8cf8e,
+  },
+]
+
+export const roomThemes = themes.findIndex((theme) => theme.trail)
+
+export function chooseTheme(previous = -1, random = Math.random) {
+  const count = themes.length
+  return previous < 0 ? Math.floor(random() * count) : (previous + 1 + Math.floor(random() * (count - 1))) % count
+}

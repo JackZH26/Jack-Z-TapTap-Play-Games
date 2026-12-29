@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><script src="./language-data.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" type="image/webp" href="art/master.webp">
+<title>孺子可教</title>
+<link rel="preload" as="image" href="art/winter.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/song.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/brush.woff2" crossorigin>
+<link rel="stylesheet" href="river.css"><link rel="stylesheet" href="travel.css"><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="road.css">
+</head>
+<body>
+<div id="painting" aria-hidden="true"><div id="scene"></div><div id="veil"></div></div>
+<canvas id="river" aria-hidden="true"></canvas>
+<div id="safe">
+  <header>
+    <button data-act="home" class="brand" aria-label="孺子可教"><span>孺子可教</span><i>学</i></button>
+    <div id="tools">
+      <button id="audio" data-act="mute" class="icon"></button>
+      <button id="atlas" data-act="map" class="icon"></button>
+      <button id="pause" data-act="pause" class="icon"></button>
+    </div>
+  </header>
+  <div id="level"></div>
+  <div id="route"></div>
+  <div id="meter"></div>
+  <div id="play">
+    <button id="lesson" data-act="listen"><span class="disc"><img src="art/master.webp" alt="孔子"><i id="speaker"></i></span><span id="words"></span></button>
+    <div id="lamps"></div>
+    <div id="windUI"><div class="windSwitch"><button id="windList" data-act="windList"></button><button id="windGoal" data-act="windGoal"></button></div><div id="windKeys"></div></div>
+    <div id="message" role="status" aria-live="polite"></div>
+    <div id="wakeLabel"></div>
+    <div id="foot"><button id="back" class="low" data-act="undo"></button><span id="tip"></span><button id="hint" class="low" data-act="hint"></button></div>
+  </div>
+  <div class="ghost" id="ghost"></div>
+</div>
+<div id="overlay" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script src="audio-index.js"></script><script src="book.js"></script><script src="session.js"></script>
+<script src="wind-book.js"></script><script src="wind.js"></script><script src="painting.js"></script><script src="album.js"></script><script src="brush.js"></script><script src="gallery.js"></script><script src="study.js"></script><script src="journal.js"></script><script src="travel.js"></script><script src="reader-data.js"></script><script src="reader.js"></script><script src="panels.js"></script><script src="school.js"></script><script src="poetry.js"></script><script src="extra.js"></script><script src="sayings.js"></script><script src="curriculum.js"></script><script src="poem-notes.js"></script><script src="copybook.js"></script><script src="lesson.js"></script><script src="road.js"></script><script src="play.js"></script>
+</body>
+</html>

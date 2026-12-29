@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><script src="./language-data.js"></script><meta charset="utf-8"><link rel="icon" href="data:,"><title>童话镇大乱斗</title><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="modulepreload" href="./src/main.js">
+<link rel="modulepreload" href="./src/parade.js">
+
+<link rel="modulepreload" href="./src/sweet.js">
+<link rel="modulepreload" href="./src/thumb.js">
+<link rel="modulepreload" href="./src/words.js">
+<link rel="modulepreload" href="./src/spectacle.js">
+<link rel="modulepreload" href="./src/sim.js">
+<link rel="modulepreload" href="./src/grid.js">
+<link rel="modulepreload" href="./src/data/arena.js">
+<link rel="modulepreload" href="./src/data/abilities.js">
+<link rel="modulepreload" href="./src/render.js">
+<link rel="modulepreload" href="./src/telegraph.js">
+<link rel="modulepreload" href="./src/confections.js">
+<link rel="modulepreload" href="./src/streets.js">
+<link rel="modulepreload" href="./src/themes.js">
+<link rel="modulepreload" href="./src/insignia.js">
+<link rel="modulepreload" href="./src/card.js">
+<link rel="modulepreload" href="./src/paper.js">
+<link rel="stylesheet" href="./src/interface.css"></head>
+<body>
+<div id="arena"><canvas id="paper"></canvas><canvas id="world" hidden></canvas><canvas id="fx"></canvas></div>
+<div id="game">
+<div id="top"><div class="live"><svg viewBox="0 0 24 24"><path d="M2 6l5 4 5-7 5 7 5-4-2 12H4zm2 14h16v2H4z"/></svg><span id="aliveLabel"></span><b id="alive">8</b></div><div id="safe"><div id="district"></div><div id="zone"></div><div id="ring"><div id="bar"></div></div></div>
+<div id="controls"><button id="pause" hidden><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button></div></div>
+<button id="returnMatch" hidden></button><div id="kill"></div>
+<div id="hint"></div>
+<div id="stick" role="img">
+ <svg viewBox="0 0 100 100"><path d="M42 14 50 6 58 14 50 12zM42 86 50 94 58 86 50 88zM14 42 6 50 14 58 12 50zM86 42 94 50 86 58 88 50z"/></svg>
+ <i id="heading"></i><div id="knob"></div>
+</div>
+<button id="attack" class="action" tabindex="-1">
+ <svg viewBox="0 0 48 48"><path d="M4 27 32 3 25 20 44 17 14 46 21 26Z"/></svg>
+ <span id="ammo"><i></i><i></i><i></i></span>
+</button>
+<button id="energy" class="action" tabindex="-1">
+ <svg viewBox="0 0 24 24"><path fill-rule="evenodd" id="seal"/></svg><span id="num"></span>
+</button>
+<button id="blink" class="action" tabindex="-1" hidden>
+ <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M26 2Q28 18 42 20Q29 23 26 38Q23 23 10 20Q23 18 26 2ZM10 3Q11 9 17 10Q11 11 10 17Q9 11 3 10Q9 9 10 3Z"/><path d="M4 32L15 26M12 38L19 30" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/></svg>
+ <span id="blinkTime"></span>
+</button>
+<div id="sight" hidden aria-hidden="true"><i id="aimThumb"></i></div>
+<div id="abort" hidden aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 9L23 23M9 23L23 9" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+</div>
+<div id="veil" hidden><div id="sheet">
+<small id="medal"></small><h1 id="rank"></h1><div id="splash"><canvas id="finishArt"></canvas></div><canvas id="street" width="480" height="480" hidden></canvas><div id="stats" hidden><span><b id="kos"></b><span id="koLabel"></span></span><span><b id="time"></b><span id="timeLabel"></span></span><span><b id="cores"></b><span id="coreLabel"></span></span></div><div id="desc"></div>
+<div id="name"></div><div id="help"></div>
+<button id="next"></button><details id="choices" hidden><summary id="choose"></summary><button id="rematch" hidden></button><div id="castList"></div></details><button id="repeat" hidden></button><button id="sound"></button><button id="replay"></button></div></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>

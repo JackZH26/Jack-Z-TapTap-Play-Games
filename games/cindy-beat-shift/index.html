@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><script src="./language-data.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#15143a">
+<title>Cindy 的夏天</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="stage.css">
+</head>
+<body>
+<div id="sky"></div>
+<main id="safe">
+  <section id="cover" class="page" hidden>
+    <header><strong id="brand">Cindy <span data-word="coverWord">的夏天</span></strong><b>RHYTHM　/　03</b></header>
+    <div class="hero"><img id="titleImage" alt="《Cindy 的夏天》封面，身穿粉色运动装的 Cindy 腾跃"></div>
+    <div class="coverBar"><b>11 TRACKS</b><i></i>48 POSES<i></i>4 KEYS</div>
+    <button id="enter" class="big"><span data-word="enter">选曲开始</span> <em>PLAY</em></button>
+  </section>
+  <section id="select" class="page" hidden>
+    <header><button id="toCover" data-voice="backCover" aria-label="回到封面">‹</button><strong>TRACK<span>/</span>LIST</strong>
+      <button id="settings" data-voice="settings" aria-label="演奏设置"><svg viewBox="0 0 24 24"><path d="M2 7h7m5 0h8M2 17h10m5 0h5M9 4v6m7 4v6"/></svg></button></header>
+    <div class="genreBar"><button id="libraryOpen" data-word="library">全部单曲</button><span class="albumName">Cindy 的夏天</span><b id="counter"></b></div>
+    <div id="turntable">
+      <button id="prevSong" class="spin" data-voice="prev" aria-label="上一首">‹</button>
+      <button id="sleeve" data-voice="playPreview" aria-label="播放或停止八秒试听"><img id="disc" alt=""><span id="discLabel" aria-hidden="true" hidden></span><span id="preview" data-word="preview">试听</span></button>
+      <button id="nextSong" class="spin" data-voice="next" aria-label="下一首">›</button>
+    </div>
+    <div class="details">
+      <div><h1 id="title"></h1><p id="metadata"></p></div>
+      <button id="lyricsBtn" data-word="lyrics">歌词</button>
+    </div>
+    <div class="levelBar"><b id="record"></b><span id="total"></span></div>
+    <div id="levels" class="segments"><button></button><button></button><button></button></div>
+    <button class="big" id="play"><span data-word="play">开始演奏</span> <em id="startTag">START</em></button>
+  </section>
+  <section id="playfield" hidden>
+    <header id="status">
+      <button id="songPicker" data-voice="songInfo" aria-label="曲名与暂停"><img id="mini" alt="" loading="lazy" fetchpriority="low"><span><b id="playingName"></b><small id="diff"></small></span></button>
+      <div><small>SCORE</small><b id="score">0000000</b></div>
+      <button id="pause" data-voice="pause" aria-label="暂停"><i></i><i></i></button>
+      <div id="progress"></div>
+    </header>
+    <div id="stage">
+      <div id="model"></div>
+      <div id="slash"></div>
+      <div id="ink"></div>
+    </div>
+    <div id="board">
+      <div id="comboBox"><b id="combo"></b><small>COMBO</small></div>
+      <div id="film"></div>
+      <div id="milestone" hidden><i></i><strong id="streak"></strong><small>COMBO!</small></div>
+      <div id="road"></div>
+      <div id="foot"><div id="keys"></div>
+        <div class="zone"><b id="credit"></b><span id="pace"></span></div>
+      </div>
+      <div id="line" aria-hidden="true"><i id="glow"></i><i id="flash"></i></div>
+      <div id="finger" hidden></div>
+      <div id="guidance"></div><strong id="verdict"></strong>
+    </div>
+    <div id="buffering" hidden></div>
+  </section>
+  <section id="result" class="page" hidden>
+    <header><strong>RE<span>/</span>PLAY</strong><b id="finalMode"></b></header>
+    <div id="receipt">
+      <img id="finalArt" alt=""><div><b id="finalTitle"></b><h1 id="final"></h1><small id="personal"></small></div>
+      <em id="rank"></em>
+    </div>
+    <div id="details"></div>
+    <div id="photoLabel"><b>STAGE CUTS</b><span id="captured"></span></div>
+    <div id="album"></div>
+    <button id="poster" data-word="poster">制作成绩海报</button>
+    <div class="row"><button id="back" data-word="select">返回选曲</button><button id="retry" data-word="retry">再来一次</button></div>
+    <button id="next" class="big"><span data-word="next">下一首</span> <em id="nextTitle"></em></button>
+  </section>
+  <aside id="library" hidden><div class="paper tall">
+    <header><strong>ALL<span>/</span>11</strong><button id="closeLibrary" data-voice="closeLibrary" aria-label="关闭曲库">×</button></header>
+    <div id="filters"></div><div id="tracks"></div>
+  </div></aside>
+  <aside id="dialog" hidden><div class="paper">
+    <h2 id="dialogTitle"></h2>
+    <p class="how" data-word="how">箭头底边触线时点同一列。长条按住到尾，双箭头同时点，击中星标抓拍。</p>
+    <label data-word="speed">下落速度</label>
+    <div id="speedChoice" class="segments"><button data-word="slow">舒缓</button><button data-word="standard">常速</button><button data-word="fast">高速</button></div>
+    <label><span data-word="offset">判定偏移</span>　<small data-word="offsetHelp">偏晚用 ＋，偏早用 −</small></label>
+    <div id="calibrate" class="row"><button>−10</button><button id="offsetValue"></button><button>＋10</button></div>
+    <button id="motion"></button>
+    <div id="pauseActions" class="row"><button id="quit" data-word="songs">选曲</button><button id="restart" data-word="restart">重新开始</button></div>
+    <button id="okay" class="big"></button>
+  </div></aside>
+  <aside id="lyricBook" hidden><div class="paper tall"><header>
+    <b id="lyricName"></b><button id="closeLyrics" data-voice="closeLyrics" aria-label="关闭歌词">×</button></header>
+    <div id="lyricCopy"></div><button id="listen" class="big" data-word="listen">听完整首</button>
+  </div></aside>
+  <aside id="exporter" hidden><div class="paper tall">
+    <img id="print" alt="本局成绩海报">
+    <p id="saveHint" data-word="saveHint">长按或右键点击图片保存</p>
+    <a id="save" download="Cindy 的夏天.png" data-word="save">保存海报</a>
+    <button id="dismiss" data-word="back">返回</button>
+  </div></aside>
+</main>
+
+<script src="language.js"></script>
+<script src="catalog.js"></script>
+<script src="palette.js"></script>
+<script src="rules.js"></script>
+<script src="session.js"></script>
+<script src="ui.js"></script>
+<script src="stage.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<link rel="preload" href="art/poses/1.webp" as="image" fetchpriority="high">
+</body>
+</html>

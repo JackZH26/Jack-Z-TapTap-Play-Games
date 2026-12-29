@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh"><head><meta charset="UTF-8"><script src="./language-data.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><link rel="icon" href="./cover.webp"><title>雨巷弦灯</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#1b2547;color:#fff3d1;font:600 15px system-ui;overflow:hidden}
+canvas,main{position:absolute;inset:0;width:100%;height:100%}
+#sky{height:107%;top:-3%;animation:rise 20s infinite}
+@keyframes rise{0%,30%,65%,100%{transform:translateY(0)}50%{transform:translateY(2.6%)}}
+#bird,main{pointer-events:none}
+main{height:auto;width:auto;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:10px 2px}
+nav,footer{display:flex;align-items:center;justify-content:center;gap:6px}
+button,span,b,aside{background:#152340ed;border:1px solid #8e9abb88;box-shadow:0 4px 12px #11153544;color:inherit;border-radius:21px;font:inherit;white-space:nowrap;padding:8px 12px}
+button{pointer-events:auto;cursor:pointer;min-height:42px}
+button:active{transform:scale(.95)}
+button:disabled{opacity:.5}
+#go{background:#ffe198;color:#432537;box-shadow:0 3px #bb6839}
+b{color:#ffdd81}aside{position:absolute;bottom:13%;display:flex;gap:10px;align-items:center;flex-direction:column;border-radius:19px;padding:13px 16px;font-size:16px;pointer-events:auto}
+[hidden]{display:none!important}
+small{font:500 13px system-ui;color:#f6dba0}
+@media(max-width:420px),(max-height:500px){body{font-size:13px}button,span,b{padding:7px 9px}main{padding:4px 0}nav,footer{gap:4px}}
+@media(max-height:650px){aside{bottom:auto;top:48px;gap:3px;padding:5px;font-size:13px}aside small{display:none}}
+@media(min-height:651px) and (min-width:700px){aside{top:9%;bottom:auto;gap:4px;padding:7px 12px}}
+#stage{font-variant-numeric:tabular-nums}
+#stars{color:#ffdb79;min-width:48px}
+#book{color:#fff3d1;background:#152340;border:1px solid #9aabc8;border-radius:20px;padding:12px;max-width:96vw}
+#book::backdrop{background:#101426a6}
+#book header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#lanes button{border-radius:13px;padding:4px;width:clamp(49px,17vw,75px);min-height:49px}
+#lanes button[aria-current=true]{border:2px solid #ffc868}
+#lanes small{display:block;letter-spacing:-1px}
+@media(max-width:360px){nav>*{padding:6px 7px;font-size:13px}}
+@media(max-height:430px){#lanes{grid-template-columns:repeat(6,1fr)}#lanes button{width:52px}}
+#book{max-height:96vh;overflow:auto;touch-action:pan-y}
+#switch{display:block;width:100%;background:#ffda83;color:#412539;margin-top:9px}
+#switch:disabled{opacity:1;color:#c6c7e0;background:#273450}
+#route{font-size:14px;text-align:center;background:#171b3dcc;border-radius:13px;padding:5px 10px;color:#ffe294}
+#route i{font-style:normal;color:#95ffde}
+#stars.unlocked{background:#fede8a;color:#302343}
+#weeks{display:flex;justify-content:space-between;gap:3px;margin-bottom:7px}
+#weeks button{padding:5px 7px;flex:1;font-size:13px;border-radius:12px}
+#weeks button[aria-current=true]{background:#9feada;color:#142849}
+#weeks:not([hidden])+#lanes{grid-auto-rows:52px;min-height:109px;align-content:start}
+#route{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:370px){#route{font-size:12px;padding:4px 6px}}
+@media(max-height:430px){#book:has(#weeks:not([hidden])) #lanes{grid-template-columns:repeat(4,1fr)}#weeks button{min-height:34px}}
+@media(max-height:480px){#book{padding:6px}#book header{margin-bottom:4px}#switch{margin-top:4px}#route{font-size:12px;padding:2px 4px}}
+
+:lang(en) nav,:lang(en) footer{gap:4px}
+:lang(en) #tip{max-width:48vw;white-space:normal;text-align:center;line-height:1.15}
+:lang(en) #route{white-space:normal;text-align:center}
+:lang(en) main button,:lang(en) main span,:lang(en) main b{padding-inline:8px}
+#book{overflow-y:auto;max-height:90dvh;touch-action:pan-y}
+#book *{touch-action:pan-y}
+@media(max-width:380px),(max-height:460px){
+ :lang(en) main{font-size:12px;padding-inline:2px}
+ :lang(en) main button,:lang(en) main span,:lang(en) main b{padding-inline:5px}
+ :lang(en) #route{font-size:11px}
+ :lang(en) aside{gap:4px}
+}
+
+main.side{flex-direction:row;padding:0 6px}
+.side nav,.side>div{width:112px;flex:none}
+.side nav{flex-direction:column}
+.side footer{display:grid;grid-template-columns:30px 1fr 30px;gap:3px;margin-top:4px}
+.side footer button{padding-inline:2px;min-width:0;font-size:12px}
+.side #tip{grid-column:1/-1;grid-row:1;max-width:112px;white-space:normal;text-align:center;line-height:1.22}
+.side #route{white-space:normal;font-size:11px;padding:5px;line-height:1.25}
+.side aside{top:50%;bottom:auto;left:50%;transform:translate(-50%,-50%)}
+</style></head><body>
+<canvas id="sky"></canvas><canvas id="wire"></canvas><canvas id="bird"></canvas>
+<main><nav><span id="stage"></span><b id="left"></b><button id="stars" data-i18n-aria="ui.lanes" aria-label="星册与选关"></button><button id="retry" data-i18n="ui.retry">重试</button></nav>
+<dialog id="book" data-i18n-aria="ui.book" aria-label="雨巷星册"><header><strong id="total"></strong><button id="close" data-i18n="ui.return">返回</button></header><div id="weeks" hidden></div><div id="lanes"></div><button id="switch"></button></dialog>
+<aside hidden><div id="result"></div><small id="score"></small><div><button hidden id="rank" data-i18n="ui.rank">榜单</button> <button id="again" data-i18n="ui.again">再试</button> <button id="go" data-i18n="ui.next">下一巷</button></div></aside>
+<div><div id="route" hidden></div><footer><button data-i18n-aria="ui.prev" aria-label="上一巷" id="prev">‹</button><span id="tip"></span><button id="hint" data-i18n="ui.hint">提示</button><button data-i18n-aria="ui.next" aria-label="下一巷" id="next">›</button></footer></div></main>
+
+<script type="module" src="./main.js"></script></body></html>

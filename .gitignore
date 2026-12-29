@@ -1,0 +1,28 @@
+# Local dependencies and build output
+node_modules/
+dist/
+coverage/
+.cache/
+.vite/
+*.log
+*.tmp
+
+# Machine-specific files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+
+# Local checks and captures
+test-results/
+playwright-report/
+__pycache__/
+*.pyc

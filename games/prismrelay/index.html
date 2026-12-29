@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><link rel="icon" href="./cover.webp"><title>棱光接力</title>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{height:100dvh;margin:0;background:radial-gradient(ellipse at 48% 8%,#12364888,transparent 49%),radial-gradient(ellipse at 50% 66%,#221845,transparent 68%),#040815;color:#eefaff;font:600 15px system-ui;overflow:hidden}
+canvas,#ports,main{position:absolute;inset:0;width:100%;height:100%}
+main{width:auto;height:auto;pointer-events:none;display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:10px 4px}
+button{pointer-events:auto;color:#ccedff;background:#182440;border:1px solid #496688;border-radius:16px;font:inherit;cursor:pointer;padding:8px 14px;min-height:42px}
+button:disabled{opacity:.35}button:active{filter:brightness(1.7)}
+#ports>*{position:absolute;display:grid;place-items:center;top:0;left:0;width:46px;height:46px;border-radius:50%;font:bold 19px Arial;line-height:1;color:var(--tone);padding:0;border:none;background:transparent}
+#ports .lit,#ports .empty{pointer-events:none}#ports .lit{color:#10122b}#ports .switch{font-size:17px;text-shadow:0 0 7px var(--tone)}
+#ports .cue:before,#ports .selected:before{content:"";position:absolute;inset:-3px;border:2px solid #fffbd2;border-radius:50%;box-shadow:0 0 12px #ffda63;animation:blink 1s ease infinite alternate}
+#ports .cue:after{content:"☝";position:absolute;left:70%;top:57%;font-size:27px;color:white}
+@keyframes blink{to{transform:scale(.86);opacity:.56}}
+header,footer,nav{display:flex;align-items:center;justify-content:center;gap:8px}
+header{width:min(94%,450px);justify-content:space-between}
+small{font-size:10px;letter-spacing:3px;color:#66eadf;display:block}
+strong{font-size:18px;font-variant-numeric:tabular-nums}
+#steps{color:#ffda92}
+footer{flex-direction:column;gap:6px}
+#msg{font-size:14px;color:#ddefff;text-shadow:0 2px 4px #000}
+#friend{position:absolute;top:54px;font-size:11px;color:#d6c6ff}
+#friend:empty,[hidden]{display:none!important}
+#action{background:#8deee6;color:#0a2133;border-color:#e2ffff}
+body.win #msg{color:#ffdb70}body.fail #msg{color:#ff9284}body.fail canvas{opacity:.66}
+.short{padding:2px}.short #friend,.short small{display:none}.short footer{gap:1px}.short button{min-height:34px;padding:5px 11px}.short header{max-width:380px}
+ @media(max-width:355px){header{gap:3px;width:100%}small{letter-spacing:1px}strong{font-size:15px}header button{padding:5px 9px}nav{gap:5px}}
+@media(max-height:510px){main{padding:2px}#friend,small{display:none}footer{gap:0}button{min-height:32px;padding:4px 10px}header{max-width:370px}}
+</style></head><body><canvas></canvas><div id="ports"></div>
+<main><header><div><small>PRISM / RELAY</small><strong>棱光接力</strong></div><nav><button id="prev">‹</button><b id="num"></b><button id="next">›</button></nav><strong id="steps"></strong></header><span id="friend"></span>
+<footer><span id="msg"></span><nav><button id="tip">提示</button><button id="action">重试</button><button hidden id="rank">周榜</button></nav></footer></main>
+<script type="module" src="./main.js"></script></body></html>

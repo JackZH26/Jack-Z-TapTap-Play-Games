@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>四十二号太空港 · SPACEPORT 42</title><link rel="stylesheet" href="ui.css"></head><body>
+<div id="anchor"></div><canvas id="world"></canvas><div id="mist"></div><div id="vignette"></div>
+<header>
+ <div class="top"><div class="brand"><span data-port42></span><div><b>Spaceport</b><small>四十二号太空港</small></div></div>
+ <div class="spacer"></div><button id="route">01　锚港</button>
+ <button id="sound" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="wave" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="M16 9l6 6m-6 0l6-6"/></svg></button><button id="pause" aria-label="设置与暂停" title="设置与暂停"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="6" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg></button></div>
+ <div class="read"><div><small id="caption">PAYLOAD / 载重</small><b id="metric"></b></div><div class="balance"><button id="inspect" aria-label="预览卸下首件后的偏载" disabled></button><small id="tag">TRIM / 预计偏载</small><b id="trim"></b></div><div><small id="tag2">CREDITS / 运费</small><b id="cash"></b></div></div>
+ <div id="line"><div></div></div><div id="timeline"><span>01　发射</span><span>02　穿云</span><span>03　入轨</span><span>04　接驳</span></div>
+</header>
+<div id="friend" hidden></div><div id="pointer" hidden></div><div id="message"></div><div id="floating"></div>
+<footer id="dock">
+ <div class="row"><b class="panelTitle">Manifest</b><button id="drop" hidden></button><strong id="goal"></strong><span class="spacer"></span><button id="rotate">转向</button><button id="remove">卸下</button></div>
+ <div id="cards"></div>
+ <div class="row"><span id="tip"></span><button id="undo" hidden>撤销</button><button class="prime" id="launch"><span>升空</span><b>Launch</b></button></div>
+</footer>
+<footer id="flight" hidden>
+ <div class="row"><b class="panelTitle">Flight</b><span id="area"></span><span class="spacer"></span><span id="forecast"></span></div>
+ <div class="gauge"><div id="level"></div><i id="liquid" hidden></i><i id="prediction" hidden></i><em id="needle"></em></div>
+ <div class="row"><span id="instruction"></span><span id="damage"></span></div>
+ <input id="stick" aria-label="左右配重" type="range" min="-100" max="100" value="0">
+ <div class="row"><button id="brake">按住制动</button><button id="center">回中</button><button id="standby" disabled>接驳</button><button id="catch" disabled hidden>按住接驳</button><button id="lock">夹紧</button></div>
+</footer>
+<aside id="sequence" hidden>
+ <div class="destination"><span data-port42></span><div><small id="chapter">PORT 42　 /　TRANSFER</small><strong id="location">四十二号太空港</strong></div></div>
+ <div id="orbitTools" hidden><button aria-label="拉远" id="far">−</button><button aria-label="拉近" id="near">＋</button></div>
+ <button id="skip">跳过</button>
+</aside>
+<dialog id="modal"></dialog><div id="boot" role="status"><div class="ignition"><div class="axis"><small>EARTH</small><i></i><small>ORBIT</small></div><div class="word"><b>Spaceport</b><span data-port42><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 80" role="img" aria-label="42"><path fill-rule="evenodd" fill="#c6dcca" d="M51.45 67.00L44.73 78.65L31.28 78.65L24.55 67.00L31.27 55.35L44.73 55.35ZM44.95 67.00L41.48 73.02L34.52 73.02L31.05 67.00L34.52 60.98L41.48 60.98ZM74.83 53.50L68.11 65.15L54.66 65.15L47.93 53.50L54.66 41.85L68.11 41.85ZM68.33 53.50L64.86 59.52L57.91 59.52L54.43 53.50L57.91 47.48L64.86 47.48ZM74.83 26.50L68.11 38.15L54.66 38.15L47.93 26.50L54.66 14.85L68.11 14.85ZM68.33 26.50L64.86 32.52L57.91 32.52L54.43 26.50L57.91 20.48L64.86 20.48ZM51.45 13.00L44.73 24.65L31.28 24.65L24.55 13.00L31.27 1.35L44.73 1.35ZM44.95 13.00L41.48 19.02L34.52 19.02L31.05 13.00L34.52 6.98L41.48 6.98ZM28.07 26.50L21.34 38.15L7.89 38.15L1.17 26.50L7.89 14.85L21.34 14.85ZM21.57 26.50L18.09 32.52L11.14 32.52L7.67 26.50L11.14 20.48L18.09 20.48ZM28.07 53.50L21.34 65.15L7.89 65.15L1.17 53.50L7.89 41.85L21.34 41.85ZM21.57 53.50L18.09 59.52L11.14 59.52L7.67 53.50L11.14 47.48L18.09 47.48ZM119 8H139V46H146V59H139V72H124V59H81V47ZM100 46H124V22Z M151 8H196L204 16V35L196 43L166 53V59H204V72H150V49L158 41L188 31V21H166V29H151Z"/><path fill="#ff7146" d="M28 40L38 30L48 40L38 50Z"/></svg></span></div><div class="code"><span>四十二号太空港</span><small>ORB / 042</small></div><div class="strip"></div></div></div><script type="module" src="./game.js"></script></body></html>

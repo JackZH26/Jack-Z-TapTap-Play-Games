@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="UTF-8"><script src="./language-data.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="modulepreload" href="./three.module.min.js">
+<title>行李天平</title>
+<style>
+*{margin:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{overflow:hidden;background:#265450}
+canvas,main{position:absolute;display:block;pointer-events:none}
+#station{inset:0;width:100%;height:100%}
+main canvas{width:100%;height:100%}
+html{overflow:hidden}
+</style></head>
+<body><canvas id="station"></canvas><main><canvas id="scene"></canvas><canvas id="sign"></canvas></main>
+
+<script type="module" src="./main.js"></script></body></html>

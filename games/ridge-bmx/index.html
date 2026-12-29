@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="UTF-8"><script src="./language-data.js"></script>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>山野狂飙</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        font: 600 15px system-ui;
+        color: white;
+        background: #a7c4cf;
+        touch-action: none;
+        user-select: none;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      #hud {
+        position: fixed;
+        left: 18px;
+        right: calc(18px + var(--r, 0px));
+        top: calc(15px + var(--t, 0px));
+        pointer-events: none;
+        text-shadow: 0 2px 5px #1c35499c, 0 1px 1px #10274466;
+      }
+      #stars {
+        display:inline-block; transform-origin:left center;
+        font: 800 36px/1 system-ui;
+        font-variant-numeric: tabular-nums;
+      }
+      #starIcon, .pickup-star {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        overflow: hidden;
+        vertical-align: -.12em;
+        background: var(--pickup) center / contain no-repeat;
+        filter: drop-shadow(0 2px 2px #70450880);
+      }
+      #hud small { font: 700 14px/1 system-ui; font-variant-numeric: tabular-nums; }
+      .pickup-star {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 1;
+        font: 32px/1 system-ui;
+        pointer-events: none;
+        filter: drop-shadow(0 0 4px #ffbe3e);
+      }
+      #area {
+        font: 750 14px/1.25 system-ui;
+        letter-spacing: 0.10em;
+        margin-bottom: 5px;
+      }
+      #tips {
+        position: fixed;
+        left: 14px;
+        right: calc(14px + var(--r, 0px));
+        bottom: calc(18px + var(--b, 0px));
+        text-align: center;
+        text-shadow: 0 2px 6px #18160c;
+        pointer-events: none;
+      }
+      dialog {
+        z-index: 2;
+        border: 0;
+        border-radius: 12px;
+        background: #20352ff2;
+        color: #fff;
+        padding: 25px;
+        text-align: center;
+      }
+      button {
+        border: 0;
+        border-radius: 6px;
+        padding: 12px 32px;
+        background: #f3bb72;
+        font: inherit;
+        color: #2e2114;
+      }
+      small {
+        font-size: 16px;
+      }
+      #gestureCue {
+        position: fixed;
+        left: calc((100% - var(--r, 0px)) / 2);
+        bottom: calc(var(--b, 0px) + 22%);
+        width: 16px; height: 16px; border-radius: 50%;
+        background: white; box-shadow: 0 0 0 4px #ffffff58, 0 2px 8px #352b25aa;
+        opacity: 0; pointer-events: none;
+      }
+      html {
+        --left: max(env(safe-area-inset-left, 0px), var(--l, 0px));
+        --right: max(env(safe-area-inset-right, 0px), var(--r, 0px));
+        --top: max(env(safe-area-inset-top, 0px), var(--t, 0px));
+        --bottom: max(env(safe-area-inset-bottom, 0px), var(--b, 0px));
+      }
+      #hud { left: calc(14px + var(--left)); top: calc(12px + var(--top)); right: calc(60px + var(--right)); }
+      #area { letter-spacing: .02em; }
+      #hud { width:fit-content; max-width:calc(100% - var(--left) - var(--right) - 80px); padding:5px 10px; border-radius:12px; background:#10232399; }
+      #tips { left: calc(12px + var(--left)); right: calc(12px + var(--right)); bottom: calc(14px + var(--bottom)); font-size: clamp(12px, 3.6vw, 16px); }
+      #gestureCue { left: calc((100% + var(--left) - var(--right)) / 2); bottom: calc(var(--bottom) + 22%); }
+      #stop { position:fixed; top:calc(10px + var(--top)); right:calc(12px + var(--right)); padding:0; width:44px; height:44px; border-radius:50%; color:white; background:#152d34c9; }
+      dialog { position:fixed; inset:var(--top) var(--right) var(--bottom) var(--left); margin:auto; max-height:calc(100% - var(--top) - var(--bottom) - 12px); max-width:calc(100% - var(--left) - var(--right) - 12px); overflow:auto; touch-action:pan-y; }
+      dialog h2 { margin:0 0 .5em; }
+      @media (orientation:landscape) {
+        #hud { display:flex; align-items:center; gap:12px; flex-wrap:wrap; max-width:70vw; }
+        #area { margin:0; }
+        #stars { font-size:28px; }
+        #tips { left:calc(14px + var(--left)); right:auto; max-width:calc(45% - var(--left)); text-align:left; font-size:14px; line-height:1.35; }
+        dialog { padding:15px 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div
+      id="veil"
+      style="
+        position: fixed;
+        inset: 0;
+        background: #211d18;
+        opacity: 0;
+        pointer-events: none;
+      "
+    ></div>
+    <div id="hud">
+      <div id="area"></div>
+      <span id="stars"><span id="starIcon" role="img" aria-label="★"></span> <span id="starCount">0</span></span>　<small><span id="meters">0</span> <span data-text="unit"></span></small>
+    </div>
+    <div id="gestureCue" aria-hidden="true"></div>
+    <div id="tips"></div>
+    <button id="stop" hidden data-aria="pause">Ⅱ</button>
+    <dialog id="break"><h2 data-text="paused"></h2><button id="resume" data-text="resume"></button></dialog>
+    <dialog id="end">
+      <h2 data-text="finish"></h2>
+      <p id="result"></p>
+      <button id="again" data-text="again"></button>
+    </dialog>
+    
+    <script src="./language.js"></script>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
