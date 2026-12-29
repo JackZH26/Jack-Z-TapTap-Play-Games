@@ -1,17 +1,23 @@
-# 如何在一周内制作 50 款类别不同的游戏，并上架 TapTap Play
+# 50 款 TapTap Play 源代码
 
-**Jack Z TapTap Play Games**　·　50 款游戏　·　7 个玩法分组　·　150 张游玩截图
+我用一周时间集中开发了这 50 款游戏，探索 Three.js 在跑酷、驾驶、休闲竞技、剧情冒险、动作角色扮演（ARPG）和生存游戏中的不同用法。现在把源码分享出来，欢迎大家参考和改编。
 
-一次划动能把一台电器切成两半。换个方向思考，玩家也可以把零件一件件装回去。 试试[毁灭吧！电子君！](#gadget-slice)和[重生吧！电子君！](#gadget-reborn)，一个考验出刀的时机，一个考验装配的顺序。
+**如何借助 AI Agent 开发游戏并提交到 TapTap Play？**
 
-[按玩法选游戏](#library)　·　[七天制作计划](#week)　·　[本地运行](#local)　·　[素材与依赖](#credits)
+先挑一款喜欢的游戏玩一局，再让 AI Agent 读它的源码，试着改一条规则。以[《跑酷2046》](#run-in-2046)为例，打开[源码目录](./games/run-in-2046/)，就可以让 Agent 试试这个想法。
 
-这里整理的是各款游戏的独立浏览器版源码和运行所需的素材。公开游玩页指向 TapTap Play 上的版本，本地版移除了平台接入。存档、排行榜、联机功能和线上进度可能有所不同。
+> 玩家越接近滑索末端起跳，落地后就冲刺得越远。请把起跳的奖励区间和最大冲刺距离做成可调参数，方便我边玩边调。
+
+亲手试玩几轮，调出自己喜欢的手感，再让 AI Agent 对照 [TapTap Play 创作指南](https://play.taptap.com/create/index.md) 完成平台接入、预览和自检。确认素材授权、封面和游戏介绍后，就可以提交作品了。
+
+期待在 TapTap Play 玩到你的新作，也希望更多人看见你的好游戏。
 
 <a id="library"></a>
-## 按玩法选游戏
+## 游戏列表
 
-点游戏名跳到对应图集，点封面直接游玩，点截图查看原图。每个源码目录都有操作说明和代码导读。
+按玩法分为 7 组。点击游戏名查看玩法和截图，点击封面直接试玩。每款游戏都有独立的源码目录，附操作说明和代码导读。
+
+[本地运行](#local)　·　[MIT 许可与素材说明](#credits)
 
 **[驾驶与穿行](#cat-road)　9 款**  
 [骑到世界尽头](#ride-to-the-end) · [我在手机玩欧卡](#mobile-euro-truck) · [跑酷2046](#run-in-2046) · [温柔的麦克斯](#gentle-max) · [重庆夜骑](#chongqing-night-ride) · [飞越陆家嘴](#breakline) · [小奶猫下高架](#kitten-on-the-overpass) · [山野狂飙](#ridge-bmx) · [云轨快递](#cloudpost)
@@ -33,46 +39,6 @@
 
 **[故事与远行](#cat-story)　6 款**  
 [可可的森林冒险](#coco-forest-adventure) · [空车](#empty-cab) · [Peter的平行宇宙](#peters-parallel-worlds) · [我在火星种土豆](#farming-potatoes-on-mars) · [我在夜里开滴滴](#night-taxi) · [我在夜里开滴滴 2](#night-taxi-2)
-
-<a id="week"></a>
-## 如何安排这一周
-
-这是一份可以照着安排的七天制作计划。把一周留给原型、打磨和提交，平台审核时间另计。每天都应有一批作品能从开局玩到结算，未通过检查的作品继续返工。
-
-| 时间 | 要做的事 | 判断是否可以进入下一步 |
-| --- | --- | --- |
-| 第 1 天 | 写下 50 个不同的玩家动作。给每个动作配一个目标和一次失败，例如接住、躲开、对齐或松手。 | 把标题和角色图遮住，还能说清两款游戏的区别。 |
-| 第 2 天 | 做共用的输入、画面缩放、暂停和存档。每类先挑一个原型，只留一次最重要的操作。 | 在手机大小的窗口里，不读长教程也能开始。 |
-| 第 3 天 | 先做驾驶、动作和球类。逐个调整惯性、碰撞范围和动作预告。 | 玩家能看出是出手太早、太晚，还是走位不对。 |
-| 第 4 天 | 做推理、装配和模拟。先手工走通一条解法，再从这条解法设计限制。 | 给熟手一条更短的路，也给新手一次撤销或重试的机会。 |
-| 第 5 天 | 完成故事和节奏玩法，补足各款的首局、进阶目标和结算。 | 两局之间至少有一个值得改变的选择。 |
-| 第 6 天 | 在不同尺寸下用触屏和键鼠试玩，局中转屏、退到后台再回来。逐款核对依赖、素材来源和授权。 | 同一局能接着玩，输掉后能重新开始，画面与触点仍对齐。 |
-| 第 7 天 | 用最终版本截取画面，准备封面、游玩说明和游戏包。分批提交，获批后从公开页面回到游戏。 | 逐一核对标题、封面和游玩链接，记录对应源码版本。 |
-
-<a id="local"></a>
-## 本地运行
-
-从仓库根目录执行下面任意一组命令。示例使用 Python 3 提供本地静态服务，构建型项目另需 Node.js 和 npm，验证时使用 Node.js 24。
-
-**直接运行 · 39 款**  
-以《雪狐双径》为例，目录里有 `index.html` 且没有 `package.json`。
-
-```sh
-cd games/frostpair
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-**先构建再运行 · 11 款**  
-以《飞越陆家嘴》为例，依赖和构建步骤由各目录的 `package.json` 定义。
-
-```sh
-cd games/breakline
-npm install
-npm run build
-python -m http.server 8000 --bind 127.0.0.1 --directory dist
-```
-
-启动后打开 [本地游戏](http://127.0.0.1:8000/)。要切换游戏，用 `Ctrl+C` 停止服务，回到仓库根目录后换一个游戏目录。部分浏览器会限制直接打开 HTML 时的模块和资源加载，请使用本地服务。
 
 <a id="cat-road"></a>
 ## 驾驶与穿行
@@ -205,7 +171,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 <a href="./games/cloudpost/screenshots/03.jpg"><img src="./games/cloudpost/screenshots/03.jpg" alt="云轨快递 · 滑翔竞速实机截图 3" width="21%"></a>
 </p>
 
-[返回玩法目录](#library)
+[返回游戏列表](#library)
 
 <a id="cat-fight"></a>
 ## 战斗与成长
@@ -310,7 +276,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 <a href="./games/return-to-galaxy/screenshots/03.jpg"><img src="./games/return-to-galaxy/screenshots/03.jpg" alt="重返银河 · 平台探索实机截图 3" width="21%"></a>
 </p>
 
-[返回玩法目录](#library)
+[返回游戏列表](#library)
 
 <a id="cat-sport"></a>
 ## 球场与竞技
@@ -387,7 +353,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 <a href="./games/zero-toss/screenshots/03.jpg"><img src="./games/zero-toss/screenshots/03.jpg" alt="欢乐躲避球 · 团队躲避球实机截图 3" width="21%"></a>
 </p>
 
-[返回玩法目录](#library)
+[返回游戏列表](#library)
 
 <a id="cat-make"></a>
 ## 装配与模拟
@@ -492,7 +458,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 <a href="./games/spaceport42/screenshots/03.jpg"><img src="./games/spaceport42/screenshots/03.jpg" alt="四十二号太空港 · 太空货运实机截图 3" width="21%"></a>
 </p>
 
-[返回玩法目录](#library)
+[返回游戏列表](#library)
 
 <a id="cat-puzzle"></a>
 ## 观察与推理
@@ -611,7 +577,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 <a href="./games/wirechime/screenshots/03.jpg"><img src="./games/wirechime/screenshots/03.jpg" alt="雨巷弦灯 · 重力布线实机截图 3" width="21%"></a>
 </p>
 
-[返回玩法目录](#library)
+[返回游戏列表](#library)
 
 <a id="cat-timing"></a>
 ## 节奏与反应
@@ -730,7 +696,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 <a href="./games/pelican-pedal/screenshots/03.jpg"><img src="./games/pelican-pedal/screenshots/03.jpg" alt="飞骑鹈鹕 · 单键飞行实机截图 3" width="21%"></a>
 </p>
 
-[返回玩法目录](#library)
+[返回游戏列表](#library)
 
 <a id="cat-story"></a>
 ## 故事与远行
@@ -821,9 +787,42 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 <a href="./games/night-taxi-2/screenshots/03.jpg"><img src="./games/night-taxi-2/screenshots/03.jpg" alt="我在夜里开滴滴 2 · 公路怪谈实机截图 3" width="21%"></a>
 </p>
 
-[返回玩法目录](#library)
+[返回游戏列表](#library)
+
+<a id="local"></a>
+## 本地运行
+
+仓库提供可独立运行的浏览器版源码和必要素材，已移除平台接入代码。与 TapTap Play 上的版本相比，本地版的存档、排行榜、联机功能和游戏进度可能有所不同。
+
+从仓库根目录执行下面任意一组命令。示例使用 Python 3 提供本地静态服务，构建型项目另需 Node.js 和 npm，验证时使用 Node.js 24。
+
+**直接运行 · 39 款**
+
+以《雪狐双径》为例，目录里有 `index.html` 且没有 `package.json`。
+
+```sh
+cd games/frostpair
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+**先构建再运行 · 11 款**
+
+以《飞越陆家嘴》为例，依赖和构建步骤由各目录的 `package.json` 定义。
+
+```sh
+cd games/breakline
+npm install
+npm run build
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+启动后打开 [本地游戏](http://127.0.0.1:8000/)。要切换游戏，用 `Ctrl+C` 停止服务，回到仓库根目录后换一个游戏目录。部分浏览器会限制直接打开 HTML 时的模块和资源加载，请使用本地服务。
 
 <a id="credits"></a>
-## 素材与依赖
+## MIT 许可与素材说明
 
-截图来自本地浏览器实际运行时的画面，使用触屏模拟操作。各游戏目录保留了随项目提供的第三方许可及素材署名。代码、字体、模型、音乐、音效和图片的授权范围可能不同，复用或再发布时请分别核对。
+本仓库的原创代码和配套文档采用 [MIT 许可证](./LICENSE)。欢迎学习、修改和再发布，使用时请保留版权声明和许可声明。
+
+第三方代码沿用各自的许可证。字体、模型、音乐、音效、图片等素材另按各自的授权使用。改编或发布前，请查阅对应游戏目录中的许可和署名文件，确认素材的使用范围。
+
+游戏截图来自本地浏览器实际运行的画面，使用触屏模拟操作。
